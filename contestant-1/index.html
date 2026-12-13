@@ -1,0 +1,3531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>万物皆表单 · 原生 HTML 控件炼金仪</title>
+<link id="dyn-favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318191C'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%231E5EFF'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #F2F1EC;
+    --bg-panel: #FAF9F6;
+    --bg-stage: #FFFFFF;
+    --ink: #17181C;
+    --ink-soft: #595C66;
+    --ink-faint: #8D909A;
+    --line: #DCD9CF;
+    --line-strong: #C2BEB1;
+    --accent: #1E5EFF;
+    --accent-warm: #E24A2B;
+    --accent-green: #169C6B;
+    --accent-gold: #D98A16;
+    --accent-violet: #6D4AFF;
+    --shadow-sm: 0 1px 2px rgba(20, 22, 28, 0.05);
+    --shadow-md: 0 10px 30px rgba(20, 22, 28, 0.07), 0 1px 3px rgba(20, 22, 28, 0.05);
+    --radius: 10px;
+    --font-ui: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Cascadia Code', 'JetBrains Mono', 'Consolas', 'SFMono-Regular', monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  /* 整体三分式精密实验台架构 */
+  .app {
+    display: grid;
+    grid-template-rows: 56px 1fr 66px;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(24, 25, 28, 0.055) 1px, transparent 0);
+    background-size: 20px 20px;
+    transition: background 0.35s ease;
+  }
+
+  /* ==================== 顶栏 ==================== */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 18px;
+    background: rgba(250, 249, 246, 0.92);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+    z-index: 30;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--ink);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-badge {
+    font-size: 10px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    padding: 2px 6px;
+    border-radius: 99px;
+    background: rgba(22, 156, 107, 0.12);
+    color: var(--accent-green);
+    border: 1px solid rgba(22, 156, 107, 0.25);
+    letter-spacing: 0.02em;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  /* 5大原生控件引擎切换器 */
+  .engine-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background: rgba(24, 25, 28, 0.045);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .engine-tab {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: all 0.18s ease;
+  }
+
+  .engine-tab code {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: rgba(24, 25, 28, 0.06);
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  .engine-tab:hover {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .engine-tab.active {
+    background: #FFFFFF;
+    color: var(--ink);
+    border-color: var(--line-strong);
+    box-shadow: 0 2px 6px rgba(20, 22, 28, 0.08);
+  }
+
+  .engine-tab.active code {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  /* 右侧开关组 */
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .tool-btn {
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.16s ease;
+  }
+
+  .tool-btn:hover {
+    border-color: var(--ink);
+    transform: translateY(-1px);
+  }
+
+  .tool-btn:active {
+    transform: translateY(0);
+  }
+
+  .tool-btn.active {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+
+  .tool-btn.raw-highlight.active {
+    background: var(--accent-warm);
+    border-color: var(--accent-warm);
+    color: #FFFFFF;
+  }
+
+  .dot-ind {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+    transition: background 0.2s ease;
+  }
+
+  .tool-btn.active .dot-ind {
+    background: #4ADE80;
+    box-shadow: 0 0 6px rgba(74, 222, 128, 0.8);
+  }
+
+  .tool-btn.raw-highlight.active .dot-ind {
+    background: #FFFFFF;
+    box-shadow: none;
+  }
+
+  /* ==================== 中央主舞台 ==================== */
+  .stage-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px 10px;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  /* 舞台画框本身也是货真价实的原生 <fieldset> + <legend> */
+  .stage-frame {
+    position: relative;
+    width: min(1240px, 100%);
+    height: 100%;
+    margin: 0;
+    padding: 16px 20px 38px;
+    background: var(--bg-stage);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    perspective: 1300px;
+    transition: background 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .stage-frame legend {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    padding: 2px 10px;
+    margin-left: 12px;
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    letter-spacing: 0.03em;
+  }
+
+  /* 四个角落的精密仪器准星 */
+  .stage-frame::before,
+  .stage-frame::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .stage-frame::before {
+    inset: 10px;
+    border: 1px dashed rgba(24, 25, 28, 0.07);
+    border-radius: 8px;
+  }
+
+  .stage-viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 3D 浮雕沙盘模式 */
+  body.iso-mode .stage-viewport {
+    transform: rotateX(var(--tilt-x, 50deg)) rotateZ(var(--tilt-z, -12deg)) scale(0.92);
+  }
+
+  .scene {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  .scene.active {
+    display: grid;
+  }
+
+  /* -------- 场景 1: 滑块磁流 <input type="range"> -------- */
+  #scene-range {
+    grid-template-columns: repeat(16, 1fr);
+    grid-template-rows: repeat(11, 1fr);
+    gap: 2px 4px;
+    align-items: center;
+    justify-items: center;
+    padding: 6px 10px;
+    touch-action: none;
+  }
+
+  .cell-range {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    contain: layout style;
+    transform-style: preserve-3d;
+  }
+
+  .native-range {
+    width: 92%;
+    max-width: 68px;
+    min-width: 34px;
+    margin: 0;
+    cursor: grab;
+    transform: translateZ(var(--z, 0px)) rotate(var(--ang, 0deg));
+    accent-color: var(--ac, #1E5EFF);
+    will-change: transform;
+  }
+
+  .native-range:active {
+    cursor: grabbing;
+  }
+
+  .native-range.locked {
+    filter: drop-shadow(0 0 6px rgba(226, 74, 43, 0.65));
+    transform: translateZ(24px) rotate(0deg) scale(1.18) !important;
+  }
+
+  /* 离散色阶（避免写死内联色值并方便素颜模式一键剥离） */
+  .t-0 { --ac: #1E5EFF; }
+  .t-1 { --ac: #0D8CE8; }
+  .t-2 { --ac: #0FA396; }
+  .t-3 { --ac: #18A96B; }
+  .t-4 { --ac: #D98A16; }
+  .t-5 { --ac: #E56328; }
+  .t-6 { --ac: #DC3445; }
+  .t-7 { --ac: #6D4AFF; }
+
+  /* -------- 场景 2: 单选示波琴 <input type="radio"> -------- */
+  #scene-radio {
+    grid-template-columns: repeat(32, 1fr);
+    grid-template-rows: 1fr;
+    gap: 2px;
+    padding: 8px 14px;
+    touch-action: none;
+  }
+
+  .radio-col {
+    display: grid;
+    grid-template-rows: repeat(15, 1fr);
+    align-items: center;
+    justify-items: center;
+    height: 100%;
+    position: relative;
+    contain: layout style;
+    transform-style: preserve-3d;
+  }
+
+  .radio-col::before {
+    content: "";
+    position: absolute;
+    top: 6%;
+    bottom: 6%;
+    left: 50%;
+    width: 1px;
+    background: rgba(24, 25, 28, 0.06);
+    pointer-events: none;
+  }
+
+  .native-radio {
+    margin: 0;
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+    accent-color: var(--ac, #1E5EFF);
+    transition: transform 0.12s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  .native-radio:checked {
+    transform: scale(1.38) translateZ(20px);
+  }
+
+  body.iso-mode .native-radio:checked {
+    transform: scale(1.45) translateZ(42px);
+  }
+
+  /* 中心基线微弱参照 */
+  #scene-radio::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 50%;
+    height: 1px;
+    background: rgba(30, 94, 255, 0.14);
+    pointer-events: none;
+  }
+
+  /* -------- 场景 3: 复选光影阵 <input type="checkbox"> -------- */
+  #scene-checkbox {
+    grid-template-columns: repeat(28, 1fr);
+    grid-template-rows: repeat(16, 1fr);
+    gap: 2px;
+    align-items: center;
+    justify-items: center;
+    padding: 6px 16px;
+    touch-action: none;
+  }
+
+  .native-check {
+    margin: 0;
+    width: 18px;
+    height: 18px;
+    cursor: crosshair;
+    accent-color: var(--ac, #1E5EFF);
+    transform: translateZ(var(--z, 0px)) scale(var(--sc, 1));
+    transition: transform 0.14s ease;
+    contain: layout style;
+  }
+
+  .native-check:checked {
+    --sc: 1.12;
+  }
+
+  .native-check:indeterminate {
+    --sc: 1.02;
+    opacity: 0.85;
+  }
+
+  body.iso-mode .native-check:checked {
+    transform: translateZ(26px) scale(1.16);
+  }
+
+  body.iso-mode .native-check:indeterminate {
+    transform: translateZ(11px) scale(1.04);
+  }
+
+  /* -------- 场景 4: 仪表浮雕海 <meter> -------- */
+  #scene-meter {
+    grid-template-columns: repeat(16, 1fr);
+    grid-template-rows: repeat(12, 1fr);
+    gap: 6px 8px;
+    align-items: center;
+    justify-items: center;
+    padding: 10px 14px;
+    touch-action: none;
+  }
+
+  .cell-meter {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    contain: layout style;
+    transform-style: preserve-3d;
+  }
+
+  .native-meter {
+    width: 100%;
+    height: 18px;
+    cursor: pointer;
+    transform: translateZ(var(--z, 0px)) scaleY(var(--sy, 1));
+    will-change: transform;
+  }
+
+  body.iso-mode .native-meter {
+    filter: drop-shadow(0 8px 6px rgba(20, 22, 28, 0.14));
+  }
+
+  /* -------- 场景 5: 折叠虹膜 <details> -------- */
+  #scene-details {
+    grid-template-columns: 230px 1fr 230px;
+    gap: 14px;
+    align-items: center;
+    justify-items: center;
+    padding: 6px 12px;
+    overflow: hidden;
+  }
+
+  .wing-col {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    overflow: hidden;
+    padding: 4px 2px;
+  }
+
+  .wing-det {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--bg-panel);
+    padding: 3px 8px;
+    font-size: 11px;
+    color: var(--ink-soft);
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.22s ease;
+  }
+
+  .wing-det[open] {
+    background: #FFFFFF;
+    border-color: var(--accent);
+    color: var(--ink);
+    box-shadow: 0 3px 10px rgba(30, 94, 255, 0.1);
+    transform: translateX(var(--slide, 6px)) translateZ(var(--z, 12px));
+  }
+
+  .wing-det summary {
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.35;
+    outline: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .wing-body {
+    padding: 3px 0 2px 14px;
+    font-size: 10px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .iris-core-wrap {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    transform-style: preserve-3d;
+  }
+
+  .nest-det {
+    border: 1.5px solid var(--ring-col, #1E5EFF);
+    border-radius: 10px;
+    padding: 7px 10px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 2px 8px rgba(24, 25, 28, 0.05);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+    transform: rotate(var(--twist, 0deg)) translateZ(var(--z, 0px));
+    transform-style: preserve-3d;
+    min-width: 132px;
+  }
+
+  .nest-det[open] {
+    background: rgba(250, 249, 246, 0.95);
+  }
+
+  .nest-det > summary {
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    outline: none;
+  }
+
+  .nest-det:not([open]) > summary {
+    margin-bottom: 0;
+  }
+
+  .iris-heart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  /* 舞台底部克制微提示 + 可点琴键 */
+  .stage-footer-bar {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 12;
+    pointer-events: none;
+  }
+
+  .stage-hint {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    background: rgba(250, 249, 246, 0.9);
+    border: 1px solid var(--line);
+    padding: 3px 10px;
+    border-radius: 99px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: auto;
+  }
+
+  .stage-hint strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .mini-keys {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    pointer-events: auto;
+  }
+
+  .key-cap {
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    background: #FFFFFF;
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    width: 24px;
+    height: 22px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all 0.1s ease;
+  }
+
+  .key-cap:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .key-cap.hit {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+    transform: translateY(1px) scale(0.95);
+  }
+
+  /* ==================== 活体 DOM 源码探针 ==================== */
+  .inspector {
+    position: absolute;
+    top: 22px;
+    right: 26px;
+    width: 316px;
+    background: rgba(23, 24, 28, 0.94);
+    color: #E7E8EC;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 11px;
+    padding: 12px 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(8px);
+    z-index: 40;
+    display: none;
+    pointer-events: auto;
+  }
+
+  .inspector.open {
+    display: block;
+  }
+
+  .insp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .insp-title {
+    font-weight: 700;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .insp-pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ADE80;
+    box-shadow: 0 0 8px #4ADE80;
+  }
+
+  .insp-close {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: #9CA3AF;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 0 4px;
+  }
+
+  .insp-close:hover {
+    color: #FFFFFF;
+  }
+
+  .insp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .insp-stat {
+    background: rgba(255, 255, 255, 0.06);
+    padding: 6px 8px;
+    border-radius: 6px;
+  }
+
+  .insp-stat span {
+    display: block;
+    font-size: 9.5px;
+    color: #9CA3AF;
+    margin-bottom: 2px;
+  }
+
+  .insp-stat strong {
+    font-size: 13px;
+    color: #FFFFFF;
+  }
+
+  .insp-stat.ok strong {
+    color: #4ADE80;
+  }
+
+  .insp-code-label {
+    font-size: 9.5px;
+    color: #9CA3AF;
+    margin-bottom: 4px;
+  }
+
+  .insp-code {
+    background: #0D0E12;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 8px;
+    color: #7DD3FC;
+    word-break: break-all;
+    line-height: 1.45;
+    min-height: 54px;
+    font-size: 10.5px;
+  }
+
+  .insp-note {
+    margin-top: 8px;
+    font-size: 10px;
+    color: #9CA3AF;
+    line-height: 1.4;
+    font-family: var(--font-ui);
+  }
+
+  /* ==================== 底部物理控制台 ==================== */
+  .dock {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 0 18px;
+    background: rgba(250, 249, 246, 0.94);
+    border-top: 1px solid var(--line);
+    z-index: 30;
+  }
+
+  .preset-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .preset-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-faint);
+    margin-right: 2px;
+    white-space: nowrap;
+  }
+
+  .preset-btn {
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    background: #FFFFFF;
+    color: var(--ink-soft);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 99px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.16s ease;
+  }
+
+  .preset-btn:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .preset-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(30, 94, 255, 0.24);
+  }
+
+  .param-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 6px 14px;
+    background: rgba(24, 25, 28, 0.035);
+    border: 1px solid var(--line);
+    border-radius: 99px;
+  }
+
+  .param-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .param-item input[type="range"] {
+    width: 82px;
+    margin: 0;
+    accent-color: var(--ink);
+    cursor: pointer;
+  }
+
+  .param-val {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink);
+    min-width: 28px;
+    text-align: right;
+  }
+
+  .action-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .primary-btn {
+    appearance: none;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: #FFFFFF;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.16s ease;
+  }
+
+  .primary-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .primary-btn:active {
+    transform: translateY(0);
+  }
+
+  /* ==================== 核心震撼：纯素颜 X 光裸奔模式 ==================== */
+  body.raw-mode,
+  body.raw-mode .app {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    font-family: 'SimSun', 'Songti SC', Georgia, serif !important;
+  }
+
+  body.raw-mode .stage-frame {
+    background: #FFFFFF !important;
+    border: 2px groove #C0C0C0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  body.raw-mode .stage-frame::before {
+    display: none !important;
+  }
+
+  body.raw-mode .stage-frame legend {
+    background: #FFFFFF !important;
+    border: none !important;
+    border-radius: 0 !important;
+    color: #000000 !important;
+    font-family: 'SimSun', serif !important;
+    font-size: 13px !important;
+    padding: 0 6px !important;
+  }
+
+  body.raw-mode .native-range,
+  body.raw-mode .native-radio,
+  body.raw-mode .native-check {
+    accent-color: auto !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+
+  body.raw-mode .radio-col::before,
+  body.raw-mode #scene-radio::after {
+    display: none !important;
+  }
+
+  body.raw-mode .native-radio:checked {
+    transform: none !important;
+  }
+
+  body.raw-mode .native-check {
+    --sc: 1 !important;
+  }
+
+  body.raw-mode .native-meter {
+    filter: none !important;
+  }
+
+  body.raw-mode .wing-det,
+  body.raw-mode .wing-det[open],
+  body.raw-mode .nest-det,
+  body.raw-mode .nest-det[open] {
+    background: #FFFFFF !important;
+    border: 1px solid #888888 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #000000 !important;
+    transform: none !important;
+    padding: 4px 8px !important;
+  }
+
+  body.raw-mode .native-meter {
+    --sy: 1 !important;
+  }
+
+  body.raw-mode .wing-body,
+  body.raw-mode .nest-det > summary,
+  body.raw-mode .wing-det summary {
+    color: #000000 !important;
+    font-family: 'SimSun', serif !important;
+  }
+
+  body.raw-mode .iris-heart {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+    border-radius: 0 !important;
+  }
+
+  /* 素颜模式提示浮签 */
+  .raw-banner {
+    display: none;
+    position: absolute;
+    top: 12px;
+    left: 20px;
+    background: #FFF3CD;
+    color: #664D03;
+    border: 1px solid #FFECB5;
+    padding: 3px 10px;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  body.raw-mode .raw-banner {
+    display: block;
+  }
+
+  /* 1280×720 等紧凑桌面自适应 */
+  @media (max-width: 1360px) {
+    .brand-sub { display: none; }
+    .engine-tab { padding: 5px 8px; font-size: 11.5px; }
+    .engine-tab code { display: none; }
+    .tool-btn { padding: 5px 8px; font-size: 11.5px; }
+    .preset-btn { padding: 5px 10px; font-size: 11.5px; }
+    .param-group { gap: 10px; padding: 5px 10px; }
+    .param-item input[type="range"] { width: 66px; }
+    #scene-details { grid-template-columns: 195px 1fr 195px; }
+    .native-check { width: 16px; height: 16px; }
+    .native-radio { width: 13px; height: 13px; }
+  }
+
+  @media (max-height: 760px) {
+    .app { grid-template-rows: 50px 1fr 58px; }
+    .stage-wrap { padding: 8px 16px 6px; }
+    .stage-frame { padding: 10px 14px 34px; }
+    .native-meter { height: 15px; }
+    .nest-det { padding: 5px 8px; }
+    .wing-det { padding: 2px 7px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- 顶部精密控制栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">&lt;/&gt;</div>
+      <div class="brand-text">
+        <div class="brand-title">
+          万物皆表单
+          <span class="brand-badge" id="zero-canvas-badge">0 CANVAS · 纯原生 DOM</span>
+        </div>
+        <div class="brand-sub">原生 HTML 控件的物理 · 光影 · 声学炼金仪</div>
+      </div>
+    </div>
+
+    <nav class="engine-tabs" aria-label="原生控件引擎切换">
+      <button type="button" class="engine-tab active" data-engine="range">滑块磁流 <code>&lt;range&gt;</code></button>
+      <button type="button" class="engine-tab" data-engine="radio">单选示波琴 <code>&lt;radio&gt;</code></button>
+      <button type="button" class="engine-tab" data-engine="checkbox">复选光影阵 <code>&lt;checkbox&gt;</code></button>
+      <button type="button" class="engine-tab" data-engine="meter">仪表浮雕海 <code>&lt;meter&gt;</code></button>
+      <button type="button" class="engine-tab" data-engine="details">折叠虹膜 <code>&lt;details&gt;</code></button>
+    </nav>
+
+    <div class="top-actions">
+      <button type="button" class="tool-btn raw-highlight" id="btn-raw" title="剥离全部配色与装饰，暴露系统原装控件 (快捷键 X)">
+        <span class="dot-ind"></span>纯素颜
+      </button>
+      <button type="button" class="tool-btn" id="btn-iso" title="掀翻表单，立起 3D 物理针雕沙盘 (快捷键 V)">
+        <span class="dot-ind"></span>3D 浮雕
+      </button>
+      <button type="button" class="tool-btn" id="btn-inspector" title="实时查看指针下方的真实 HTML 元素源码">
+        <span class="dot-ind"></span>DOM 探针
+      </button>
+      <button type="button" class="tool-btn active" id="btn-sound" title="开启或静音 Web Audio 原生合成音">
+        <span class="dot-ind"></span><span id="sound-text">声音</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 中央主舞台：连外框本身也是真实原生 <fieldset> -->
+  <main class="stage-wrap">
+    <fieldset class="stage-frame" id="stage-frame">
+      <legend id="stage-legend">&lt;fieldset&gt; · 176 × &lt;input type="range"&gt; · 铁磁波浪</legend>
+      <div class="raw-banner">纯素颜透视已开启：已剥离全部装饰配色与字体，此刻在你眼前运动的是浏览器 100% 原装表单控件</div>
+
+      <div class="stage-viewport" id="stage-viewport">
+        <section class="scene active" id="scene-range" aria-label="滑块磁流舞台"></section>
+        <section class="scene" id="scene-radio" aria-label="单选示波琴舞台"></section>
+        <section class="scene" id="scene-checkbox" aria-label="复选光影阵舞台"></section>
+        <section class="scene" id="scene-meter" aria-label="仪表浮雕海舞台"></section>
+        <section class="scene" id="scene-details" aria-label="折叠虹膜舞台"></section>
+      </div>
+
+      <!-- 舞台底部微提示与可点键盘 -->
+      <div class="stage-footer-bar">
+        <div class="stage-hint" id="stage-hint">
+          移动鼠标卷起铁磁涟漪 · <strong>直接拖住任意一根原生滑块</strong>可将形变传遍全场 · 按 <strong>A-K</strong> 演奏
+        </div>
+        <div class="mini-keys" id="mini-keys" aria-label="交互音阶按键">
+          <button type="button" class="key-cap" data-key="a" data-idx="0" title="演奏 C4 (A)">A</button>
+          <button type="button" class="key-cap" data-key="s" data-idx="1" title="演奏 D4 (S)">S</button>
+          <button type="button" class="key-cap" data-key="d" data-idx="2" title="演奏 E4 (D)">D</button>
+          <button type="button" class="key-cap" data-key="f" data-idx="3" title="演奏 F4 (F)">F</button>
+          <button type="button" class="key-cap" data-key="g" data-idx="4" title="演奏 G4 (G)">G</button>
+          <button type="button" class="key-cap" data-key="h" data-idx="5" title="演奏 A4 (H)">H</button>
+          <button type="button" class="key-cap" data-key="j" data-idx="6" title="演奏 B4 (J)">J</button>
+          <button type="button" class="key-cap" data-key="k" data-idx="7" title="演奏 C5 (K)">K</button>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 活体 DOM 源码显微镜 -->
+    <aside class="inspector" id="inspector" aria-label="DOM 源码探针">
+      <div class="insp-head">
+        <div class="insp-title"><span class="insp-pulse"></span>活体 DOM 显微镜</div>
+        <button type="button" class="insp-close" id="insp-close" aria-label="关闭探针">✕</button>
+      </div>
+      <div class="insp-grid">
+        <div class="insp-stat ok">
+          <span>&lt;canvas&gt; 元素数</span>
+          <strong id="stat-canvas">0</strong>
+        </div>
+        <div class="insp-stat">
+          <span>当前原生控件数</span>
+          <strong id="stat-nodes">176</strong>
+        </div>
+        <div class="insp-stat">
+          <span>DOM 实时写频</span>
+          <strong id="stat-ops">0 /s</strong>
+        </div>
+        <div class="insp-stat">
+          <span>帧率 / 状态</span>
+          <strong id="stat-fps">60 FPS</strong>
+        </div>
+      </div>
+      <div class="insp-code-label">指针下方的真实原生 HTML 节点：</div>
+      <div class="insp-code" id="insp-code">将鼠标移至舞台任意原生控件上，此处将实时直播它的真实 HTML 标签与动态属性…</div>
+      <div class="insp-note">提示：随时按 <strong>Space</strong> 冻结画面，右键任意零件“检查元素”即可亲眼验证。</div>
+    </aside>
+  </main>
+
+  <!-- 底部物理控制台 -->
+  <footer class="dock">
+    <div class="preset-group" id="preset-group">
+      <span class="preset-label">法则</span>
+    </div>
+
+    <div class="param-group">
+      <label class="param-item">
+        <span id="label-p1">场强</span>
+        <input type="range" id="ctrl-p1" min="15" max="100" value="65">
+        <span class="param-val" id="val-p1">65</span>
+      </label>
+      <label class="param-item">
+        <span id="label-p2">韵律</span>
+        <input type="range" id="ctrl-p2" min="10" max="100" value="55">
+        <span class="param-val" id="val-p2">55</span>
+      </label>
+    </div>
+
+    <div class="action-group">
+      <button type="button" class="primary-btn" id="btn-pulse">引爆脉冲</button>
+      <button type="button" class="tool-btn" id="btn-freeze" title="暂停/恢复演进 (快捷键 Space)">定格</button>
+    </div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =====================================================================
+   * 1. 全局状态与配置
+   * ===================================================================== */
+  const SCALE_FREQS = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25];
+  const PENTA_FREQS = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+  const KEY_TO_IDX = { a: 0, s: 1, d: 2, f: 3, g: 4, h: 5, j: 6, k: 7 };
+
+  const ENGINE_META = {
+    range: {
+      tag: '<input type="range">',
+      count: 176,
+      actionText: '引爆波纹',
+      p1: '场强',
+      p2: '阻尼',
+      presets: [
+        { id: 'magnet', name: '铁磁波浪', hint: '移动鼠标化作磁极旋转 176 根滑块 · <strong>直接拖住任意一根滑块的圆头</strong>可拉动整片海洋' },
+        { id: 'torus', name: '3D 旋转环面', hint: '176 根原生滑块实时织出 3D 环面光影雕塑 · 开启右上角 <strong>3D 浮雕</strong> 立体观感更炸裂' },
+        { id: 'interfere', name: '双缝干涉', hint: '量子相干双波源干涉 · <strong>点击或拖动舞台</strong>移动第二波源，观察波腹与波节分布' },
+        { id: 'vortex', name: '引力漩涡', hint: '鼠标化作奇点中心，周围所有原生滑块沿切线排成吸积盘并向视界坠落' }
+      ]
+    },
+    radio: {
+      tag: '<input type="radio">',
+      count: 480,
+      actionText: '演奏此波形',
+      p1: '张力',
+      p2: '阻尼',
+      presets: [
+        { id: 'pluck', name: '拨弦傅里叶琴', hint: '每列共享原生互斥 name · <strong>按住划过任意单选框拨弦</strong>，按 <strong>A-K</strong> 用此刻圆点形状做真实 DFT 发声！' },
+        { id: 'standing', name: '双波共振', hint: '两列行波在 480 个单选框间相向干涉 · 按住任意列可像按住琴弦泛音点一样制造波节' },
+        { id: 'gravity', name: '重力弹珠台', hint: '<strong>点击或划过上方单选框</strong>扔下物理重力弹珠，看它沿单选轨道加速坠落、触底反弹发声！' },
+        { id: 'sculpt', name: '手绘声波板', hint: '<strong>直接把单选框当画板</strong>点出方波/锯齿/正弦，点右侧“演奏此波形”或按 <strong>A-K</strong> 听形状变成音色！' }
+      ]
+    },
+    checkbox: {
+      tag: '<input type="checkbox">',
+      count: 448,
+      actionText: '投放脉冲',
+      p1: '速率',
+      p2: '阈值',
+      presets: [
+        { id: 'ray3d', name: '3D 光影雕刻', hint: '利用原生勾选框鲜为人知的<strong>第三态 indeterminate 横杠</strong>作灰阶，实时渲染 3D 光照球环 · 移动鼠标改光源！' },
+        { id: 'life', name: '康威生命演化', hint: '经典生命游戏在 448 个复选框中自主繁衍 · <strong>按住鼠标直接涂抹复选框</strong>播种新生命！' },
+        { id: 'hanzi', name: '汉字浮雕 · 奇迹', hint: '纯数学矩阵在复选框上浮雕汉字（点右下按钮切换词组）· <strong>鼠标划过可把文字搅成涟漪</strong>！' },
+        { id: 'domino', name: '多米诺水波', hint: '点击或拖拽复选框投石入湖，激起由 [✓] 波峰与 [-] 半选波谷交织的彩色连锁海浪！' }
+      ]
+    },
+    meter: {
+      tag: '<meter>',
+      count: 192,
+      actionText: '掀起海啸',
+      p1: '波能',
+      p2: '流速',
+      presets: [
+        { id: 'tsunami', name: '三色沸腾海啸', hint: '零手动染色！完全依靠原生 <strong>&lt;meter&gt; low/high/optimum</strong> 阈值引擎自动呈绿→黄→红三色海啸！' },
+        { id: 'volcano', name: '3D 火山山脉', hint: '移动鼠标化作地质隆起器，指哪哪座山脉拔起熔岩红峰 · 强烈建议开启右上角 <strong>3D 浮雕</strong>！' },
+        { id: 'spectrum', name: '声学频谱瀑布', hint: '192 个原生进度仪表化作录音棚 3D 音频频谱瀑布 · 按键盘 <strong>A-K</strong> 实时打入高能频段！' },
+        { id: 'spiral', name: '双星旋臂', hint: '双引力旋涡驱动绿/黄/红三色星云旋臂 · 拖动鼠标牵引其中一颗引力星核！' }
+      ]
+    },
+    details: {
+      tag: '<details><summary>',
+      count: 28,
+      actionText: '连锁快门',
+      p1: '律动',
+      p2: '旋扭',
+      presets: [
+        { id: 'inception', name: '盗梦递归光圈', hint: '中央是 <strong>12 层真嵌套 &lt;details&gt;</strong> 递归建筑，纯靠切换原生 open 属性驱动层层伸缩！' },
+        { id: 'butterfly', name: '折纸呼吸翼', hint: '中央 12 层螺旋隧道全开旋扭，两侧 16 片原生折叠翼随呼吸韵律起伏开合！' },
+        { id: 'domino_det', name: '多米诺折叠', hint: '<strong>亲手点击任意一个 &lt;summary&gt; 小三角</strong>，触发从指尖向外扩散的折叠多米诺波！' },
+        { id: 'manual', name: '全手动拆解', hint: '已交出全部控制权！亲自一层层点开与合上 12 层递归套娃，切 <strong>纯素颜</strong> 看原装黑三角奇观！' }
+      ]
+    }
+  };
+
+  const state = {
+    engine: 'range',
+    preset: 'magnet',
+    p1: 65,
+    p2: 55,
+    rawMode: false,
+    isoMode: false,
+    inspectorOpen: false,
+    soundEnabled: true,
+    frozen: false,
+    time: 0,
+    domOpsThisSec: 0,
+    domOpsDisplay: 0,
+    fps: 60,
+    lastHoverEl: null,
+    activityLevel: 0.25
+  };
+
+  /* =====================================================================
+   * 2. 纯 Web Audio 声学引擎（零外部音频，含真实 DFT PeriodicWave 合成）
+   * ===================================================================== */
+  const AudioEngine = (() => {
+    let ctx = null;
+    let master = null;
+    let comp = null;
+    let lastSoftTime = 0;
+
+    function ensure() {
+      if (!state.soundEnabled) return null;
+      if (!ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        ctx = new AudioCtx();
+        comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -16;
+        comp.knee.value = 18;
+        comp.ratio.value = 6;
+        comp.attack.value = 0.005;
+        comp.release.value = 0.15;
+
+        master = ctx.createGain();
+        master.gain.value = 0.26;
+        master.connect(comp);
+        comp.connect(ctx.destination);
+      }
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      return ctx;
+    }
+
+    function playPluck(freq, vol = 0.28, bright = 0.5) {
+      const c = ensure();
+      if (!c) return;
+      const now = c.currentTime;
+      const osc = c.createOscillator();
+      const osc2 = c.createOscillator();
+      const g = c.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      const g2 = c.createGain();
+      g2.gain.setValueAtTime(bright * 0.35, now);
+      g2.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(Math.min(0.45, vol), now + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.42);
+
+      osc.connect(g);
+      osc2.connect(g2);
+      g2.connect(g);
+      g.connect(master);
+
+      osc.start(now);
+      osc2.start(now);
+      osc.stop(now + 0.45);
+      osc2.stop(now + 0.22);
+    }
+
+    function playSoftHover(freq, vol = 0.11) {
+      const nowMs = performance.now();
+      if (nowMs - lastSoftTime < 88) return;
+      lastSoftTime = nowMs;
+      playPluck(freq, vol, 0.25);
+    }
+
+    // 核心黑科技：直接把 32 列 <input type="radio"> 的离散波形通过 DFT 转为真实 PeriodicWave！
+    function playRadioWave(samples, freq = 220, duration = 0.65, vol = 0.32) {
+      const c = ensure();
+      if (!c || !samples || samples.length === 0) return;
+      const N = samples.length;
+      const harmonics = 14;
+      const real = new Float32Array(harmonics + 1);
+      const imag = new Float32Array(harmonics + 1);
+      real[0] = 0;
+      imag[0] = 0;
+
+      let energy = 0;
+      for (let k = 1; k <= harmonics; k++) {
+        let re = 0;
+        let im = 0;
+        for (let n = 0; n < N; n++) {
+          const angle = (2 * Math.PI * k * n) / N;
+          re += samples[n] * Math.cos(angle);
+          im -= samples[n] * Math.sin(angle);
+        }
+        // 高次谐波略微柔化避免刺耳
+        const damp = 1 / Math.pow(k, 0.35);
+        real[k] = (re / N) * damp;
+        imag[k] = (im / N) * damp;
+        energy += real[k] * real[k] + imag[k] * imag[k];
+      }
+
+      // 如果全平则给一个纯净基频正弦波
+      if (energy < 0.001) {
+        imag[1] = 1;
+      }
+
+      const now = c.currentTime;
+      const osc = c.createOscillator();
+      const filter = c.createBiquadFilter();
+      const g = c.createGain();
+
+      try {
+        const wave = c.createPeriodicWave(real, imag, { disableNormalization: false });
+        osc.setPeriodicWave(wave);
+      } catch (_) {
+        osc.type = 'triangle';
+      }
+
+      osc.frequency.setValueAtTime(freq, now);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(Math.min(4800, freq * 10), now);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(420, freq * 2.5), now + duration);
+
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(vol, now + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+      osc.connect(filter);
+      filter.connect(g);
+      g.connect(master);
+
+      osc.start(now);
+      osc.stop(now + duration + 0.03);
+    }
+
+    function playGlassDrop(freq, vol = 0.22) {
+      const c = ensure();
+      if (!c) return;
+      const now = c.currentTime;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq * 1.03, now);
+      osc.frequency.exponentialRampToValueAtTime(freq, now + 0.04);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(Math.min(0.36, vol), now + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.26);
+      osc.connect(g);
+      g.connect(master);
+      osc.start(now);
+      osc.stop(now + 0.28);
+    }
+
+    function playShutter(layerIdx, opening) {
+      const c = ensure();
+      if (!c) return;
+      const now = c.currentTime;
+      const freq = PENTA_FREQS[layerIdx % PENTA_FREQS.length] * (opening ? 1.5 : 0.75);
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = opening ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * (opening ? 1.08 : 0.92), now + 0.09);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.14, now + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.16);
+      osc.connect(g);
+      g.connect(master);
+      osc.start(now);
+      osc.stop(now + 0.18);
+    }
+
+    function playSwell(freq, vol = 0.22) {
+      const c = ensure();
+      if (!c) return;
+      const now = c.currentTime;
+      const osc = c.createOscillator();
+      const filter = c.createBiquadFilter();
+      const g = c.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq * 0.5, now);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(320, now);
+      filter.frequency.exponentialRampToValueAtTime(1400, now + 0.12);
+      filter.frequency.exponentialRampToValueAtTime(280, now + 0.45);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(vol, now + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.48);
+      osc.connect(filter);
+      filter.connect(g);
+      g.connect(master);
+      osc.start(now);
+      osc.stop(now + 0.5);
+    }
+
+    return { ensure, playPluck, playSoftHover, playRadioWave, playGlassDrop, playShutter, playSwell };
+  })();
+
+  /* =====================================================================
+   * 3. 浏览器元机制：实时跳动标签栏波形 + 脉动 SVG Favicon
+   * ===================================================================== */
+  const BrowserMeta = (() => {
+    const BARS = ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
+    const favLink = document.getElementById('dyn-favicon');
+    let lastTitleMs = 0;
+    let lastFavMs = 0;
+    const history = [1, 2, 4, 3, 2, 1];
+
+    function update(nowMs, level) {
+      if (nowMs - lastTitleMs > 280) {
+        lastTitleMs = nowMs;
+        history.shift();
+        const idx = Math.max(0, Math.min(7, Math.round(level * 7)));
+        history.push(idx);
+        const waveStr = history.map(i => BARS[i]).join('');
+        const tagShort = state.rawMode ? '素颜' : '表单';
+        document.title = `${waveStr} 万物皆${tagShort}`;
+      }
+
+      if (nowMs - lastFavMs > 620 && favLink) {
+        lastFavMs = nowMs;
+        const r = (5 + Math.min(1, level) * 7).toFixed(1);
+        const colors = ['%231E5EFF', '%23169C6B', '%23D98A16', '%23E24A2B', '%236D4AFF'];
+        const col = colors[Math.floor((nowMs / 1800) % colors.length)];
+        const bg = state.rawMode ? '%23FFFFFF' : '%2317181C';
+        const stroke = state.rawMode ? '%23000000' : 'none';
+        favLink.href = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='${bg}' stroke='${stroke}' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='${r}' fill='${col}'/%3E%3C/svg%3E`;
+      }
+    }
+
+    return { update };
+  })();
+
+  /* =====================================================================
+   * 4. 汉字 12×12 点阵库（零 Canvas，直接由原生复选框渲染浮雕文字）
+   * ===================================================================== */
+  const HANZI_WORDS = [
+    {
+      label: '奇 迹',
+      left: [
+        '.....##.....',
+        '..########..',
+        '....#..#....',
+        '...#....#...',
+        '.##########.',
+        '.........#..',
+        '..#####..#..',
+        '..#...#..#..',
+        '..#...#..#..',
+        '..#####..#..',
+        '.........#..',
+        '.......###..'
+      ],
+      right: [
+        '.#.....#....',
+        '..#..######.',
+        '......#..#..',
+        '###...#..#..',
+        '..#..##..##.',
+        '.#...#.#.#.#',
+        '..#.#..#..#.',
+        '..#....#....',
+        '.#....##....',
+        '#..#########',
+        '#.....######',
+        '............'
+      ]
+    },
+    {
+      label: '原 生',
+      left: [
+        '.##########.',
+        '.#....#.....',
+        '.#..######..',
+        '.#..#....#..',
+        '.#..######..',
+        '.#..#....#..',
+        '.#..######..',
+        '.#.....#....',
+        '.#...#.#.#..',
+        '.#..#..#..#.',
+        '#......#....',
+        '#.....##....'
+      ],
+      right: [
+        '......#.....',
+        '...#..#.....',
+        '..#...#.....',
+        '..#########.',
+        '.#....#.....',
+        '......#.....',
+        '...#######..',
+        '......#.....',
+        '......#.....',
+        '......#.....',
+        '.##########.',
+        '............'
+      ]
+    },
+    {
+      label: '万 物',
+      left: [
+        '............',
+        '.##########.',
+        '.....#......',
+        '.....#......',
+        '.....######.',
+        '....#.....#.',
+        '....#.....#.',
+        '...#......#.',
+        '..#.......#.',
+        '.#........#.',
+        '#.......###.',
+        '............'
+      ],
+      right: [
+        '..#....#....',
+        '.#.#...#....',
+        '.#.#..#####.',
+        '.####.#.#.#.',
+        '...#..#.#.#.',
+        '...#..#.#.#.',
+        '.###.#.#..#.',
+        '##.#.#.#..#.',
+        '...#.#....#.',
+        '...#......#.',
+        '...#....###.',
+        '............'
+      ]
+    },
+    {
+      label: '表 单',
+      left: [
+        '.....#......',
+        '..########..',
+        '.....#......',
+        '...######...',
+        '.....#......',
+        '.##########.',
+        '....#..#....',
+        '...#....#...',
+        '..#.#..#.#..',
+        '.#..#.#...#.',
+        '....##.....#',
+        '............'
+      ],
+      right: [
+        '...#....#...',
+        '....#..#....',
+        '..########..',
+        '..#..#...#..',
+        '..########..',
+        '..#..#...#..',
+        '..########..',
+        '.....#......',
+        '.##########.',
+        '.....#......',
+        '.....#......',
+        '.....#......'
+      ]
+    }
+  ];
+
+  /* =====================================================================
+   * 5. 引擎 1：滑块磁流 (<input type="range"> × 176)
+   * ===================================================================== */
+  const RangeEngine = (() => {
+    const COLS = 16;
+    const ROWS = 11;
+    const N = COLS * ROWS;
+    const container = document.getElementById('scene-range');
+
+    const nodes = [];
+    const u = new Float32Array(N);
+    const v = new Float32Array(N);
+    const nextU = new Float32Array(N);
+    const lastVal = new Int16Array(N).fill(-1);
+    const lastAng = new Int16Array(N).fill(9999);
+    const lastZ = new Int16Array(N).fill(9999);
+    const lastTone = new Int8Array(N).fill(-1);
+
+    let pointerActive = false;
+    let px = 0.5;
+    let py = 0.5;
+    let source2X = 0.72;
+    let source2Y = 0.5;
+    let lockedIdx = -1;
+
+    function build() {
+      const frag = document.createDocumentFragment();
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const idx = r * COLS + c;
+          const cell = document.createElement('div');
+          cell.className = 'cell-range';
+
+          const inp = document.createElement('input');
+          inp.type = 'range';
+          inp.min = '0';
+          inp.max = '100';
+          inp.value = '50';
+          inp.className = 'native-range t-0';
+          inp.dataset.r = String(r);
+          inp.dataset.c = String(c);
+          inp.setAttribute('aria-label', `滑块 ${r + 1}-${c + 1}`);
+
+          // 真正反向拖拽交互：抓住任意原生滑块拖动，即向物理场注入能量！
+          inp.addEventListener('pointerdown', (ev) => {
+            ev.stopPropagation();
+            AudioEngine.ensure();
+            lockedIdx = idx;
+            inp.classList.add('locked');
+          });
+
+          inp.addEventListener('input', () => {
+            const norm = (Number(inp.value) - 50) / 50;
+            u[idx] = norm * 1.45;
+            v[idx] = norm * 0.45;
+            // 向四周邻格传导形变
+            if (c > 0) v[idx - 1] += norm * 0.28;
+            if (c < COLS - 1) v[idx + 1] += norm * 0.28;
+            if (r > 0) v[idx - COLS] += norm * 0.28;
+            if (r < ROWS - 1) v[idx + COLS] += norm * 0.28;
+
+            const f = PENTA_FREQS[c % PENTA_FREQS.length] * (r < 5 ? 1.5 : 1);
+            AudioEngine.playSoftHover(f, 0.2);
+          });
+
+          cell.appendChild(inp);
+          frag.appendChild(cell);
+          nodes.push(inp);
+        }
+      }
+      container.appendChild(frag);
+
+      window.addEventListener('pointerup', () => {
+        if (lockedIdx >= 0 && nodes[lockedIdx]) {
+          nodes[lockedIdx].classList.remove('locked');
+        }
+        lockedIdx = -1;
+      });
+
+      container.addEventListener('pointermove', (e) => {
+        const rect = container.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        pointerActive = true;
+
+        if (state.preset === 'interfere' && e.buttons === 1) {
+          source2X = px;
+          source2Y = py;
+        }
+
+        if (lockedIdx === -1 && (state.preset === 'magnet' || state.preset === 'vortex')) {
+          const cc = Math.min(COLS - 1, Math.max(0, Math.floor(px * COLS)));
+          const rr = Math.min(ROWS - 1, Math.max(0, Math.floor(py * ROWS)));
+          const ii = rr * COLS + cc;
+          v[ii] += 0.26 * (state.p1 / 65);
+          AudioEngine.playSoftHover(PENTA_FREQS[cc % PENTA_FREQS.length], 0.08);
+        }
+      });
+
+      container.addEventListener('pointerleave', () => {
+        pointerActive = false;
+      });
+
+      container.addEventListener('pointerdown', (e) => {
+        AudioEngine.ensure();
+        const rect = container.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width;
+        const ny = (e.clientY - rect.top) / rect.height;
+        if (state.preset === 'interfere') {
+          source2X = nx;
+          source2Y = ny;
+        }
+        injectWave(nx, ny, 1.35);
+      });
+
+      // 开场首屏立刻泛起一道优雅涟漪
+      injectWave(0.5, 0.5, 1.25);
+    }
+
+    function injectWave(nx, ny, strength = 1.2) {
+      const cc = Math.min(COLS - 1, Math.max(0, Math.floor(nx * COLS)));
+      const rr = Math.min(ROWS - 1, Math.max(0, Math.floor(ny * ROWS)));
+      for (let r = Math.max(0, rr - 2); r <= Math.min(ROWS - 1, rr + 2); r++) {
+        for (let c = Math.max(0, cc - 2); c <= Math.min(COLS - 1, cc + 2); c++) {
+          const d = Math.hypot(r - rr, c - cc);
+          if (d < 2.6) {
+            v[r * COLS + c] += Math.cos((d / 2.6) * Math.PI * 0.5) * strength;
+          }
+        }
+      }
+      AudioEngine.playPluck(PENTA_FREQS[cc % PENTA_FREQS.length], 0.24, 0.55);
+    }
+
+    function triggerNote(noteIdx) {
+      const nx = (noteIdx + 0.5) / 8;
+      injectWave(nx, 0.5, 1.5);
+      AudioEngine.playPluck(SCALE_FREQS[noteIdx], 0.3, 0.65);
+    }
+
+    function triggerPulse() {
+      injectWave(0.28 + Math.random() * 0.44, 0.3 + Math.random() * 0.4, 1.6);
+    }
+
+    function update(t, dt) {
+      const strength = state.p1 / 65;
+      const damp = 0.91 + (100 - state.p2) * 0.00075;
+      const speed = 0.22 + (state.p1 / 100) * 0.14;
+
+      // 物理波动步进（用于磁流、漩涡和交互叠加）
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const idx = r * COLS + c;
+          if (idx === lockedIdx) {
+            nextU[idx] = u[idx];
+            continue;
+          }
+          const left = c > 0 ? u[idx - 1] : 0;
+          const right = c < COLS - 1 ? u[idx + 1] : 0;
+          const up = r > 0 ? u[idx - COLS] : 0;
+          const down = r < ROWS - 1 ? u[idx + COLS] : 0;
+          const lap = (left + right + up + down) * 0.25 - u[idx];
+          v[idx] = (v[idx] + lap * speed * 1.45) * damp;
+          nextU[idx] = Math.max(-1.6, Math.min(1.6, u[idx] + v[idx]));
+        }
+      }
+      for (let i = 0; i < N; i++) u[i] = nextU[i];
+
+      // 如果没有指针活动，自动温和呼吸让首屏始终鲜活
+      const autoX = 0.5 + Math.cos(t * 0.75) * 0.3;
+      const autoY = 0.5 + Math.sin(t * 0.95) * 0.28;
+      const tx = pointerActive ? px : autoX;
+      const ty = pointerActive ? py : autoY;
+
+      let energySum = 0;
+      const preset = state.preset;
+      const cosA = Math.cos(t * 0.85);
+      const sinA = Math.sin(t * 0.85);
+      const cosB = Math.cos(t * 0.55);
+      const sinB = Math.sin(t * 0.55);
+
+      for (let r = 0; r < ROWS; r++) {
+        const ny = (r + 0.5) / ROWS;
+        for (let c = 0; c < COLS; c++) {
+          const idx = r * COLS + c;
+          const nx = (c + 0.5) / COLS;
+
+          let valNorm = 0.5;
+          let angDeg = 0;
+          let zPx = 0;
+          let tone = 0;
+
+          if (preset === 'magnet') {
+            const dx = tx - nx;
+            const dy = (ty - ny) * (ROWS / COLS);
+            const dist = Math.hypot(dx, dy);
+            const mag = Math.exp(-dist * 3.8) * 0.52 * strength;
+            const ambient = Math.sin(nx * 5.2 - t * 2.1 + ny * 3.1) * 0.16;
+            const wave = u[idx] * 0.48;
+            valNorm = 0.5 + ambient + wave + mag * Math.cos(dist * 10 - t * 4);
+            angDeg = (Math.atan2(dy, dx) * 180) / Math.PI + u[idx] * 28;
+            zPx = (wave + mag) * 44;
+            tone = Math.floor(Math.max(0, Math.min(7, (valNorm * 6.5 + dist * 2) % 7.99)));
+          } else if (preset === 'torus') {
+            // 3D 旋转环面隐式曲面切片与光照投影
+            const sx = (nx - 0.5) * 2.7;
+            const sy = (ny - 0.5) * 2.1;
+            const x1 = sx * cosA - sy * sinA;
+            const y1 = sx * sinA + sy * cosA;
+            const radial = Math.hypot(x1, y1);
+            const R = 0.72;
+            const tubeR = 0.36;
+            const dTube = radial - R;
+            const inside = tubeR * tubeR - dTube * dTube;
+            if (inside > 0) {
+              const zSurf = Math.sqrt(inside);
+              // 法线近似
+              const nr = dTube / tubeR;
+              const nz = zSurf / tubeR;
+              const lDot = Math.max(0, nr * (x1 / (radial + 0.001)) * 0.55 + nz * 0.8 + sinB * 0.25);
+              valNorm = 0.15 + lDot * 0.85 + u[idx] * 0.25;
+              angDeg = (Math.atan2(y1, x1) * 180) / Math.PI + 90 + cosB * 22;
+              zPx = zSurf * 92 + u[idx] * 26;
+              tone = Math.min(7, Math.max(0, Math.floor(lDot * 6.2) + 1));
+            } else {
+              const ripple = Math.sin(radial * 7 - t * 2.5) * 0.14 + u[idx] * 0.35;
+              valNorm = 0.12 + Math.max(0, ripple + 0.12);
+              angDeg = (Math.atan2(sy, sx) * 180) / Math.PI;
+              zPx = ripple * 20;
+              tone = 0;
+            }
+          } else if (preset === 'interfere') {
+            const d1 = Math.hypot(nx - 0.26, (ny - 0.5) * 0.7);
+            const d2 = Math.hypot(nx - source2X, (ny - source2Y) * 0.7);
+            const freq = 18 + (state.p1 / 100) * 14;
+            const w1 = Math.sin(d1 * freq - t * 4.2);
+            const w2 = Math.sin(d2 * freq - t * 4.2);
+            const sum = (w1 + w2) * 0.25 + u[idx] * 0.3;
+            valNorm = 0.5 + sum;
+            angDeg = (w1 - w2) * 42;
+            zPx = sum * 72;
+            tone = Math.min(7, Math.max(0, Math.floor((sum + 0.65) * 5.8)));
+          } else {
+            // 引力漩涡吸积盘
+            const dx = nx - tx;
+            const dy = (ny - ty) * (ROWS / COLS);
+            const dist = Math.hypot(dx, dy) + 0.015;
+            const baseAng = Math.atan2(dy, dx);
+            const swirl = baseAng + Math.PI * 0.42 + (0.28 / (dist + 0.16));
+            const stream = ((t * 1.4 - dist * 5.5) % 1 + 1) % 1;
+            const grav = Math.min(1, 0.22 / (dist + 0.14)) * strength;
+            valNorm = 0.15 + stream * 0.65 + u[idx] * 0.35;
+            angDeg = (swirl * 180) / Math.PI;
+            zPx = -grav * 56 + u[idx] * 26;
+            tone = Math.min(7, Math.max(0, Math.floor(grav * 5.5 + stream * 2)));
+          }
+
+          valNorm = Math.max(0, Math.min(1, valNorm));
+          energySum += Math.abs(valNorm - 0.5);
+
+          const inp = nodes[idx];
+          const valInt = Math.round(valNorm * 100);
+          const angInt = Math.round(angDeg);
+          const zInt = state.isoMode ? Math.round(zPx) : 0;
+
+          if (idx !== lockedIdx && valInt !== lastVal[idx]) {
+            inp.value = String(valInt);
+            lastVal[idx] = valInt;
+            state.domOpsThisSec++;
+          }
+          if (idx !== lockedIdx && angInt !== lastAng[idx]) {
+            inp.style.setProperty('--ang', angInt + 'deg');
+            lastAng[idx] = angInt;
+            state.domOpsThisSec++;
+          }
+          if (zInt !== lastZ[idx]) {
+            inp.style.setProperty('--z', zInt + 'px');
+            lastZ[idx] = zInt;
+            state.domOpsThisSec++;
+          }
+          if (tone !== lastTone[idx]) {
+            inp.className = `native-range t-${tone}` + (idx === lockedIdx ? ' locked' : '');
+            lastTone[idx] = tone;
+            state.domOpsThisSec++;
+          }
+        }
+      }
+
+      return Math.min(1, (energySum / N) * 3.2);
+    }
+
+    return { build, update, triggerNote, triggerPulse };
+  })();
+
+  /* =====================================================================
+   * 6. 引擎 2：单选示波琴 (<input type="radio"> × 480，真互斥 + 真 DFT 发声)
+   * ===================================================================== */
+  const RadioEngine = (() => {
+    const COLS = 32;
+    const ROWS = 15;
+    const MID = 7;
+    const container = document.getElementById('scene-radio');
+
+    // 每列一个数组，存放 15 个真实 <input type="radio">
+    const colsEls = [];
+    const lastRow = new Int8Array(COLS).fill(-1);
+    const y = new Float32Array(COLS); // 振幅 -1 .. +1
+    const vy = new Float32Array(COLS);
+    const nextY = new Float32Array(COLS);
+
+    // 重力弹珠态
+    const ballPos = new Float32Array(COLS).fill(1); // +1 表示落在底部
+    const ballVel = new Float32Array(COLS);
+
+    let dragging = false;
+    let holdCol = -1;
+    let sculptShapeIdx = 0;
+    const SCULPT_NAMES = ['正弦波', '方波', '锯齿波', '三角波'];
+    const HARMONIC_BARS = ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
+    let lastSpecStr = '▇▂▁▁▁';
+    let lastSpecMs = 0;
+
+    function computeHarmonicStr() {
+      const N = COLS;
+      const mags = [];
+      let maxM = 0.001;
+      for (let k = 1; k <= 6; k++) {
+        let re = 0;
+        let im = 0;
+        for (let n = 0; n < N; n++) {
+          const a = (2 * Math.PI * k * n) / N;
+          re += y[n] * Math.cos(a);
+          im -= y[n] * Math.sin(a);
+        }
+        const m = Math.hypot(re, im) / N;
+        mags.push(m);
+        if (m > maxM) maxM = m;
+      }
+      return mags.map(m => HARMONIC_BARS[Math.min(7, Math.floor((m / maxM) * 7.99))]).join('');
+    }
+
+    function onPresetEnter(presetId) {
+      if (presetId === 'gravity') {
+        for (let c = 0; c < COLS; c++) {
+          ballPos[c] = -0.95 + Math.sin(c * 0.28) * 0.42;
+          ballVel[c] = -0.015 * (c % 4);
+        }
+      } else if (presetId === 'sculpt') {
+        sculptShapeIdx = 0;
+        for (let c = 0; c < COLS; c++) {
+          const ph = c / COLS;
+          y[c] = Math.sin(ph * Math.PI * 2) * 0.78 + Math.sin(ph * Math.PI * 6) * 0.22;
+        }
+      } else if (presetId === 'pluck') {
+        for (let c = 1; c < COLS - 1; c++) {
+          vy[c] = Math.sin((c / (COLS - 1)) * Math.PI * 2) * 0.26;
+        }
+      }
+    }
+
+    function getMetaInfo() {
+      const shapeTag = state.preset === 'sculpt' ? ` · ${SCULPT_NAMES[sculptShapeIdx] || '手绘'}` : '';
+      return `${shapeTag} · 实时 DFT 谐波 ${lastSpecStr}`;
+    }
+
+    function build() {
+      const frag = document.createDocumentFragment();
+      for (let c = 0; c < COLS; c++) {
+        const colDiv = document.createElement('div');
+        colDiv.className = 'radio-col';
+        const colArr = [];
+        const tone = Math.floor((c / COLS) * 7.99);
+
+        for (let r = 0; r < ROWS; r++) {
+          const rad = document.createElement('input');
+          rad.type = 'radio';
+          rad.name = `osc-col-${c}`;
+          rad.value = String(r);
+          rad.className = `native-radio t-${tone}`;
+          rad.dataset.c = String(c);
+          rad.dataset.r = String(r);
+          rad.setAttribute('aria-label', `示波列 ${c + 1} 格 ${r + 1}`);
+          if (r === MID) rad.checked = true;
+
+          rad.addEventListener('change', () => {
+            if (rad.checked) {
+              AudioEngine.ensure();
+              applyPointerToCell(c, r, true);
+            }
+          });
+
+          colDiv.appendChild(rad);
+          colArr.push(rad);
+        }
+        colsEls.push(colArr);
+        frag.appendChild(colDiv);
+      }
+      container.appendChild(frag);
+
+      // 支持直接在单选框矩阵上流畅滑动“拨弦”或“画波”
+      function handlePtr(e, isDown) {
+        const rect = container.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const c = Math.max(0, Math.min(COLS - 1, Math.floor(((e.clientX - rect.left) / rect.width) * COLS)));
+        const r = Math.max(0, Math.min(ROWS - 1, Math.floor(((e.clientY - rect.top) / rect.height) * ROWS)));
+        holdCol = c;
+        applyPointerToCell(c, r, isDown);
+      }
+
+      container.addEventListener('pointerdown', (e) => {
+        AudioEngine.ensure();
+        dragging = true;
+        handlePtr(e, true);
+      });
+
+      container.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        handlePtr(e, false);
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (dragging && (state.preset === 'pluck' || state.preset === 'sculpt')) {
+          AudioEngine.playRadioWave(y, 261.63, 0.55, 0.28);
+        }
+        dragging = false;
+        holdCol = -1;
+      });
+
+      // 初始优美弦波
+      for (let c = 0; c < COLS; c++) {
+        y[c] = Math.sin((c / (COLS - 1)) * Math.PI * 2) * 0.72;
+      }
+    }
+
+    function applyPointerToCell(c, r, isClick) {
+      const amp = (r - MID) / MID; // -1 顶部 .. +1 底部
+      if (state.preset === 'gravity') {
+        ballPos[c] = amp;
+        ballVel[c] = -0.02;
+        if (isClick) {
+          AudioEngine.playGlassDrop(PENTA_FREQS[c % PENTA_FREQS.length] * 1.5, 0.16);
+        }
+      } else if (state.preset === 'sculpt') {
+        sculptShapeIdx = -1;
+        y[c] = amp;
+        if (c > 0) y[c - 1] = y[c - 1] * 0.55 + amp * 0.45;
+        if (c < COLS - 1) y[c + 1] = y[c + 1] * 0.55 + amp * 0.45;
+        AudioEngine.playSoftHover(PENTA_FREQS[c % PENTA_FREQS.length], 0.14);
+      } else {
+        // 拨弦 / 泛音按弦
+        y[c] = amp;
+        vy[c] = 0;
+        if (c > 0) y[c - 1] = y[c - 1] * 0.4 + amp * 0.6;
+        if (c < COLS - 1) y[c + 1] = y[c + 1] * 0.4 + amp * 0.6;
+        if (isClick) {
+          AudioEngine.playRadioWave(y, PENTA_FREQS[c % PENTA_FREQS.length], 0.42, 0.22);
+        }
+      }
+    }
+
+    function triggerNote(noteIdx) {
+      const freq = SCALE_FREQS[noteIdx];
+      if (state.preset === 'gravity') {
+        const startC = noteIdx * 4;
+        for (let k = 0; k < 4; k++) {
+          ballPos[startC + k] = -0.95 + k * 0.14;
+          ballVel[startC + k] = 0;
+        }
+        AudioEngine.playGlassDrop(freq * 1.25, 0.25);
+        return;
+      }
+
+      if (state.preset !== 'sculpt') {
+        const center = Math.round(((noteIdx + 0.5) / 8) * (COLS - 1));
+        for (let c = 1; c < COLS - 1; c++) {
+          const d = Math.abs(c - center);
+          if (d < 5) {
+            vy[c] += Math.cos((d / 5) * Math.PI * 0.5) * 0.42 * (noteIdx % 2 === 0 ? -1 : 1);
+          }
+        }
+      }
+      // 直接拿当前 32 列 <input type="radio"> 的几何波形用 DFT 演奏这个音符！
+      AudioEngine.playRadioWave(y, freq, 0.65, 0.34);
+    }
+
+    function triggerPulse() {
+      if (state.preset === 'gravity') {
+        // 下起一场重力弹珠雨
+        for (let c = 0; c < COLS; c++) {
+          ballPos[c] = -1 + Math.sin(c * 0.35) * 0.35;
+          ballVel[c] = -0.02 * (c % 3);
+        }
+        AudioEngine.playGlassDrop(523.25, 0.24);
+        return;
+      }
+
+      if (state.preset === 'sculpt') {
+        // 在经典电子声波间循环切换并立即试听！
+        sculptShapeIdx = (sculptShapeIdx + 1) % 4;
+        for (let c = 0; c < COLS; c++) {
+          const ph = c / COLS;
+          if (sculptShapeIdx === 0) y[c] = Math.sin(ph * Math.PI * 2) * 0.85; // 正弦
+          else if (sculptShapeIdx === 1) y[c] = ph < 0.5 ? -0.82 : 0.82; // 方波
+          else if (sculptShapeIdx === 2) y[c] = (ph * 2 - 1) * 0.88; // 锯齿
+          else y[c] = (Math.abs((ph * 4) % 4 - 2) - 1) * 0.88; // 三角
+        }
+        lastSpecStr = computeHarmonicStr();
+        updateLegend();
+        AudioEngine.playRadioWave(y, 261.63, 0.72, 0.34);
+        return;
+      }
+
+      // 拨弦并顺次琶音演奏当前单选框波表
+      for (let c = 1; c < COLS - 1; c++) {
+        vy[c] += Math.sin((c / (COLS - 1)) * Math.PI * (1 + (Math.floor(state.time) % 3))) * 0.32;
+      }
+      const chord = [261.63, 329.63, 392.00, 523.25];
+      chord.forEach((f, i) => {
+        setTimeout(() => {
+          if (state.engine === 'radio') AudioEngine.playRadioWave(y, f, 0.55, 0.22);
+        }, i * 110);
+      });
+    }
+
+    function update(t) {
+      const tension = 0.06 + (state.p1 / 100) * 0.22;
+      const damp = 0.945 + (100 - state.p2) * 0.00048;
+      let energySum = 0;
+
+      if (state.preset === 'pluck') {
+        // 一维波动方程（两端固定，真实琴弦弹性！）
+        for (let c = 1; c < COLS - 1; c++) {
+          if (dragging && Math.abs(c - holdCol) <= 1) {
+            nextY[c] = y[c];
+            continue;
+          }
+          const force = (y[c - 1] + y[c + 1] - 2 * y[c]) * tension;
+          vy[c] = (vy[c] + force) * damp;
+          nextY[c] = Math.max(-1, Math.min(1, y[c] + vy[c]));
+        }
+        nextY[0] = 0;
+        nextY[COLS - 1] = 0;
+        for (let c = 0; c < COLS; c++) y[c] = nextY[c];
+
+        // 能量极低时轻轻拨动，保持生动呼吸
+        let total = 0;
+        for (let c = 0; c < COLS; c++) total += Math.abs(y[c]) + Math.abs(vy[c]);
+        if (total < 0.35 && !dragging) {
+          for (let c = 1; c < COLS - 1; c++) {
+            vy[c] += Math.sin((c / (COLS - 1)) * Math.PI * 2) * 0.08;
+          }
+        }
+      } else if (state.preset === 'standing') {
+        const k1 = 0.28 + (state.p1 / 100) * 0.32;
+        const k2 = 0.45 + (state.p2 / 100) * 0.35;
+        for (let c = 0; c < COLS; c++) {
+          if (dragging && Math.abs(c - holdCol) <= 1) {
+            y[c] *= 0.2; // 模拟手指按住泛音节点！
+            continue;
+          }
+          const w1 = Math.sin(c * k1 - t * 3.4);
+          const w2 = Math.sin(c * k2 + t * 2.6);
+          y[c] = (w1 + w2) * 0.48;
+        }
+      } else if (state.preset === 'gravity') {
+        const grav = 0.008 + (state.p1 / 100) * 0.018;
+        const bounce = 0.62 + (100 - state.p2) * 0.0028;
+        for (let c = 0; c < COLS; c++) {
+          ballVel[c] += grav;
+          ballPos[c] += ballVel[c];
+          if (ballPos[c] >= 1) {
+            ballPos[c] = 1;
+            if (Math.abs(ballVel[c]) > 0.055) {
+              ballVel[c] = -ballVel[c] * bounce;
+              if (c % 2 === 0) {
+                AudioEngine.playSoftHover(PENTA_FREQS[c % PENTA_FREQS.length] * 1.25, Math.min(0.22, Math.abs(ballVel[c]) * 0.6));
+              }
+            } else {
+              ballVel[c] = 0;
+            }
+          } else if (ballPos[c] < -1) {
+            ballPos[c] = -1;
+            ballVel[c] = Math.abs(ballVel[c]) * 0.5;
+          }
+          y[c] = ballPos[c];
+        }
+      }
+      // sculpt 模式保持用户雕刻好的形状不动，仅实时同步显示
+
+      // 关键亮点：每帧仅更新最多 32 个 radio.checked = true，同列旧点由浏览器底层自动互斥取消！
+      for (let c = 0; c < COLS; c++) {
+        const row = Math.max(0, Math.min(ROWS - 1, Math.round((y[c] + 1) * 0.5 * (ROWS - 1))));
+        energySum += Math.abs(y[c]);
+        if (row !== lastRow[c]) {
+          colsEls[c][row].checked = true;
+          lastRow[c] = row;
+          state.domOpsThisSec++;
+        }
+      }
+
+      // 定期把 32 列 <radio> 的真实 DFT 谐波分布刷新到 legend，强化认知惊喜
+      const nowMs = performance.now();
+      if (nowMs - lastSpecMs > 240) {
+        lastSpecMs = nowMs;
+        const nextStr = computeHarmonicStr();
+        if (nextStr !== lastSpecStr) {
+          lastSpecStr = nextStr;
+          updateLegend();
+        }
+      }
+
+      return Math.min(1, (energySum / COLS) * 1.4);
+    }
+
+    return { build, update, triggerNote, triggerPulse, onPresetEnter, getMetaInfo };
+  })();
+
+  /* =====================================================================
+   * 7. 引擎 3：复选光影阵 (<input type="checkbox"> × 448，三态真光影 + 生命 + 汉字)
+   * ===================================================================== */
+  const CheckboxEngine = (() => {
+    const COLS = 28;
+    const ROWS = 16;
+    const N = COLS * ROWS;
+    const container = document.getElementById('scene-checkbox');
+
+    const nodes = [];
+    const lastState = new Int8Array(N).fill(-1); // 0=空 1=indeterminate横杠 2=checked打勾
+    const lastTone = new Int8Array(N).fill(-1);
+
+    // 康威生命游戏缓冲
+    let life = new Uint8Array(N);
+    let nextLife = new Uint8Array(N);
+    let lifeTrail = new Uint8Array(N); // 余温显示为 indeterminate 横杠！
+    let lastLifeTick = 0;
+
+    // 多米诺/汉字涟漪波场
+    const wave = new Float32Array(N);
+    const waveV = new Float32Array(N);
+    const nextWave = new Float32Array(N);
+
+    let px = 0.5;
+    let py = 0.4;
+    let drawing = false;
+    let wordIdx = 0;
+
+    function build() {
+      const frag = document.createDocumentFragment();
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const idx = r * COLS + c;
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.className = 'native-check t-0';
+          cb.dataset.r = String(r);
+          cb.dataset.c = String(c);
+          cb.setAttribute('aria-label', `像素勾选框 ${r + 1}-${c + 1}`);
+          frag.appendChild(cb);
+          nodes.push(cb);
+        }
+      }
+      container.appendChild(frag);
+
+      function paintAt(e, clickSplash) {
+        const rect = container.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = Math.max(0, Math.min(0.999, (e.clientX - rect.left) / rect.width));
+        const ny = Math.max(0, Math.min(0.999, (e.clientY - rect.top) / rect.height));
+        px = nx;
+        py = ny;
+        const c = Math.floor(nx * COLS);
+        const r = Math.floor(ny * ROWS);
+        const idx = r * COLS + c;
+
+        if (state.preset === 'life') {
+          life[idx] = 1;
+          if (c + 1 < COLS) life[idx + 1] = 1;
+          if (r + 1 < ROWS) life[idx + COLS] = 1;
+          AudioEngine.playSoftHover(PENTA_FREQS[c % PENTA_FREQS.length] * 1.5, 0.12);
+        } else {
+          // 投石激起复选框波澜
+          const rad = clickSplash ? 2 : 1;
+          for (let dr = -rad; dr <= rad; dr++) {
+            for (let dc = -rad; dc <= rad; dc++) {
+              const rr = r + dr;
+              const cc = c + dc;
+              if (rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS) {
+                waveV[rr * COLS + cc] += clickSplash ? 0.95 : 0.42;
+              }
+            }
+          }
+          if (clickSplash) {
+            AudioEngine.playGlassDrop(PENTA_FREQS[c % PENTA_FREQS.length] * 1.25, 0.2);
+          } else {
+            AudioEngine.playSoftHover(PENTA_FREQS[c % PENTA_FREQS.length] * 1.5, 0.08);
+          }
+        }
+      }
+
+      container.addEventListener('pointerdown', (e) => {
+        AudioEngine.ensure();
+        drawing = true;
+        paintAt(e, true);
+      });
+
+      container.addEventListener('pointermove', (e) => {
+        const rect = container.getBoundingClientRect();
+        if (rect.width && rect.height) {
+          px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        }
+        if (drawing || state.preset === 'hanzi' || state.preset === 'domino') {
+          if (drawing || state.preset === 'hanzi') {
+            paintAt(e, false);
+          }
+        }
+      });
+
+      window.addEventListener('pointerup', () => {
+        drawing = false;
+      });
+
+      seedLifePattern();
+    }
+
+    function seedLifePattern() {
+      life.fill(0);
+      lifeTrail.fill(0);
+      // 投放经典滑翔机 + 脉冲群落
+      const seeds = [
+        [2, 3], [3, 4], [4, 2], [4, 3], [4, 4],
+        [10, 8], [10, 9], [10, 10], [9, 10], [8, 9],
+        [5, 18], [5, 19], [6, 17], [6, 20], [7, 18], [7, 19],
+        [11, 20], [11, 21], [11, 22], [12, 21],
+        [3, 12], [4, 12], [5, 12], [4, 11], [4, 13]
+      ];
+      for (const [r, c] of seeds) {
+        if (r < ROWS && c < COLS) life[r * COLS + c] = 1;
+      }
+    }
+
+    function stepLife() {
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          let neighbors = 0;
+          for (let dr = -1; dr <= 1; dr++) {
+            for (let dc = -1; dc <= 1; dc++) {
+              if (dr === 0 && dc === 0) continue;
+              const rr = (r + dr + ROWS) % ROWS;
+              const cc = (c + dc + COLS) % COLS;
+              neighbors += life[rr * COLS + cc];
+            }
+          }
+          const idx = r * COLS + c;
+          const alive = life[idx];
+          const next = alive ? (neighbors === 2 || neighbors === 3 ? 1 : 0) : (neighbors === 3 ? 1 : 0);
+          nextLife[idx] = next;
+          // 刚刚死亡的细胞留下一帧半选横杠残影，质感极佳！
+          lifeTrail[idx] = alive && !next ? 1 : 0;
+        }
+      }
+      const tmp = life;
+      life = nextLife;
+      nextLife = tmp;
+    }
+
+    function getHanziBit(r, c) {
+      const word = HANZI_WORDS[wordIdx];
+      const hr = r - 2;
+      if (hr < 0 || hr >= 12) return 0;
+      if (c >= 1 && c < 13) {
+        return word.left[hr][c - 1] === '#' ? 1 : 0;
+      }
+      if (c >= 15 && c < 27) {
+        return word.right[hr][c - 15] === '#' ? 1 : 0;
+      }
+      return 0;
+    }
+
+    function setCheckboxVisual(idx, triState, tone) {
+      const cb = nodes[idx];
+      if (triState !== lastState[idx]) {
+        if (triState === 2) {
+          cb.indeterminate = false;
+          cb.checked = true;
+        } else if (triState === 1) {
+          cb.checked = false;
+          cb.indeterminate = true;
+        } else {
+          cb.indeterminate = false;
+          cb.checked = false;
+        }
+        lastState[idx] = triState;
+        state.domOpsThisSec++;
+      }
+      if (tone !== lastTone[idx]) {
+        cb.className = `native-check t-${tone}`;
+        lastTone[idx] = tone;
+        state.domOpsThisSec++;
+      }
+    }
+
+    function triggerNote(noteIdx) {
+      const c = Math.floor(((noteIdx + 0.5) / 8) * COLS);
+      const r = Math.floor(ROWS / 2);
+      if (state.preset === 'life') {
+        // 投放一个 R-pentomino 爆裂细胞种
+        const pts = [[0, 0], [-1, 0], [-1, 1], [0, -1], [1, 0]];
+        for (const [dr, dc] of pts) {
+          const rr = (r + dr + ROWS) % ROWS;
+          const cc = (c + dc + COLS) % COLS;
+          life[rr * COLS + cc] = 1;
+        }
+      } else {
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            const rr = r + dr;
+            const cc = c + dc;
+            if (rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS) {
+              waveV[rr * COLS + cc] += 1.1;
+            }
+          }
+        }
+      }
+      AudioEngine.playGlassDrop(SCALE_FREQS[noteIdx] * 1.5, 0.24);
+    }
+
+    function triggerPulse() {
+      if (state.preset === 'hanzi') {
+        wordIdx = (wordIdx + 1) % HANZI_WORDS.length;
+        // 换字时加一道全屏扫波
+        for (let i = 0; i < N; i++) waveV[i] += 0.45;
+        AudioEngine.playPluck(523.25, 0.28, 0.7);
+        if (engines[state.engine] && typeof engines[state.engine].onPresetEnter === 'function') {
+      engines[state.engine].onPresetEnter(state.preset);
+    }
+
+    updateLegend();
+        return;
+      }
+      if (state.preset === 'life') {
+        seedLifePattern();
+        AudioEngine.playGlassDrop(440, 0.25);
+        return;
+      }
+      const rc = Math.floor(ROWS * (0.3 + Math.random() * 0.4));
+      const cc = Math.floor(COLS * (0.25 + Math.random() * 0.5));
+      for (let dr = -2; dr <= 2; dr++) {
+        for (let dc = -2; dc <= 2; dc++) {
+          const rr = rc + dr;
+          const cc2 = cc + dc;
+          if (rr >= 0 && rr < ROWS && cc2 >= 0 && cc2 < COLS) {
+            waveV[rr * COLS + cc2] += 1.25;
+          }
+        }
+      }
+      AudioEngine.playGlassDrop(392, 0.25);
+    }
+
+    function onPresetEnter(presetId) {
+      if (presetId === 'life') {
+        let aliveCount = 0;
+        for (let i = 0; i < N; i++) aliveCount += life[i];
+        if (aliveCount < 8) seedLifePattern();
+      } else if (presetId === 'domino') {
+        wave.fill(0);
+        waveV.fill(0);
+        const pts = [[8, 14], [5, 7], [11, 21]];
+        for (const [rr, cc] of pts) {
+          for (let dr = -2; dr <= 2; dr++) {
+            for (let dc = -2; dc <= 2; dc++) {
+              const r2 = rr + dr;
+              const c2 = cc + dc;
+              if (r2 >= 0 && r2 < ROWS && c2 >= 0 && c2 < COLS) {
+                waveV[r2 * COLS + c2] += 1.05;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    function getCurrentWordLabel() {
+      return HANZI_WORDS[wordIdx].label;
+    }
+
+    function update(t, nowMs) {
+      // 更新波场
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const idx = r * COLS + c;
+          const l = c > 0 ? wave[idx - 1] : 0;
+          const ri = c < COLS - 1 ? wave[idx + 1] : 0;
+          const u = r > 0 ? wave[idx - COLS] : 0;
+          const d = r < ROWS - 1 ? wave[idx + COLS] : 0;
+          const lap = (l + ri + u + d) * 0.25 - wave[idx];
+          waveV[idx] = (waveV[idx] + lap * 0.36) * 0.91;
+          nextWave[idx] = Math.max(-1.5, Math.min(1.5, wave[idx] + waveV[idx]));
+        }
+      }
+      for (let i = 0; i < N; i++) wave[i] = nextWave[i];
+
+      let activeCount = 0;
+      const preset = state.preset;
+      const threshShift = (state.p2 - 55) * 0.004;
+
+      if (preset === 'life') {
+        const interval = Math.max(55, 290 - state.p1 * 2.2);
+        if (nowMs - lastLifeTick > interval) {
+          lastLifeTick = nowMs;
+          stepLife();
+        }
+        for (let i = 0; i < N; i++) {
+          const tri = life[i] ? 2 : (lifeTrail[i] ? 1 : 0);
+          if (tri > 0) activeCount++;
+          const c = i % COLS;
+          const tone = tri === 2 ? Math.floor((c / COLS) * 6) : 7;
+          setCheckboxVisual(i, tri, tone);
+        }
+      } else if (preset === 'ray3d') {
+        // 纯无 Canvas 的 3D 球体 + 光环实时漫反射着色器！
+        const speed = 0.6 + (state.p1 / 100) * 1.4;
+        const lx = (px - 0.5) * 2.4;
+        const ly = (py - 0.5) * 2.4;
+        const lz = 1.25;
+        const lLen = Math.hypot(lx, ly, lz);
+        const nlx = lx / lLen;
+        const nly = ly / lLen;
+        const nlz = lz / lLen;
+
+        const rot = t * speed;
+        const tiltSin = Math.sin(0.42 + Math.sin(rot * 0.5) * 0.16);
+        const tiltCos = Math.cos(0.42 + Math.sin(rot * 0.5) * 0.16);
+        for (let r = 0; r < ROWS; r++) {
+          const sy = ((r + 0.5) / ROWS - 0.5) * 2.2;
+          for (let c = 0; c < COLS; c++) {
+            const idx = r * COLS + c;
+            const sx = ((c + 0.5) / COLS - 0.5) * 3.2;
+            // 3D 行星 + 倾斜土星光环 + 轨道卫星（三态：亮面打勾、光环/半影横杠、暗面空心）
+            const d2 = sx * sx + sy * sy;
+            const rx = sx * tiltCos - sy * tiltSin;
+            const ry = (sx * tiltSin + sy * tiltCos) * 2.65;
+            const ringR = Math.hypot(rx, ry);
+            const onRing = ringR > 0.94 && ringR < 1.38;
+            const satX = Math.cos(rot * 1.15) * 1.24;
+            const satY = Math.sin(rot * 1.15) * 0.52;
+            const ds2 = (sx - satX) * (sx - satX) + (sy - satY) * (sy - satY);
+
+            let lum = -1;
+            let tone = 0;
+            const ringInFront = onRing && ry > 0;
+            if (ringInFront) {
+              const shimmer = Math.sin(ringR * 18 - rot * 3) * 0.18;
+              lum = 0.34 + shimmer + wave[idx] * 0.4;
+              tone = 4;
+            } else if (d2 < 0.66) {
+              const sz = Math.sqrt(0.66 - d2);
+              const inv = 1 / Math.sqrt(0.66);
+              const dot = sx * inv * nlx + sy * inv * nly + sz * inv * nlz;
+              const band = Math.sin(sy * 8.5 + rot * 1.2) * 0.14;
+              lum = dot + band + wave[idx] * 0.4;
+              tone = lum > 0.64 ? 4 : (lum > 0.28 ? 0 : 7);
+            } else if (onRing) {
+              const shimmer = Math.sin(ringR * 18 - rot * 3) * 0.16;
+              lum = 0.28 + shimmer + wave[idx] * 0.35;
+              tone = 1;
+            } else if (ds2 < 0.085) {
+              lum = 0.88;
+              tone = 5;
+            } else {
+              const bg = Math.sin(Math.hypot(sx, sy) * 5 - rot * 2) * 0.24 + wave[idx] * 0.55;
+              if (bg > 0.44) {
+                lum = 0.24;
+                tone = 2;
+              }
+            }
+
+            let tri = 0;
+            if (lum > 0.46 + threshShift) tri = 2;
+            else if (lum > 0.16 + threshShift) tri = 1;
+            if (tri > 0) activeCount++;
+            setCheckboxVisual(idx, tri, tone);
+          }
+        }
+      } else if (preset === 'hanzi') {
+        const sweep = ((t * (0.55 + state.p1 / 120)) % 2.4) - 0.7;
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const idx = r * COLS + c;
+            const bit = getHanziBit(r, c);
+            // 邻域检测做半选横杠描边
+            let near = 0;
+            if (!bit) {
+              if (c > 0 && getHanziBit(r, c - 1)) near = 1;
+              else if (c < COLS - 1 && getHanziBit(r, c + 1)) near = 1;
+              else if (r > 0 && getHanziBit(r - 1, c)) near = 1;
+              else if (r < ROWS - 1 && getHanziBit(r + 1, c)) near = 1;
+            }
+            const distSweep = Math.abs(c / COLS - sweep);
+            const gloss = Math.exp(-distSweep * 9);
+            const disturb = wave[idx];
+
+            let tri = 0;
+            let tone = 0;
+            if (bit) {
+              tri = disturb > 0.55 ? 1 : 2;
+              tone = gloss > 0.45 ? 5 : (c < 14 ? 0 : 7);
+            } else if (near && (gloss > 0.28 || Math.abs(disturb) > 0.18)) {
+              tri = 1;
+              tone = 4;
+            } else if (Math.abs(disturb) > 0.35) {
+              tri = disturb > 0.65 ? 2 : 1;
+              tone = 2;
+            }
+            if (tri > 0) activeCount++;
+            setCheckboxVisual(idx, tri, tone);
+          }
+        }
+      } else {
+        // 多米诺水波：自动间歇轻滴水珠 + 点击爆浪
+        if (Math.sin(t * 2.1) > 0.992) {
+          const rc = Math.floor(Math.random() * ROWS);
+          const cc = Math.floor(Math.random() * COLS);
+          waveV[rc * COLS + cc] += 1.25;
+        }
+        for (let i = 0; i < N; i++) {
+          const w = wave[i];
+          let tri = 0;
+          if (w > 0.26 + threshShift) tri = 2;
+          else if (w > 0.08 + threshShift || w < -0.22) tri = 1;
+          if (tri > 0) activeCount++;
+          const tone = w > 0.55 ? 5 : (w > 0.2 ? 0 : (w < 0 ? 3 : 7));
+          setCheckboxVisual(i, tri, tone);
+        }
+      }
+
+      return Math.min(1, (activeCount / N) * 2.2);
+    }
+
+    return { build, update, triggerNote, triggerPulse, getCurrentWordLabel, onPresetEnter };
+  })();
+
+  /* =====================================================================
+   * 8. 引擎 4：仪表浮雕海 (<meter> × 192，浏览器原生绿/黄/红三段色引擎)
+   * ===================================================================== */
+  const MeterEngine = (() => {
+    const COLS = 16;
+    const ROWS = 12;
+    const N = COLS * ROWS;
+    const container = document.getElementById('scene-meter');
+
+    const nodes = [];
+    const u = new Float32Array(N);
+    const v = new Float32Array(N);
+    const nextU = new Float32Array(N);
+    const specCols = new Float32Array(COLS);
+    const lastVal = new Int16Array(N).fill(-1);
+    const lastZ = new Int16Array(N).fill(9999);
+
+    let px = 0.5;
+    let py = 0.5;
+    let pointerIn = false;
+
+    function build() {
+      const frag = document.createDocumentFragment();
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'cell-meter';
+          const m = document.createElement('meter');
+          // 核心奥义：optimum=0.12 < low=0.34 < high=0.67
+          // 浏览器内核原生自动将低值染绿、中值染黄、高值染红！无需写死颜色代码！
+          m.min = 0;
+          m.max = 1;
+          m.low = 0.34;
+          m.high = 0.67;
+          m.optimum = 0.12;
+          m.value = 0.25;
+          m.className = 'native-meter';
+          m.dataset.r = String(r);
+          m.dataset.c = String(c);
+          m.setAttribute('aria-label', `原生仪表 ${r + 1}-${c + 1}`);
+          cell.appendChild(m);
+          frag.appendChild(cell);
+          nodes.push(m);
+        }
+      }
+      container.appendChild(frag);
+
+      container.addEventListener('pointermove', (e) => {
+        const rect = container.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        pointerIn = true;
+
+        if (state.preset === 'tsunami') {
+          const c = Math.min(COLS - 1, Math.max(0, Math.floor(px * COLS)));
+          const r = Math.min(ROWS - 1, Math.max(0, Math.floor(py * ROWS)));
+          v[r * COLS + c] += 0.35 * (state.p1 / 65);
+        }
+      });
+
+      container.addEventListener('pointerleave', () => {
+        pointerIn = false;
+      });
+
+      container.addEventListener('pointerdown', (e) => {
+        AudioEngine.ensure();
+        const rect = container.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width;
+        const ny = (e.clientY - rect.top) / rect.height;
+        splash(nx, ny, 1.35);
+      });
+
+      splash(0.5, 0.5, 1.2);
+    }
+
+    function splash(nx, ny, power = 1.2) {
+      const cc = Math.min(COLS - 1, Math.max(0, Math.floor(nx * COLS)));
+      const rr = Math.min(ROWS - 1, Math.max(0, Math.floor(ny * ROWS)));
+      for (let r = Math.max(0, rr - 2); r <= Math.min(ROWS - 1, rr + 2); r++) {
+        for (let c = Math.max(0, cc - 2); c <= Math.min(COLS - 1, cc + 2); c++) {
+          const d = Math.hypot(r - rr, c - cc);
+          if (d < 2.6) {
+            v[r * COLS + c] += Math.cos((d / 2.6) * Math.PI * 0.5) * power;
+          }
+        }
+      }
+      if (state.preset === 'spectrum') {
+        specCols[cc] = 1.0;
+        if (cc > 0) specCols[cc - 1] = Math.max(specCols[cc - 1], 0.75);
+        if (cc < COLS - 1) specCols[cc + 1] = Math.max(specCols[cc + 1], 0.75);
+      }
+      AudioEngine.playSwell(PENTA_FREQS[cc % PENTA_FREQS.length], 0.22);
+    }
+
+    function triggerNote(noteIdx) {
+      const colA = noteIdx * 2;
+      specCols[colA] = 1.0;
+      specCols[Math.min(COLS - 1, colA + 1)] = 0.85;
+      splash((noteIdx + 0.5) / 8, 0.5, 1.4);
+      AudioEngine.playSwell(SCALE_FREQS[noteIdx], 0.28);
+    }
+
+    function triggerPulse() {
+      if (state.preset === 'spectrum') {
+        for (let c = 0; c < COLS; c++) {
+          specCols[c] = 0.35 + Math.random() * 0.65;
+        }
+        AudioEngine.playSwell(329.63, 0.28);
+        return;
+      }
+      splash(0.3 + Math.random() * 0.4, 0.3 + Math.random() * 0.4, 1.55);
+    }
+
+    function update(t) {
+      const power = state.p1 / 65;
+      const spd = 0.55 + (state.p2 / 100) * 1.4;
+
+      // 二维水波步进
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const idx = r * COLS + c;
+          const l = c > 0 ? u[idx - 1] : 0;
+          const ri = c < COLS - 1 ? u[idx + 1] : 0;
+          const up = r > 0 ? u[idx - COLS] : 0;
+          const dn = r < ROWS - 1 ? u[idx + COLS] : 0;
+          const lap = (l + ri + up + dn) * 0.25 - u[idx];
+          v[idx] = (v[idx] + lap * 0.34) * 0.92;
+          nextU[idx] = Math.max(-1.2, Math.min(1.2, u[idx] + v[idx]));
+        }
+      }
+      for (let i = 0; i < N; i++) u[i] = nextU[i];
+
+      // 频谱节拍演化
+      if (state.preset === 'spectrum') {
+        const beat = Math.pow(Math.max(0, Math.sin(t * 4.2 * spd)), 5);
+        for (let c = 0; c < COLS; c++) {
+          const autoBar = (Math.sin(c * 0.55 + t * 3.2 * spd) * 0.5 + 0.5) * (0.42 + beat * 0.52);
+          specCols[c] = Math.max(autoBar, specCols[c] * 0.92);
+        }
+      }
+
+      const cx = pointerIn ? px : 0.5 + Math.cos(t * 0.7 * spd) * 0.26;
+      const cy = pointerIn ? py : 0.5 + Math.sin(t * 0.9 * spd) * 0.26;
+      let sum = 0;
+
+      for (let r = 0; r < ROWS; r++) {
+        const ny = (r + 0.5) / ROWS;
+        for (let c = 0; c < COLS; c++) {
+          const idx = r * COLS + c;
+          const nx = (c + 0.5) / COLS;
+          let val = 0.2;
+
+          if (state.preset === 'tsunami') {
+            const swell = Math.sin(nx * 5 - t * 2.4 * spd) * Math.cos(ny * 4 + t * 1.7 * spd) * 0.22;
+            val = 0.36 + swell + u[idx] * 0.65 * power;
+          } else if (state.preset === 'volcano') {
+            const terrain =
+              (Math.sin(nx * 6.5 + t * 0.7 * spd) * Math.cos(ny * 5.2 - t * 0.5 * spd)) * 0.24 +
+              Math.sin((nx + ny) * 8 - t * 1.1 * spd) * 0.14;
+            const dist = Math.hypot(nx - cx, ny - cy);
+            const peak = Math.exp(-dist * 4.2) * 0.68 * power;
+            val = 0.26 + terrain + peak + u[idx] * 0.35;
+          } else if (state.preset === 'spectrum') {
+            // 底部向上亮起的经典 3D 音频柱阵，顶部高能段自动变红！
+            const h = specCols[c] * power;
+            const rowFromBottom = (ROWS - 1 - r) / (ROWS - 1);
+            if (rowFromBottom <= h) {
+              val = 0.18 + (rowFromBottom / Math.max(0.15, h)) * 0.78;
+            } else {
+              val = Math.max(0.05, 0.18 - (rowFromBottom - h) * 0.45);
+            }
+          } else {
+            // 双星旋臂
+            const dx = nx - cx;
+            const dy = ny - cy;
+            const d = Math.hypot(dx, dy);
+            const ang = Math.atan2(dy, dx);
+            const arm = Math.sin(ang * 2 + d * 12 - t * 3.2 * spd) * 0.5 + 0.5;
+            val = 0.14 + arm * Math.exp(-d * 1.2) * 0.85 * power + u[idx] * 0.3;
+          }
+
+          val = Math.max(0.04, Math.min(0.98, val));
+          sum += val;
+
+          const qVal = Math.round(val * 50); // 0.02 步长，显著减少无效 DOM 写入
+          const zPx = state.isoMode ? Math.round(val * 68) : 0;
+          const m = nodes[idx];
+
+          if (qVal !== lastVal[idx]) {
+            m.value = qVal / 50;
+            m.style.setProperty('--sy', (0.78 + (qVal / 50) * 0.46).toFixed(2));
+            lastVal[idx] = qVal;
+            state.domOpsThisSec++;
+          }
+          if (zPx !== lastZ[idx]) {
+            m.style.setProperty('--z', zPx + 'px');
+            lastZ[idx] = zPx;
+            state.domOpsThisSec++;
+          }
+        }
+      }
+
+      return Math.min(1, sum / N);
+    }
+
+    return { build, update, triggerNote, triggerPulse };
+  })();
+
+  /* =====================================================================
+   * 9. 引擎 5：折叠虹膜 (12 层真嵌套 <details> + 16 片环翼 <details>)
+   * ===================================================================== */
+  const DetailsEngine = (() => {
+    const RING_COUNT = 12;
+    const WING_COUNT = 16;
+    const container = document.getElementById('scene-details');
+
+    const rings = [];
+    const wings = [];
+    const RING_COLORS = [
+      '#1E5EFF', '#1572F3', '#0D8CE8', '#0FA396', '#169C6B', '#65A30D',
+      '#CA8A04', '#D98A16', '#EA580C', '#E24A2B', '#DC3445', '#6D4AFF'
+    ];
+    const WING_TEXTS = [
+      'open=true · 原生展开态', '无 Canvas · 纯属性驱动', '语义化折叠元素激活',
+      'HTML5 规范级折纸机', 'DOM 树实时重构中', '原生三角指示器联动',
+      '递归层级光圈共振', '零外链纯文档造物'
+    ];
+
+    let lastStepMs = 0;
+    let ringPhase = 0;
+    let wingWave = 0;
+    let dominoTimers = [];
+
+    function build() {
+      const leftWing = document.createElement('div');
+      leftWing.className = 'wing-col';
+      const coreWrap = document.createElement('div');
+      coreWrap.className = 'iris-core-wrap';
+      const rightWing = document.createElement('div');
+      rightWing.className = 'wing-col';
+
+      // 左右共 16 片独立折纸翼
+      for (let i = 0; i < WING_COUNT; i++) {
+        const isLeft = i < WING_COUNT / 2;
+        const det = document.createElement('details');
+        det.className = 'wing-det';
+        det.style.setProperty('--slide', isLeft ? '7px' : '-7px');
+        det.dataset.idx = String(i);
+        if (i % 2 === 0) det.open = true;
+
+        const sum = document.createElement('summary');
+        const num = String(i + 1).padStart(2, '0');
+        sum.textContent = `${isLeft ? 'L' : 'R'}-${num} · <details>`;
+
+        const body = document.createElement('div');
+        body.className = 'wing-body';
+        body.textContent = WING_TEXTS[i % WING_TEXTS.length];
+
+        det.appendChild(sum);
+        det.appendChild(body);
+
+        sum.addEventListener('click', () => {
+          AudioEngine.ensure();
+          const willOpen = !det.open;
+          AudioEngine.playShutter(i, willOpen);
+          if (state.preset === 'domino_det') {
+            triggerDominoFromWing(i, willOpen);
+          }
+        });
+
+        wings.push(det);
+        (isLeft ? leftWing : rightWing).appendChild(det);
+      }
+
+      // 中央 12 层货真价实的逐层嵌套 <details> 递归光圈！
+      let parentEl = coreWrap;
+      for (let d = 0; d < RING_COUNT; d++) {
+        const det = document.createElement('details');
+        det.className = 'nest-det';
+        det.open = true;
+        det.dataset.depth = String(d);
+        det.style.setProperty('--ring-col', RING_COLORS[d % RING_COLORS.length]);
+
+        const sum = document.createElement('summary');
+        sum.textContent = `层级 ${String(d + 1).padStart(2, '0')} · <details>`;
+
+        sum.addEventListener('click', () => {
+          AudioEngine.ensure();
+          const willOpen = !det.open;
+          AudioEngine.playShutter(d, willOpen);
+          if (state.preset === 'domino_det') {
+            triggerDominoFromRing(d, willOpen);
+          }
+        });
+
+        det.appendChild(sum);
+        parentEl.appendChild(det);
+        rings.push(det);
+        parentEl = det;
+      }
+
+      const heart = document.createElement('div');
+      heart.className = 'iris-heart';
+      heart.textContent = '原生核心 · OPEN';
+      parentEl.appendChild(heart);
+
+      container.appendChild(leftWing);
+      container.appendChild(coreWrap);
+      container.appendChild(rightWing);
+    }
+
+    function clearDomino() {
+      dominoTimers.forEach(clearTimeout);
+      dominoTimers = [];
+    }
+
+    function triggerDominoFromWing(startIdx, targetOpen) {
+      clearDomino();
+      for (let i = 0; i < WING_COUNT; i++) {
+        if (i === startIdx) continue;
+        const dist = Math.abs(i - startIdx);
+        const tid = setTimeout(() => {
+          if (state.engine !== 'details') return;
+          wings[i].open = targetOpen;
+          state.domOpsThisSec++;
+          AudioEngine.playShutter(i, targetOpen);
+        }, dist * 75);
+        dominoTimers.push(tid);
+      }
+      // 同步涟漪到中央光圈
+      for (let d = 0; d < RING_COUNT; d++) {
+        const tid = setTimeout(() => {
+          if (state.engine !== 'details') return;
+          rings[d].open = targetOpen || d < 4;
+          state.domOpsThisSec++;
+        }, (d + 2) * 65);
+        dominoTimers.push(tid);
+      }
+    }
+
+    function triggerDominoFromRing(depth, targetOpen) {
+      clearDomino();
+      for (let d = depth + 1; d < RING_COUNT; d++) {
+        const tid = setTimeout(() => {
+          if (state.engine !== 'details') return;
+          rings[d].open = targetOpen;
+          state.domOpsThisSec++;
+          AudioEngine.playShutter(d, targetOpen);
+        }, (d - depth) * 70);
+        dominoTimers.push(tid);
+      }
+    }
+
+    function triggerNote(noteIdx) {
+      const wL = noteIdx;
+      const wR = noteIdx + 8;
+      if (wings[wL]) {
+        wings[wL].open = !wings[wL].open;
+        state.domOpsThisSec++;
+      }
+      if (wings[wR]) {
+        wings[wR].open = !wings[wR].open;
+        state.domOpsThisSec++;
+      }
+      const rIdx = Math.min(RING_COUNT - 1, Math.floor((noteIdx / 7) * (RING_COUNT - 1)));
+      if (rings[rIdx]) {
+        rings[rIdx].open = true;
+        state.domOpsThisSec++;
+      }
+      AudioEngine.playPluck(SCALE_FREQS[noteIdx] * 1.25, 0.25, 0.5);
+    }
+
+    function triggerPulse() {
+      // 华丽的机械快门收合再逐层绽放！
+      clearDomino();
+      for (let d = RING_COUNT - 1; d >= 0; d--) {
+        const tid = setTimeout(() => {
+          if (state.engine !== 'details') return;
+          rings[d].open = false;
+          state.domOpsThisSec++;
+          AudioEngine.playShutter(d, false);
+        }, (RING_COUNT - 1 - d) * 45);
+        dominoTimers.push(tid);
+      }
+      for (let d = 0; d < RING_COUNT; d++) {
+        const tid = setTimeout(() => {
+          if (state.engine !== 'details') return;
+          rings[d].open = true;
+          state.domOpsThisSec++;
+          AudioEngine.playShutter(d, true);
+        }, RING_COUNT * 45 + 160 + d * 55);
+        dominoTimers.push(tid);
+      }
+    }
+
+    function update(t, nowMs) {
+      const preset = state.preset;
+      const twistAmt = (state.p2 / 100) * 5.2;
+      let openCount = 0;
+
+      // 实时旋扭中心递归隧道，制造《盗梦空间》螺旋感
+      for (let d = 0; d < RING_COUNT; d++) {
+        const twist = state.rawMode ? 0 : Math.sin(t * 1.25 + d * 0.38) * twistAmt;
+        const z = state.isoMode ? d * 10 : 0;
+        rings[d].style.setProperty('--twist', twist.toFixed(2) + 'deg');
+        rings[d].style.setProperty('--z', z + 'px');
+        if (rings[d].open) openCount++;
+      }
+
+      if (preset === 'manual' || preset === 'domino_det') {
+        for (let i = 0; i < WING_COUNT; i++) if (wings[i].open) openCount++;
+        return Math.min(1, openCount / (RING_COUNT + WING_COUNT));
+      }
+
+      const stepInterval = Math.max(95, 360 - state.p1 * 2.5);
+      if (nowMs - lastStepMs > stepInterval) {
+        lastStepMs = nowMs;
+        if (preset === 'inception') {
+          // 递归光圈向内收合又逐层掘进展开！
+          ringPhase = (ringPhase + 1) % (RING_COUNT * 2);
+          const depthOpen = ringPhase < RING_COUNT ? ringPhase + 1 : RING_COUNT * 2 - ringPhase;
+          for (let d = 0; d < RING_COUNT; d++) {
+            const shouldOpen = d < depthOpen;
+            if (rings[d].open !== shouldOpen) {
+              rings[d].open = shouldOpen;
+              state.domOpsThisSec++;
+            }
+          }
+          // 同步两翼折纸波动
+          wingWave = (wingWave + 1) % 8;
+          for (let i = 0; i < 8; i++) {
+            const openWing = Math.abs(i - wingWave) <= 1;
+            if (wings[i].open !== openWing) {
+              wings[i].open = openWing;
+              state.domOpsThisSec++;
+            }
+            if (wings[i + 8].open !== openWing) {
+              wings[i + 8].open = openWing;
+              state.domOpsThisSec++;
+            }
+          }
+        } else if (preset === 'butterfly') {
+          // 中央全开，两侧翼叶对称优雅起伏呼吸
+          for (let d = 0; d < RING_COUNT; d++) {
+            if (!rings[d].open) {
+              rings[d].open = true;
+              state.domOpsThisSec++;
+            }
+          }
+          wingWave = (wingWave + 1) % 16;
+          for (let i = 0; i < 8; i++) {
+            const ph = Math.sin((wingWave / 16) * Math.PI * 2 + i * 0.72);
+            const should = ph > 0.15;
+            if (wings[i].open !== should) {
+              wings[i].open = should;
+              state.domOpsThisSec++;
+            }
+            if (wings[15 - i].open !== should) {
+              wings[15 - i].open = should;
+              state.domOpsThisSec++;
+            }
+          }
+        }
+      }
+
+      for (let i = 0; i < WING_COUNT; i++) if (wings[i].open) openCount++;
+      return Math.min(1, openCount / (RING_COUNT + WING_COUNT));
+    }
+
+    function onPresetEnter(presetId) {
+      clearDomino();
+      if (presetId === 'manual') {
+        rings.forEach(r => { r.open = true; });
+        wings.forEach((w, i) => { w.open = i % 2 === 0; });
+      } else if (presetId === 'domino_det') {
+        rings.forEach(r => { r.open = true; });
+        triggerDominoFromWing(0, true);
+      }
+    }
+
+    return { build, update, triggerNote, triggerPulse, clearDomino, onPresetEnter };
+  })();
+
+  /* =====================================================================
+   * 10. 活体 DOM 显微镜（实时验证 0 Canvas + 实时序列化指针下真实元素）
+   * ===================================================================== */
+  const Inspector = (() => {
+    const panel = document.getElementById('inspector');
+    const statCanvas = document.getElementById('stat-canvas');
+    const statNodes = document.getElementById('stat-nodes');
+    const statOps = document.getElementById('stat-ops');
+    const statFps = document.getElementById('stat-fps');
+    const codeBox = document.getElementById('insp-code');
+    const stageViewport = document.getElementById('stage-viewport');
+
+    stageViewport.addEventListener('pointerover', (e) => {
+      const target = e.target;
+      if (target && /^(INPUT|METER|DETAILS|SUMMARY)$/.test(target.tagName)) {
+        state.lastHoverEl = target;
+      }
+    });
+
+    function formatElement(el) {
+      if (!el || !el.isConnected) {
+        return '将鼠标移至舞台任意原生控件上，此处将实时直播它的真实 HTML 标签与动态属性…';
+      }
+      const tag = el.tagName.toLowerCase();
+      if (tag === 'input') {
+        const type = el.type;
+        if (type === 'range') {
+          const ang = el.style.getPropertyValue('--ang') || '0deg';
+          const z = el.style.getPropertyValue('--z') || '0px';
+          return `<input type="range" min="0" max="100" value="${el.value}" style="--ang:${ang}; --z:${z}">`;
+        }
+        if (type === 'radio') {
+          return `<input type="radio" name="${el.name}" value="${el.value}"${el.checked ? ' checked' : ''}>`;
+        }
+        if (type === 'checkbox') {
+          const tri = el.indeterminate ? ' [DOM: indeterminate=true]' : (el.checked ? ' checked' : '');
+          return `<input type="checkbox"${tri} data-pos="${el.dataset.r},${el.dataset.c}">`;
+        }
+      }
+      if (tag === 'meter') {
+        return `<meter min="0" max="1" low="0.34" high="0.67" optimum="0.12" value="${Number(el.value).toFixed(2)}">`;
+      }
+      if (tag === 'details' || tag === 'summary') {
+        const det = tag === 'details' ? el : el.parentElement;
+        const depth = det.dataset.depth !== undefined ? ` data-depth="${det.dataset.depth}"` : '';
+        return `<details${det.open ? ' open' : ''}${depth}>\n  <summary>${det.querySelector('summary')?.textContent || ''}</summary>\n</details>`;
+      }
+      return `<${tag}>`;
+    }
+
+    function render() {
+      if (!state.inspectorOpen) return;
+      statCanvas.textContent = String(document.querySelectorAll('canvas').length);
+      statNodes.textContent = String(ENGINE_META[state.engine].count);
+      statOps.textContent = `${state.domOpsDisplay} /s`;
+      statFps.textContent = state.frozen ? '已冻结定格' : `${state.fps} FPS`;
+      codeBox.textContent = formatElement(state.lastHoverEl);
+    }
+
+    return { render, panel };
+  })();
+
+  /* =====================================================================
+   * 11. 主控制器、UI 绑定与统一驱动循环
+   * ===================================================================== */
+  const engines = {
+    range: RangeEngine,
+    radio: RadioEngine,
+    checkbox: CheckboxEngine,
+    meter: MeterEngine,
+    details: DetailsEngine
+  };
+
+  const stageLegend = document.getElementById('stage-legend');
+  const stageHint = document.getElementById('stage-hint');
+  const presetGroup = document.getElementById('preset-group');
+  const labelP1 = document.getElementById('label-p1');
+  const labelP2 = document.getElementById('label-p2');
+  const ctrlP1 = document.getElementById('ctrl-p1');
+  const ctrlP2 = document.getElementById('ctrl-p2');
+  const valP1 = document.getElementById('val-p1');
+  const valP2 = document.getElementById('val-p2');
+  const btnPulse = document.getElementById('btn-pulse');
+  const btnFreeze = document.getElementById('btn-freeze');
+  const btnRaw = document.getElementById('btn-raw');
+  const btnIso = document.getElementById('btn-iso');
+  const btnInspector = document.getElementById('btn-inspector');
+  const btnSound = document.getElementById('btn-sound');
+  const soundText = document.getElementById('sound-text');
+  const inspClose = document.getElementById('insp-close');
+  const stageFrame = document.getElementById('stage-frame');
+  const stageViewport = document.getElementById('stage-viewport');
+  const keyCaps = Array.from(document.querySelectorAll('.key-cap'));
+
+  function updateLegend() {
+    const meta = ENGINE_META[state.engine];
+    const pObj = meta.presets.find(p => p.id === state.preset) || meta.presets[0];
+    let extra = '';
+    if (state.engine === 'checkbox' && state.preset === 'hanzi') {
+      extra = ` · 当前词组「${CheckboxEngine.getCurrentWordLabel()}」`;
+    } else if (state.engine === 'radio') {
+      extra = RadioEngine.getMetaInfo();
+    }
+    stageLegend.textContent = `<fieldset> · ${meta.count} × ${meta.tag} · ${pObj.name}${extra}`;
+  }
+
+  function renderPresets() {
+    const meta = ENGINE_META[state.engine];
+    presetGroup.innerHTML = '<span class="preset-label">法则</span>';
+    meta.presets.forEach((p) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'preset-btn' + (p.id === state.preset ? ' active' : '');
+      btn.textContent = p.name;
+      btn.addEventListener('click', () => {
+        AudioEngine.ensure();
+        selectPreset(p.id);
+      });
+      presetGroup.appendChild(btn);
+    });
+  }
+
+  function selectPreset(presetId) {
+    state.preset = presetId;
+    const meta = ENGINE_META[state.engine];
+    const pObj = meta.presets.find(p => p.id === presetId) || meta.presets[0];
+    state.preset = pObj.id;
+
+    Array.from(presetGroup.querySelectorAll('.preset-btn')).forEach((b, i) => {
+      b.classList.toggle('active', meta.presets[i] && meta.presets[i].id === state.preset);
+    });
+
+    stageHint.innerHTML = pObj.hint;
+    if (state.engine === 'checkbox' && state.preset === 'hanzi') {
+      btnPulse.textContent = '切换汉字';
+    } else if (state.engine === 'checkbox' && state.preset === 'life') {
+      btnPulse.textContent = '重置生命';
+    } else if (state.engine === 'radio' && state.preset === 'sculpt') {
+      btnPulse.textContent = '切换波形并试听';
+    } else if (state.engine === 'radio' && state.preset === 'gravity') {
+      btnPulse.textContent = '投放弹珠雨';
+    } else {
+      btnPulse.textContent = meta.actionText;
+    }
+
+    if (engines[state.engine] && typeof engines[state.engine].onPresetEnter === 'function') {
+      engines[state.engine].onPresetEnter(state.preset);
+    }
+
+    updateLegend();
+  }
+
+  function selectEngine(engineId) {
+    if (!engines[engineId]) return;
+    DetailsEngine.clearDomino();
+    state.engine = engineId;
+    state.lastHoverEl = null;
+
+    document.querySelectorAll('.engine-tab').forEach((tab) => {
+      tab.classList.toggle('active', tab.dataset.engine === engineId);
+    });
+    document.querySelectorAll('.scene').forEach((sc) => {
+      sc.classList.toggle('active', sc.id === `scene-${engineId}`);
+    });
+
+    const meta = ENGINE_META[engineId];
+    labelP1.textContent = meta.p1;
+    labelP2.textContent = meta.p2;
+    state.preset = meta.presets[0].id;
+
+    renderPresets();
+    selectPreset(state.preset);
+    // 切换引擎时送上一记轻灵过渡声
+    AudioEngine.playPluck(392, 0.14, 0.4);
+  }
+
+  function toggleRawMode() {
+    state.rawMode = !state.rawMode;
+    document.body.classList.toggle('raw-mode', state.rawMode);
+    btnRaw.classList.toggle('active', state.rawMode);
+    AudioEngine.playShutter(state.rawMode ? 0 : 4, state.rawMode);
+  }
+
+  function toggleIsoMode() {
+    state.isoMode = !state.isoMode;
+    document.body.classList.toggle('iso-mode', state.isoMode);
+    btnIso.classList.toggle('active', state.isoMode);
+    if (!state.isoMode) {
+      stageViewport.style.setProperty('--tilt-x', '50deg');
+      stageViewport.style.setProperty('--tilt-z', '-12deg');
+    }
+    AudioEngine.playPluck(state.isoMode ? 523.25 : 329.63, 0.16, 0.5);
+  }
+
+  function toggleInspector() {
+    state.inspectorOpen = !state.inspectorOpen;
+    Inspector.panel.classList.toggle('open', state.inspectorOpen);
+    btnInspector.classList.toggle('active', state.inspectorOpen);
+    Inspector.render();
+  }
+
+  function toggleSound() {
+    state.soundEnabled = !state.soundEnabled;
+    btnSound.classList.toggle('active', state.soundEnabled);
+    soundText.textContent = state.soundEnabled ? '声音' : '已静音';
+    if (state.soundEnabled) {
+      AudioEngine.ensure();
+      AudioEngine.playPluck(440, 0.18, 0.4);
+    }
+  }
+
+  function toggleFreeze() {
+    state.frozen = !state.frozen;
+    btnFreeze.classList.toggle('active', state.frozen);
+    btnFreeze.textContent = state.frozen ? '恢复演进' : '定格';
+  }
+
+  function hitKey(idx) {
+    AudioEngine.ensure();
+    const cap = keyCaps[idx];
+    if (cap) {
+      cap.classList.add('hit');
+      setTimeout(() => cap.classList.remove('hit'), 150);
+    }
+    engines[state.engine].triggerNote(idx);
+  }
+
+  // 事件绑定
+  document.querySelectorAll('.engine-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      AudioEngine.ensure();
+      selectEngine(tab.dataset.engine);
+    });
+  });
+
+  btnRaw.addEventListener('click', () => { AudioEngine.ensure(); toggleRawMode(); });
+  btnIso.addEventListener('click', () => { AudioEngine.ensure(); toggleIsoMode(); });
+  btnInspector.addEventListener('click', toggleInspector);
+  inspClose.addEventListener('click', toggleInspector);
+  btnSound.addEventListener('click', toggleSound);
+  btnFreeze.addEventListener('click', toggleFreeze);
+  btnPulse.addEventListener('click', () => {
+    AudioEngine.ensure();
+    engines[state.engine].triggerPulse();
+  });
+
+  ctrlP1.addEventListener('input', () => {
+    state.p1 = Number(ctrlP1.value);
+    valP1.textContent = String(state.p1);
+  });
+
+  ctrlP2.addEventListener('input', () => {
+    state.p2 = Number(ctrlP2.value);
+    valP2.textContent = String(state.p2);
+  });
+
+  keyCaps.forEach((cap) => {
+    cap.addEventListener('pointerdown', () => {
+      hitKey(Number(cap.dataset.idx));
+    });
+  });
+
+  // 3D 浮雕模式下鼠标轻微倾斜视差，像端详手中的建筑模型
+  stageFrame.addEventListener('pointermove', (e) => {
+    if (!state.isoMode) return;
+    const rect = stageFrame.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    stageViewport.style.setProperty('--tilt-x', (50 - ny * 12).toFixed(1) + 'deg');
+    stageViewport.style.setProperty('--tilt-z', (-10 + nx * 16).toFixed(1) + 'deg');
+  });
+
+  // 键盘演奏与快捷控制
+  window.addEventListener('keydown', (e) => {
+    if (e.repeat) return;
+    const k = e.key.toLowerCase();
+    if (k in KEY_TO_IDX) {
+      e.preventDefault();
+      hitKey(KEY_TO_IDX[k]);
+      return;
+    }
+    if (k === '1') selectEngine('range');
+    else if (k === '2') selectEngine('radio');
+    else if (k === '3') selectEngine('checkbox');
+    else if (k === '4') selectEngine('meter');
+    else if (k === '5') selectEngine('details');
+    else if (k === 'x') toggleRawMode();
+    else if (k === 'v') toggleIsoMode();
+    else if (k === ' ') {
+      e.preventDefault();
+      toggleFreeze();
+    }
+  });
+
+  // 初始化构建全部 5 大纯原生控件舞台
+  RangeEngine.build();
+  RadioEngine.build();
+  CheckboxEngine.build();
+  MeterEngine.build();
+  DetailsEngine.build();
+  selectEngine('range');
+
+  // 零 <canvas> 运行时徽章校验
+  const canvasCount = document.querySelectorAll('canvas').length;
+  const zeroBadge = document.getElementById('zero-canvas-badge');
+  if (zeroBadge) {
+    zeroBadge.textContent = `${canvasCount} CANVAS · 纯原生 DOM`;
+  }
+
+  // 主动画驱动循环
+  let lastFrameMs = performance.now();
+  let secStartMs = lastFrameMs;
+  let frameCount = 0;
+
+  function loop(nowMs) {
+    const dt = Math.min(0.05, (nowMs - lastFrameMs) / 1000);
+    lastFrameMs = nowMs;
+    frameCount++;
+
+    if (!state.frozen) {
+      state.time += dt;
+      const lvl = engines[state.engine].update(state.time, nowMs, dt);
+      state.activityLevel = state.activityLevel * 0.85 + (lvl || 0) * 0.15;
+    }
+
+    if (nowMs - secStartMs >= 1000) {
+      state.fps = Math.round((frameCount * 1000) / (nowMs - secStartMs));
+      state.domOpsDisplay = state.domOpsThisSec;
+      state.domOpsThisSec = 0;
+      frameCount = 0;
+      secStartMs = nowMs;
+    }
+
+    BrowserMeta.update(nowMs, state.activityLevel);
+    Inspector.render();
+    requestAnimationFrame(loop);
+  }
+
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

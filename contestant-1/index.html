@@ -1709,6 +1709,134 @@
     font-weight: 700;
   }
 
+  /* 独奏舞台原生真实乐器选单胶囊（仅 5 大独奏模式显示，交响模式自动隐藏） */
+  .solo-inst-bar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 7px 2px 8px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 2px 8px rgba(20, 22, 30, 0.06);
+    pointer-events: auto;
+    flex-shrink: 0;
+  }
+
+  body.engine-orchestra .solo-inst-bar {
+    display: none;
+  }
+
+  .solo-inst-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    flex-shrink: 0;
+    transition: background 0.18s ease;
+  }
+
+  .solo-inst-dot.is-loading {
+    background: var(--accent);
+    animation: soloDotPulse 0.9s infinite ease-in-out;
+  }
+
+  .solo-inst-dot.is-flow {
+    background: var(--accent-violet);
+  }
+
+  .solo-inst-dot.is-synth {
+    background: var(--ink-faint);
+  }
+
+  @keyframes soloDotPulse {
+    0%, 100% { opacity: 0.35; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+
+  .solo-inst-lbl {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .solo-inst-select {
+    height: 20px;
+    max-width: 162px;
+    padding: 0 6px;
+    border: 1px solid var(--line-strong);
+    border-radius: 99px;
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .solo-inst-select:hover,
+  .solo-inst-select:focus {
+    border-color: var(--accent);
+  }
+
+  .solo-preview-btn,
+  .solo-flow-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    padding: 0 7px;
+    border-radius: 99px;
+    border: 1px solid var(--line-strong);
+    background: #F6F5F0;
+    color: var(--ink-soft);
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.14s ease;
+  }
+
+  .solo-preview-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .solo-flow-btn {
+    position: relative;
+    overflow: hidden;
+    color: var(--accent-violet);
+    border-color: rgba(109, 74, 255, 0.32);
+    background: rgba(109, 74, 255, 0.08);
+  }
+
+  .solo-flow-btn:hover {
+    background: var(--accent-violet);
+    border-color: var(--accent-violet);
+    color: #FFFFFF;
+  }
+
+  .solo-flow-btn.has-custom {
+    background: var(--accent-violet);
+    border-color: var(--accent-violet);
+    color: #FFFFFF;
+  }
+
+  .solo-flow-btn input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
   .mini-keys {
     display: flex;
     align-items: center;
@@ -2155,6 +2283,10 @@
   body.raw-mode .stem-status,
   body.raw-mode .stem-timbre-select,
   body.raw-mode .stem-flow-btn,
+  body.raw-mode .solo-inst-bar,
+  body.raw-mode .solo-inst-select,
+  body.raw-mode .solo-preview-btn,
+  body.raw-mode .solo-flow-btn,
   body.raw-mode .orch-ensemble-pill,
   body.raw-mode .orch-mode-pill,
   body.raw-mode .orch-bpm-pill,
@@ -2245,6 +2377,9 @@
     .orch-radio { width: 11px; height: 11px; }
     .orch-check { width: 14px; height: 14px; }
     .orch-range { max-width: 40px; }
+    .solo-inst-select { max-width: 138px; font-size: 10px; }
+    .solo-inst-lbl { display: none; }
+    .stage-footer-bar { gap: 8px; }
   }
 
   @media (max-height: 760px) {
@@ -2525,10 +2660,20 @@
         <section class="scene" id="scene-details" aria-label="折叠虹膜舞台"></section>
       </div>
 
-      <!-- 舞台底部微提示与可点键盘 -->
+      <!-- 舞台底部微提示、独奏真乐器选单与可点键盘 -->
       <div class="stage-footer-bar">
         <div class="stage-hint" id="stage-hint">
           点<strong>「开始合奏」</strong>或直接把桌面 <strong>MP3/WAV/MIDI</strong> 拖进窗口 · 合上左侧 <strong>&lt;details&gt;</strong> 物理静音 · 按 <strong>A-K</strong> 锁调即兴 · <strong>M</strong> 快切纯表单重演
+        </div>
+        <div class="solo-inst-bar" id="solo-inst-bar" aria-label="当前独奏舞台乐器选择">
+          <span class="solo-inst-dot" id="solo-inst-dot" title="真实乐器采样就绪"></span>
+          <span class="solo-inst-lbl">乐器</span>
+          <select class="solo-inst-select" id="solo-inst-select" aria-label="当前独奏舞台真实乐器选择" data-orch-role="独奏舞台真实乐器切换 <select>"></select>
+          <button type="button" class="solo-preview-btn" id="solo-preview-btn" title="立即试听当前选中的真实乐器">试听</button>
+          <label class="solo-flow-btn" id="solo-flow-btn" title="为当前独奏舞台导入 Flow Music 或本地音频单音，自动切除静音并校平至 A4=440Hz">
+            <span>Flow</span>
+            <input type="file" id="solo-flow-input" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" data-orch-role="独奏舞台 Flow 音色导入 <input type=file>">
+          </label>
         </div>
         <div class="mini-keys" id="mini-keys" aria-label="交互音阶按键">
           <button type="button" class="key-cap" data-key="a" data-idx="0" title="演奏 / 即兴 1 (A)">A</button>
@@ -5424,6 +5569,8 @@
         bass: null,
         drums: null
       };
+      this._customSoloSamples = Object.create(null);
+      this._soloSoftLastMs = 0;
 
       // 自定义单选框波表状态
       this._defaultLeadWave = null;
@@ -6738,6 +6885,197 @@
       return this.getCustomSampleInfo(stem);
     }
 
+    _fitMidiForSoloInstrument(instId, midi) {
+      let m = Math.round(Number.isFinite(midi) ? midi : 60);
+      if (instId === 'bass_finger' || instId === 'bass_acoustic') {
+        while (m > 57) m -= 12;
+        while (m < 34) m += 12;
+        return clamp(m, 33, 58);
+      }
+      if (instId === 'cello') {
+        while (m > 67) m -= 12;
+        while (m < 38) m += 12;
+        return clamp(m, 36, 69);
+      }
+      if (instId === 'flute' || instId === 'celesta') {
+        while (m < 60) m += 12;
+        while (m > 88) m -= 12;
+        return clamp(m, 60, 90);
+      }
+      if (instId === 'violin') {
+        while (m < 55) m += 12;
+        while (m > 86) m -= 12;
+        return clamp(m, 55, 88);
+      }
+      return clamp(m, 36, 92);
+    }
+
+    async ensureSoloInstrumentReady(instId, timeoutMs = 460) {
+      this.ensureContext();
+      if (!instId || instId === 'synth' || instId === 'custom') return true;
+      const meta = INSTRUMENT_CATALOG[instId];
+      if (!meta) return false;
+      const tasks = [this.ensureInstrumentLoaded(instId)];
+      if (meta.fallbackId) tasks.push(this.ensureInstrumentLoaded(meta.fallbackId));
+      try {
+        await Promise.race([
+          Promise.all(tasks),
+          new Promise((resolve) => setTimeout(resolve, Math.max(80, timeoutMs)))
+        ]);
+      } catch (_) {}
+      return Boolean(this._resolveInstrumentBank(instId));
+    }
+
+    getSoloCustomSampleInfo(slotKey) {
+      const s = this._customSoloSamples[slotKey];
+      if (!s) return null;
+      return {
+        name: s.name,
+        rootMidi: s.rootMidi,
+        noteName: s.noteName,
+        detectedHz: s.detectedHz,
+        detuneCents: s.detuneCents,
+        pitchDetected: s.pitchDetected,
+        trimmedMs: s.trimmedMs,
+        duration: s.duration
+      };
+    }
+
+    async loadSoloCustomSampleFile(slotKey, file) {
+      if (!file) throw new Error('未选择任何音色采样文件');
+      let ab;
+      if (typeof file.arrayBuffer === 'function') {
+        ab = await file.arrayBuffer();
+      } else if (typeof FileReader !== 'undefined') {
+        ab = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error('读取音色文件失败'));
+          reader.readAsArrayBuffer(file);
+        });
+      } else {
+        throw new Error('当前环境不支持读取文件');
+      }
+      return this.loadSoloCustomSampleArrayBuffer(slotKey, ab, file.name || 'Flow 自定义音色');
+    }
+
+    async loadSoloCustomSampleArrayBuffer(slotKey, arrayBuffer, filename = 'Flow 自定义音色') {
+      const key = String(slotKey || 'solo');
+      const ctx = this.ensureContext();
+      if (!ctx) {
+        throw new Error('当前环境不支持 Web Audio API');
+      }
+      const bytes = toUint8View(arrayBuffer);
+      const copy = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+      const decoded = await this._decodeAudioBufferSafe(copy);
+      const processed = analyzeAndTrimCustomSample(ctx, decoded, filename);
+      this._customSoloSamples[key] = processed;
+      return this.getSoloCustomSampleInfo(key);
+    }
+
+    playSoloNote(instId, freqOrMidi, opts = {}) {
+      if (this.muted || !instId || instId === 'synth') return false;
+      const ctx = this.ensureContext();
+      if (!ctx) return false;
+
+      if (opts.soft) {
+        const nowMs = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+        if (nowMs - this._soloSoftLastMs < 82) return true;
+        this._soloSoftLastMs = nowMs;
+      }
+
+      const playAt = Number.isFinite(opts.when) ? Math.max(ctx.currentTime + 0.002, opts.when) : (ctx.currentTime + 0.004);
+      const vel = clamp(Number.isFinite(opts.velocity) ? opts.velocity : 0.76, 0.08, 1.0);
+      const dur = clamp(Number.isFinite(opts.duration) ? opts.duration : 0.56, 0.08, 4.0);
+      const rawMidi = opts.isMidi
+        ? Math.round(Number(freqOrMidi) || 60)
+        : Math.round(freqToMidi(Number(freqOrMidi) || 261.63));
+
+      if (instId === 'custom') {
+        const sample = this._customSoloSamples[opts.customKey || 'solo'];
+        if (!sample || !sample.buffer) return false;
+        return this._playCustomSampleObject(sample, opts.role === 'chord', clamp(rawMidi, 36, 92), vel, dur, playAt, this._improvBus);
+      }
+
+      const meta = INSTRUMENT_CATALOG[instId];
+      if (!meta || meta.kind === 'synth') return false;
+
+      if (meta.kind === 'drums') {
+        const SOLO_DRUM_KIT = [36, 38, 42, 46, 48, 45, 41, 49, 51, 39, 37, 56];
+        const slot = Number.isFinite(opts.drumSlot)
+          ? Math.abs(Math.round(opts.drumSlot)) % SOLO_DRUM_KIT.length
+          : Math.abs(rawMidi) % SOLO_DRUM_KIT.length;
+        const drumMidi = SOLO_DRUM_KIT[slot];
+        if (!this._instrumentBuffers.has(instId)) {
+          this.ensureInstrumentLoaded(instId);
+          if (meta.fallbackId) this.ensureInstrumentLoaded(meta.fallbackId);
+        }
+        if (this._playRealDrumNote(instId, drumMidi, vel, playAt, this._improvBus)) {
+          return true;
+        }
+        // 首次点击尚未解码完时平滑以内置合成鼓兜底，避免静音
+        this._playDrumNote(drumMidi, vel * 0.85, playAt, this._improvBus);
+        return true;
+      }
+
+      if (!this._instrumentBuffers.has(instId)) {
+        this.ensureInstrumentLoaded(instId);
+        if (meta.fallbackId) this.ensureInstrumentLoaded(meta.fallbackId);
+      }
+      const fittedMidi = this._fitMidiForSoloInstrument(instId, rawMidi);
+      const role = opts.role || (meta.family === 'bass' ? 'bass' : 'lead');
+      return this._playMelodicSampleNote(instId, role, fittedMidi, vel, dur, playAt, this._improvBus);
+    }
+
+    previewSoloInstrument(instId, slotKey = 'solo') {
+      if (this.muted || !instId || instId === 'synth') return false;
+      const ctx = this.ensureContext();
+      if (!ctx) return false;
+      const now = ctx.currentTime + 0.015;
+      const meta = INSTRUMENT_CATALOG[instId];
+
+      if (meta && meta.kind === 'drums') {
+        const seq = [
+          { slot: 0, vel: 0.90, dt: 0.00 },
+          { slot: 2, vel: 0.56, dt: 0.00 },
+          { slot: 2, vel: 0.50, dt: 0.14 },
+          { slot: 1, vel: 0.86, dt: 0.28 },
+          { slot: 4, vel: 0.72, dt: 0.40 },
+          { slot: 5, vel: 0.76, dt: 0.50 },
+          { slot: 0, vel: 0.88, dt: 0.60 },
+          { slot: 7, vel: 0.70, dt: 0.60 }
+        ];
+        for (const step of seq) {
+          this.playSoloNote(instId, 60, { isMidi: true, drumSlot: step.slot, velocity: step.vel, when: now + step.dt, customKey: slotKey });
+        }
+        return true;
+      }
+
+      if (meta && meta.family === 'bass') {
+        const bassSeq = [
+          { m: 45, dt: 0.00, dur: 0.36, vel: 0.88 },
+          { m: 52, dt: 0.24, dur: 0.32, vel: 0.80 },
+          { m: 45, dt: 0.46, dur: 0.54, vel: 0.90 }
+        ];
+        for (const n of bassSeq) {
+          this.playSoloNote(instId, n.m, { isMidi: true, velocity: n.vel, duration: n.dur, when: now + n.dt, role: 'bass', customKey: slotKey });
+        }
+        return true;
+      }
+
+      const notes = (instId === 'cello') ? [48, 55, 60] : [60, 64, 67, 72];
+      for (let i = 0; i < notes.length; i++) {
+        this.playSoloNote(instId, notes[i], {
+          isMidi: true,
+          velocity: 0.74 + i * 0.04,
+          duration: i === notes.length - 1 ? 1.05 : 0.52,
+          when: now + i * 0.105,
+          customKey: slotKey
+        });
+      }
+      return true;
+    }
+
     previewStemTimbre(stem = 'lead') {
       const ctx = this.ensureContext();
       if (!ctx) return;
@@ -7056,12 +7394,15 @@
     }
 
     _playCustomSampleNote(stem, midi, velocity, duration, when, dest) {
-      if (!this.ctx || this._activeVoiceCount >= this._maxVoices) return false;
       const sample = this._customStemSamples[stem];
+      return this._playCustomSampleObject(sample, stem === 'chord', midi, velocity, duration, when, dest);
+    }
+
+    _playCustomSampleObject(sample, isChord, midi, velocity, duration, when, dest) {
+      if (!this.ctx || this._activeVoiceCount >= this._maxVoices) return false;
       if (!sample || !sample.buffer) return false;
 
       const ctx = this.ctx;
-      const isChord = stem === 'chord';
       const vel = clamp(velocity, 0.08, 1.0);
       const dur = clamp(duration, 0.06, 4.6);
 
@@ -11065,11 +11406,18 @@
     domOpsDisplay: 0,
     fps: 60,
     lastHoverEl: null,
-    activityLevel: 0.25
+    activityLevel: 0.25,
+    soloInst: {
+      range: 'guitar_steel',
+      radio: 'piano',
+      checkbox: 'epiano',
+      meter: 'strings',
+      details: 'violin'
+    }
   };
 
   /* =====================================================================
-   * 2. 纯 Web Audio 声学引擎（供原 5 大独奏引擎使用）
+   * 2. 纯 Web Audio 声学引擎（供原 5 大独奏引擎使用：支持 18 套真实乐器 + Flow + 1.0 原味）
    * ===================================================================== */
   const AudioEngine = (() => {
     let ctx = null;
@@ -11077,8 +11425,40 @@
     let comp = null;
     let lastSoftTime = 0;
 
+    function getSymphony() {
+      return (typeof OrchestraEngine !== 'undefined' && OrchestraEngine && typeof OrchestraEngine.getAudioEngine === 'function')
+        ? OrchestraEngine.getAudioEngine()
+        : null;
+    }
+
+    function getActiveInst(engineId) {
+      const key = engineId || state.engine;
+      if (!key || key === 'orchestra') return 'synth';
+      return (state.soloInst && state.soloInst[key]) || 'piano';
+    }
+
+    function ensureSymphonyReadyForSolo(instId) {
+      if (!state.soundEnabled) return null;
+      const sym = getSymphony();
+      if (!sym) return null;
+      sym.ensureContext();
+      sym.setMuted(!state.soundEnabled);
+      sym.setMasterVolume(state.orchVol / 100);
+      const id = instId || getActiveInst();
+      if (id && id !== 'synth' && id !== 'custom') {
+        sym.ensureInstrumentLoaded(id);
+        const cat = window.SymphonyAudioEngine && window.SymphonyAudioEngine.INSTRUMENT_CATALOG;
+        const meta = cat && cat[id];
+        if (meta && meta.fallbackId) sym.ensureInstrumentLoaded(meta.fallbackId);
+      }
+      return sym;
+    }
+
     function ensure() {
       if (!state.soundEnabled) return null;
+      if (state.engine !== 'orchestra') {
+        ensureSymphonyReadyForSolo();
+      }
       if (!ctx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return null;
@@ -11101,7 +11481,23 @@
       return ctx;
     }
 
-    function playPluck(freq, vol = 0.28, bright = 0.5) {
+    function tryPlayRealSolo(freq, opts = {}) {
+      if (!state.soundEnabled || state.engine === 'orchestra') return false;
+      const instId = getActiveInst();
+      if (!instId || instId === 'synth') return false;
+      const sym = ensureSymphonyReadyForSolo(instId);
+      if (!sym || typeof sym.playSoloNote !== 'function') return false;
+      return sym.playSoloNote(instId, freq, {
+        ...opts,
+        customKey: state.engine
+      });
+    }
+
+    function playPluck(freq, vol = 0.28, bright = 0.5, drumSlot = null) {
+      if (!state.soundEnabled) return;
+      const realVel = Math.min(0.95, Math.max(0.28, vol * 2.65));
+      if (tryPlayRealSolo(freq, { velocity: realVel, duration: 0.62, drumSlot })) return;
+
       const c = ensure();
       if (!c) return;
       const now = c.currentTime;
@@ -11133,14 +11529,32 @@
       osc2.stop(now + 0.22);
     }
 
-    function playSoftHover(freq, vol = 0.11) {
+    function playSoftHover(freq, vol = 0.11, drumSlot = null) {
+      if (!state.soundEnabled) return;
       const nowMs = performance.now();
       if (nowMs - lastSoftTime < 88) return;
       lastSoftTime = nowMs;
-      playPluck(freq, vol, 0.25);
+      const realVel = Math.min(0.72, Math.max(0.20, vol * 2.45));
+      if (tryPlayRealSolo(freq, { velocity: realVel, duration: 0.34, drumSlot, soft: true })) return;
+      playPluck(freq, vol, 0.25, drumSlot);
     }
 
-    function playRadioWave(samples, freq = 220, duration = 0.65, vol = 0.32) {
+    function playRadioWave(samples, freq = 220, duration = 0.65, vol = 0.32, drumSlot = null) {
+      if (!state.soundEnabled) return;
+      const instId = getActiveInst();
+      if (instId !== 'synth') {
+        let waveEnergy = 0.6;
+        if (samples && samples.length > 0) {
+          let sumAbs = 0;
+          for (let i = 0; i < samples.length; i++) sumAbs += Math.abs(samples[i]);
+          waveEnergy = Math.min(1, Math.max(0.32, (sumAbs / samples.length) * 1.45));
+        }
+        const realVel = Math.min(0.96, Math.max(0.32, vol * 2.4 * (0.72 + waveEnergy * 0.38)));
+        if (tryPlayRealSolo(freq, { velocity: realVel, duration: Math.max(0.42, duration * 1.15), drumSlot })) {
+          return;
+        }
+      }
+
       const c = ensure();
       if (!c || !samples || samples.length === 0) return;
       const N = samples.length;
@@ -11198,7 +11612,11 @@
       osc.stop(now + duration + 0.03);
     }
 
-    function playGlassDrop(freq, vol = 0.22) {
+    function playGlassDrop(freq, vol = 0.22, drumSlot = null) {
+      if (!state.soundEnabled) return;
+      const realVel = Math.min(0.90, Math.max(0.28, vol * 2.8));
+      if (tryPlayRealSolo(freq, { velocity: realVel, duration: 0.44, drumSlot })) return;
+
       const c = ensure();
       if (!c) return;
       const now = c.currentTime;
@@ -11217,10 +11635,14 @@
     }
 
     function playShutter(layerIdx, opening) {
+      if (!state.soundEnabled) return;
+      const freq = PENTA_FREQS[layerIdx % PENTA_FREQS.length] * (opening ? 1.5 : 0.75);
+      const drumIdx = opening ? (layerIdx % 12) : ((11 - (layerIdx % 12)) % 12);
+      if (tryPlayRealSolo(freq, { velocity: opening ? 0.68 : 0.52, duration: opening ? 0.42 : 0.28, drumSlot: drumIdx })) return;
+
       const c = ensure();
       if (!c) return;
       const now = c.currentTime;
-      const freq = PENTA_FREQS[layerIdx % PENTA_FREQS.length] * (opening ? 1.5 : 0.75);
       const osc = c.createOscillator();
       const g = c.createGain();
       osc.type = opening ? 'sine' : 'triangle';
@@ -11235,7 +11657,11 @@
       osc.stop(now + 0.18);
     }
 
-    function playSwell(freq, vol = 0.22) {
+    function playSwell(freq, vol = 0.22, drumSlot = null) {
+      if (!state.soundEnabled) return;
+      const realVel = Math.min(0.92, Math.max(0.34, vol * 2.9));
+      if (tryPlayRealSolo(freq, { velocity: realVel, duration: 0.92, drumSlot })) return;
+
       const c = ensure();
       if (!c) return;
       const now = c.currentTime;
@@ -11258,7 +11684,64 @@
       osc.stop(now + 0.5);
     }
 
-    return { ensure, playPluck, playSoftHover, playRadioWave, playGlassDrop, playShutter, playSwell };
+    async function previewSolo(engineId) {
+      if (!state.soundEnabled) return;
+      const key = engineId || state.engine;
+      const instId = getActiveInst(key);
+      if (instId === 'synth') {
+        const seq = [261.63, 329.63, 392.00, 523.25];
+        seq.forEach((f, idx) => {
+          setTimeout(() => {
+            if (!state.soundEnabled) return;
+            if (key === 'meter') playSwell(f, 0.24, idx);
+            else if (key === 'checkbox') playGlassDrop(f * 1.25, 0.24, idx);
+            else if (key === 'details') playShutter(idx, true);
+            else playPluck(f, 0.26, 0.55, idx);
+          }, idx * 105);
+        });
+        return;
+      }
+      const sym = ensureSymphonyReadyForSolo(instId);
+      if (!sym) return;
+      if (instId !== 'custom') {
+        await sym.ensureSoloInstrumentReady(instId, 520);
+      }
+      sym.previewSoloInstrument(instId, key);
+    }
+
+    function getSoloInstShortName(engineId) {
+      const key = engineId || state.engine;
+      const instId = getActiveInst(key);
+      if (instId === 'synth') return '原味合成器';
+      if (instId === 'custom') {
+        const sym = getSymphony();
+        const info = sym && sym.getSoloCustomSampleInfo ? sym.getSoloCustomSampleInfo(key) : null;
+        return info ? `Flow·${info.name.slice(0, 8)}` : 'Flow 音色';
+      }
+      const cat = window.SymphonyAudioEngine && window.SymphonyAudioEngine.INSTRUMENT_CATALOG;
+      return (cat && cat[instId] && cat[instId].shortName) || instId;
+    }
+
+    function isSoloDrum(engineId) {
+      const instId = getActiveInst(engineId);
+      const cat = window.SymphonyAudioEngine && window.SymphonyAudioEngine.INSTRUMENT_CATALOG;
+      return Boolean(cat && cat[instId] && cat[instId].kind === 'drums');
+    }
+
+    return {
+      ensure,
+      playPluck,
+      playSoftHover,
+      playRadioWave,
+      playGlassDrop,
+      playShutter,
+      playSwell,
+      previewSolo,
+      getActiveInst,
+      getSoloInstShortName,
+      isSoloDrum,
+      ensureSymphonyReadyForSolo
+    };
   })();
 
   /* =====================================================================
@@ -12981,7 +13464,8 @@
       onLeave,
       onEnter,
       getLegendExtra,
-      countLiveControls
+      countLiveControls,
+      getAudioEngine: () => symphonyAudio
     };
   })();
 
@@ -13175,7 +13659,7 @@
             if (r < ROWS - 1) v[idx + COLS] += norm * 0.28;
 
             const f = PENTA_FREQS[c % PENTA_FREQS.length] * (r < 5 ? 1.5 : 1);
-            AudioEngine.playSoftHover(f, 0.2);
+            AudioEngine.playSoftHover(f, 0.2, c);
           });
 
           cell.appendChild(inp);
@@ -13209,7 +13693,7 @@
           const rr = Math.min(ROWS - 1, Math.max(0, Math.floor(py * ROWS)));
           const ii = rr * COLS + cc;
           v[ii] += 0.26 * (state.p1 / 65);
-          AudioEngine.playSoftHover(PENTA_FREQS[cc % PENTA_FREQS.length], 0.08);
+          AudioEngine.playSoftHover(PENTA_FREQS[cc % PENTA_FREQS.length], 0.08, cc);
         }
       });
 
@@ -13232,7 +13716,7 @@
       injectWave(0.5, 0.5, 1.25);
     }
 
-    function injectWave(nx, ny, strength = 1.2) {
+    function injectWave(nx, ny, strength = 1.2, silent = false) {
       const cc = Math.min(COLS - 1, Math.max(0, Math.floor(nx * COLS)));
       const rr = Math.min(ROWS - 1, Math.max(0, Math.floor(ny * ROWS)));
       for (let r = Math.max(0, rr - 2); r <= Math.min(ROWS - 1, rr + 2); r++) {
@@ -13243,13 +13727,15 @@
           }
         }
       }
-      AudioEngine.playPluck(PENTA_FREQS[cc % PENTA_FREQS.length], 0.24, 0.55);
+      if (!silent) {
+        AudioEngine.playPluck(PENTA_FREQS[cc % PENTA_FREQS.length], 0.24, 0.55, cc);
+      }
     }
 
     function triggerNote(noteIdx) {
       const nx = (noteIdx + 0.5) / 8;
-      injectWave(nx, 0.5, 1.5);
-      AudioEngine.playPluck(SCALE_FREQS[noteIdx], 0.3, 0.65);
+      injectWave(nx, 0.5, 1.5, true);
+      AudioEngine.playPluck(SCALE_FREQS[noteIdx], 0.3, 0.65, noteIdx);
     }
 
     function triggerPulse() {
@@ -13543,21 +14029,21 @@
         ballPos[c] = amp;
         ballVel[c] = -0.02;
         if (isClick) {
-          AudioEngine.playGlassDrop(PENTA_FREQS[c % PENTA_FREQS.length] * 1.5, 0.16);
+          AudioEngine.playGlassDrop(PENTA_FREQS[c % PENTA_FREQS.length] * 1.5, 0.16, c);
         }
       } else if (state.preset === 'sculpt') {
         sculptShapeIdx = -1;
         y[c] = amp;
         if (c > 0) y[c - 1] = y[c - 1] * 0.55 + amp * 0.45;
         if (c < COLS - 1) y[c + 1] = y[c + 1] * 0.55 + amp * 0.45;
-        AudioEngine.playSoftHover(PENTA_FREQS[c % PENTA_FREQS.length], 0.14);
+        AudioEngine.playSoftHover(PENTA_FREQS[c % PENTA_FREQS.length], 0.14, c);
       } else {
         y[c] = amp;
         vy[c] = 0;
         if (c > 0) y[c - 1] = y[c - 1] * 0.4 + amp * 0.6;
         if (c < COLS - 1) y[c + 1] = y[c + 1] * 0.4 + amp * 0.6;
         if (isClick) {
-          AudioEngine.playRadioWave(y, PENTA_FREQS[c % PENTA_FREQS.length], 0.42, 0.22);
+          AudioEngine.playRadioWave(y, PENTA_FREQS[c % PENTA_FREQS.length], 0.42, 0.22, c);
         }
       }
     }
@@ -13570,7 +14056,7 @@
           ballPos[startC + k] = -0.95 + k * 0.14;
           ballVel[startC + k] = 0;
         }
-        AudioEngine.playGlassDrop(freq * 1.25, 0.25);
+        AudioEngine.playGlassDrop(AudioEngine.getActiveInst('radio') === 'synth' ? freq * 1.25 : freq, 0.25, noteIdx);
         return;
       }
 
@@ -13583,7 +14069,7 @@
           }
         }
       }
-      AudioEngine.playRadioWave(y, freq, 0.65, 0.34);
+      AudioEngine.playRadioWave(y, freq, 0.65, 0.34, noteIdx);
     }
 
     function triggerPulse() {
@@ -13592,7 +14078,7 @@
           ballPos[c] = -1 + Math.sin(c * 0.35) * 0.35;
           ballVel[c] = -0.02 * (c % 3);
         }
-        AudioEngine.playGlassDrop(523.25, 0.24);
+        AudioEngine.playGlassDrop(523.25, 0.24, 7);
         return;
       }
 
@@ -13607,7 +14093,7 @@
         }
         lastSpecStr = computeHarmonicStr();
         updateLegend();
-        AudioEngine.playRadioWave(y, 261.63, 0.72, 0.34);
+        AudioEngine.playRadioWave(y, 261.63, 0.72, 0.34, 0);
         return;
       }
 
@@ -13617,7 +14103,7 @@
       const chord = [261.63, 329.63, 392.00, 523.25];
       chord.forEach((f, i) => {
         setTimeout(() => {
-          if (state.engine === 'radio') AudioEngine.playRadioWave(y, f, 0.55, 0.22);
+          if (state.engine === 'radio') AudioEngine.playRadioWave(y, f, 0.55, 0.22, i);
         }, i * 110);
       });
     }
@@ -13671,7 +14157,7 @@
             if (Math.abs(ballVel[c]) > 0.055) {
               ballVel[c] = -ballVel[c] * bounce;
               if (c % 2 === 0) {
-                AudioEngine.playSoftHover(PENTA_FREQS[c % PENTA_FREQS.length] * 1.25, Math.min(0.22, Math.abs(ballVel[c]) * 0.6));
+                AudioEngine.playSoftHover(PENTA_FREQS[c % PENTA_FREQS.length] * 1.25, Math.min(0.22, Math.abs(ballVel[c]) * 0.6), c);
               }
             } else {
               ballVel[c] = 0;
@@ -13768,7 +14254,7 @@
           life[idx] = 1;
           if (c + 1 < COLS) life[idx + 1] = 1;
           if (r + 1 < ROWS) life[idx + COLS] = 1;
-          AudioEngine.playSoftHover(PENTA_FREQS[c % PENTA_FREQS.length] * 1.5, 0.12);
+          AudioEngine.playSoftHover(PENTA_FREQS[c % PENTA_FREQS.length] * 1.5, 0.12, c);
         } else {
           const rad = clickSplash ? 2 : 1;
           for (let dr = -rad; dr <= rad; dr++) {
@@ -13781,9 +14267,9 @@
             }
           }
           if (clickSplash) {
-            AudioEngine.playGlassDrop(PENTA_FREQS[c % PENTA_FREQS.length] * 1.25, 0.2);
+            AudioEngine.playGlassDrop(PENTA_FREQS[c % PENTA_FREQS.length] * 1.25, 0.2, c);
           } else {
-            AudioEngine.playSoftHover(PENTA_FREQS[c % PENTA_FREQS.length] * 1.5, 0.08);
+            AudioEngine.playSoftHover(PENTA_FREQS[c % PENTA_FREQS.length] * 1.5, 0.08, c);
           }
         }
       }
@@ -13910,14 +14396,17 @@
           }
         }
       }
-      AudioEngine.playGlassDrop(SCALE_FREQS[noteIdx] * 1.5, 0.24);
+      const cbFreq = AudioEngine.getActiveInst('checkbox') === 'synth'
+        ? SCALE_FREQS[noteIdx] * 1.5
+        : SCALE_FREQS[noteIdx];
+      AudioEngine.playGlassDrop(cbFreq, 0.24, noteIdx);
     }
 
     function triggerPulse() {
       if (state.preset === 'hanzi') {
         wordIdx = (wordIdx + 1) % HANZI_WORDS.length;
         for (let i = 0; i < N; i++) waveV[i] += 0.45;
-        AudioEngine.playPluck(523.25, 0.28, 0.7);
+        AudioEngine.playPluck(523.25, 0.28, 0.7, 7);
         if (engines[state.engine] && typeof engines[state.engine].onPresetEnter === 'function') {
           engines[state.engine].onPresetEnter(state.preset);
         }
@@ -13926,7 +14415,7 @@
       }
       if (state.preset === 'life') {
         seedLifePattern();
-        AudioEngine.playGlassDrop(440, 0.25);
+        AudioEngine.playGlassDrop(440, 0.25, 1);
         return;
       }
       const rc = Math.floor(ROWS * (0.3 + Math.random() * 0.4));
@@ -13940,7 +14429,7 @@
           }
         }
       }
-      AudioEngine.playGlassDrop(392, 0.25);
+      AudioEngine.playGlassDrop(392, 0.25, 0);
     }
 
     function onPresetEnter(presetId) {
@@ -14195,7 +14684,7 @@
       splash(0.5, 0.5, 1.2);
     }
 
-    function splash(nx, ny, power = 1.2) {
+    function splash(nx, ny, power = 1.2, silent = false) {
       const cc = Math.min(COLS - 1, Math.max(0, Math.floor(nx * COLS)));
       const rr = Math.min(ROWS - 1, Math.max(0, Math.floor(ny * ROWS)));
       for (let r = Math.max(0, rr - 2); r <= Math.min(ROWS - 1, rr + 2); r++) {
@@ -14211,15 +14700,17 @@
         if (cc > 0) specCols[cc - 1] = Math.max(specCols[cc - 1], 0.75);
         if (cc < COLS - 1) specCols[cc + 1] = Math.max(specCols[cc + 1], 0.75);
       }
-      AudioEngine.playSwell(PENTA_FREQS[cc % PENTA_FREQS.length], 0.22);
+      if (!silent) {
+        AudioEngine.playSwell(PENTA_FREQS[cc % PENTA_FREQS.length], 0.22, cc);
+      }
     }
 
     function triggerNote(noteIdx) {
       const colA = noteIdx * 2;
       specCols[colA] = 1.0;
       specCols[Math.min(COLS - 1, colA + 1)] = 0.85;
-      splash((noteIdx + 0.5) / 8, 0.5, 1.4);
-      AudioEngine.playSwell(SCALE_FREQS[noteIdx], 0.28);
+      splash((noteIdx + 0.5) / 8, 0.5, 1.4, true);
+      AudioEngine.playSwell(SCALE_FREQS[noteIdx], 0.28, noteIdx);
     }
 
     function triggerPulse() {
@@ -14227,7 +14718,7 @@
         for (let c = 0; c < COLS; c++) {
           specCols[c] = 0.35 + Math.random() * 0.65;
         }
-        AudioEngine.playSwell(329.63, 0.28);
+        AudioEngine.playSwell(329.63, 0.28, 7);
         return;
       }
       splash(0.3 + Math.random() * 0.4, 0.3 + Math.random() * 0.4, 1.55);
@@ -14482,7 +14973,10 @@
         rings[rIdx].open = true;
         state.domOpsThisSec++;
       }
-      AudioEngine.playPluck(SCALE_FREQS[noteIdx] * 1.25, 0.25, 0.5);
+      const detFreq = AudioEngine.getActiveInst('details') === 'synth'
+        ? SCALE_FREQS[noteIdx] * 1.25
+        : SCALE_FREQS[noteIdx];
+      AudioEngine.playPluck(detFreq, 0.25, 0.5, noteIdx);
     }
 
     function triggerPulse() {
@@ -14601,15 +15095,15 @@
     const statOps = document.getElementById('stat-ops');
     const statFps = document.getElementById('stat-fps');
     const codeBox = document.getElementById('insp-code');
-    const stageViewport = document.getElementById('stage-viewport');
+    const stageFrameEl = document.getElementById('stage-frame');
 
-    stageViewport.addEventListener('pointerover', (e) => {
+    stageFrameEl.addEventListener('pointerover', (e) => {
       const target = e.target;
-      if (target && /^(INPUT|METER|DETAILS|SUMMARY|PROGRESS|FIELDSET)$/.test(target.tagName)) {
+      if (target && /^(INPUT|SELECT|METER|DETAILS|SUMMARY|PROGRESS|FIELDSET)$/.test(target.tagName)) {
         state.lastHoverEl = target;
       } else if (target && target.closest) {
-        const hit = target.closest('details, fieldset');
-        if (hit && stageViewport.contains(hit)) {
+        const hit = target.closest('select, details, fieldset');
+        if (hit && stageFrameEl.contains(hit)) {
           state.lastHoverEl = hit;
         }
       }
@@ -14623,6 +15117,11 @@
         ? `<!-- ${el.dataset.orchRole} -->\n`
         : '';
       const tag = el.tagName.toLowerCase();
+      if (tag === 'select') {
+        const curOpt = el.options && el.selectedIndex >= 0 ? el.options[el.selectedIndex] : null;
+        const label = curOpt ? curOpt.textContent.trim() : el.value;
+        return `${role}<select id="${el.id || ''}" value="${el.value}">\n  <option selected>${label}</option>\n</select>`;
+      }
       if (tag === 'input') {
         const type = el.type;
         if (type === 'range') {
@@ -14708,6 +15207,136 @@
   const stageFrame = document.getElementById('stage-frame');
   const stageViewport = document.getElementById('stage-viewport');
   const keyCaps = Array.from(document.querySelectorAll('.key-cap'));
+  const soloInstDot = document.getElementById('solo-inst-dot');
+  const soloInstSelect = document.getElementById('solo-inst-select');
+  const soloPreviewBtn = document.getElementById('solo-preview-btn');
+  const soloFlowBtn = document.getElementById('solo-flow-btn');
+  const soloFlowInput = document.getElementById('solo-flow-input');
+
+  const SOLO_ALL_INSTRUMENTS = [
+    // 本地离线真乐器（9 套，断网秒载）
+    'piano', 'guitar_steel', 'epiano', 'strings', 'violin', 'cello', 'bass_finger', 'drums_acoustic', 'drums_jazz',
+    // 云端扩展真乐器（9 套，联网按需）
+    'guitar_nylon', 'guitar_clean', 'bass_acoustic', 'sax', 'flute', 'koto', 'harp', 'celesta', 'brass'
+  ];
+  const SOLO_NOTE_TITLES = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5'];
+  const SOLO_DRUM_TITLES = ['底鼓 Kick', '军鼓 Snare', '闭镲 CHH', '开镲 OHH', '高通 Tom3', '中通 Tom2', '低通 Tom1', '吊镲 Crash'];
+  const SOLO_KEY_LETTERS = ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K'];
+  const soloInstLoadState = Object.create(null);
+
+  function populateSoloInstrumentSelect() {
+    if (!soloInstSelect) return;
+    const catalog = (window.SymphonyAudioEngine && window.SymphonyAudioEngine.INSTRUMENT_CATALOG) || {};
+    soloInstSelect.innerHTML = '';
+
+    const localIds = SOLO_ALL_INSTRUMENTS.filter((id) => catalog[id] && catalog[id].local);
+    const cloudIds = SOLO_ALL_INSTRUMENTS.filter((id) => catalog[id] && !catalog[id].local);
+
+    if (localIds.length > 0) {
+      const grpLocal = document.createElement('optgroup');
+      grpLocal.label = '本地离线真乐器 (9套)';
+      for (const id of localIds) {
+        const opt = document.createElement('option');
+        opt.value = id;
+        opt.textContent = catalog[id].shortName;
+        grpLocal.appendChild(opt);
+      }
+      soloInstSelect.appendChild(grpLocal);
+    }
+
+    if (cloudIds.length > 0) {
+      const grpCloud = document.createElement('optgroup');
+      grpCloud.label = '云端扩展真乐器 (9套)';
+      for (const id of cloudIds) {
+        const opt = document.createElement('option');
+        opt.value = id;
+        opt.textContent = catalog[id].name;
+        grpCloud.appendChild(opt);
+      }
+      soloInstSelect.appendChild(grpCloud);
+    }
+
+    const grpExtra = document.createElement('optgroup');
+    grpExtra.label = '原味经典与 Flow 自定义';
+
+    const optSynth = document.createElement('option');
+    optSynth.value = 'synth';
+    optSynth.textContent = '1.0 原味波形/物理声效';
+    grpExtra.appendChild(optSynth);
+
+    const optCustom = document.createElement('option');
+    optCustom.value = 'custom';
+    optCustom.disabled = true;
+    optCustom.textContent = 'Flow 音色 (未导入)';
+    grpExtra.appendChild(optCustom);
+
+    soloInstSelect.appendChild(grpExtra);
+  }
+
+  function syncSoloInstrumentUI() {
+    if (state.engine === 'orchestra') {
+      keyCaps.forEach((cap, idx) => {
+        cap.title = `锁调即兴 ${idx + 1} (${SOLO_KEY_LETTERS[idx]})`;
+      });
+      return;
+    }
+
+    const eng = state.engine;
+    const curInst = AudioEngine.getActiveInst(eng);
+    const sym = OrchestraEngine.getAudioEngine();
+    const customInfo = sym && sym.getSoloCustomSampleInfo ? sym.getSoloCustomSampleInfo(eng) : null;
+
+    if (soloInstSelect) {
+      const customOpt = soloInstSelect.querySelector('option[value="custom"]');
+      if (customOpt) {
+        if (customInfo) {
+          customOpt.disabled = false;
+          const shortName = customInfo.name.length > 8 ? customInfo.name.slice(0, 8) + '…' : customInfo.name;
+          customOpt.textContent = `Flow: ${shortName} (${customInfo.noteName})`;
+        } else {
+          customOpt.disabled = true;
+          customOpt.textContent = 'Flow 音色 (未导入)';
+        }
+      }
+      if (soloInstSelect.querySelector(`option[value="${curInst}"]`)) {
+        soloInstSelect.value = curInst;
+      }
+    }
+
+    if (soloFlowBtn) {
+      soloFlowBtn.classList.toggle('has-custom', Boolean(customInfo));
+      soloFlowBtn.title = customInfo
+        ? `已加载 ${customInfo.name}（基频 ${customInfo.noteName} ${customInfo.detectedHz}Hz，校音 ${customInfo.detuneCents >= 0 ? '+' : ''}${customInfo.detuneCents}c，切除静音 ${customInfo.trimmedMs}ms）`
+        : '为当前独奏舞台导入 Flow Music 或本地音频单音，自动切除静音并校平至 A4=440Hz';
+    }
+
+    if (soloInstDot) {
+      soloInstDot.classList.remove('is-loading', 'is-flow', 'is-synth');
+      if (curInst === 'synth') {
+        soloInstDot.classList.add('is-synth');
+        soloInstDot.title = '1.0 原味原生声学合成器';
+      } else if (curInst === 'custom') {
+        soloInstDot.classList.add('is-flow');
+        soloInstDot.title = customInfo ? `Flow 自定义音色：${customInfo.name}` : 'Flow 自定义音色';
+      } else if (soloInstLoadState[curInst] === 'loading') {
+        soloInstDot.classList.add('is-loading');
+        soloInstDot.title = '正在解码/加载真实乐器采样…';
+      } else {
+        const cat = (window.SymphonyAudioEngine && window.SymphonyAudioEngine.INSTRUMENT_CATALOG) || {};
+        const meta = cat[curInst];
+        soloInstDot.title = meta
+          ? `${meta.name} · ${meta.local ? '本地离线采样就绪' : '云端真采样 / 离线自动同族真采样兜底'}`
+          : '真实乐器就绪';
+      }
+    }
+
+    const isDrum = AudioEngine.isSoloDrum(eng);
+    keyCaps.forEach((cap, idx) => {
+      cap.title = isDrum
+        ? `${SOLO_DRUM_TITLES[idx]} (${SOLO_KEY_LETTERS[idx]})`
+        : `演奏 ${SOLO_NOTE_TITLES[idx]} (${SOLO_KEY_LETTERS[idx]})`;
+    });
+  }
 
   function updateLegend() {
     const meta = ENGINE_META[state.engine];
@@ -14723,7 +15352,8 @@
     } else if (state.engine === 'radio') {
       extra = RadioEngine.getMetaInfo();
     }
-    stageLegend.textContent = `<fieldset> · ${meta.count} × ${meta.tag} · ${pObj.name}${extra}`;
+    const instLabel = AudioEngine.getSoloInstShortName(state.engine);
+    stageLegend.textContent = `<fieldset> · ${meta.count} × ${meta.tag} · ${pObj.name}${extra} · 乐器：${instLabel}`;
   }
 
   function renderPresets() {
@@ -14814,12 +15444,25 @@
 
     state.preset = meta.presets[0].id;
     renderPresets();
+    syncSoloInstrumentUI();
     selectPreset(state.preset);
 
     if (engineId === 'orchestra') {
       OrchestraEngine.onEnter();
-    } else if (prevEngine !== engineId) {
-      AudioEngine.playPluck(392, 0.14, 0.4);
+    } else {
+      const chosen = AudioEngine.getActiveInst(engineId);
+      if (state.soundEnabled && chosen !== 'synth' && chosen !== 'custom') {
+        const sym = AudioEngine.ensureSymphonyReadyForSolo(chosen);
+        if (sym && prevEngine !== engineId) {
+          sym.ensureSoloInstrumentReady(chosen, 360).then(() => {
+            if (state.engine === engineId && state.soundEnabled) {
+              AudioEngine.playPluck(392, 0.16, 0.4, 0);
+            }
+          });
+        }
+      } else if (prevEngine !== engineId) {
+        AudioEngine.playPluck(392, 0.14, 0.4, 0);
+      }
     }
   }
 
@@ -14935,6 +15578,71 @@
     });
   });
 
+  if (soloInstSelect) {
+    soloInstSelect.addEventListener('change', () => {
+      if (state.engine === 'orchestra') return;
+      const eng = state.engine;
+      const chosen = soloInstSelect.value;
+      state.soloInst[eng] = chosen;
+      soloInstSelect.blur();
+      AudioEngine.ensure();
+      syncSoloInstrumentUI();
+      updateLegend();
+      AudioEngine.previewSolo(eng);
+    });
+  }
+
+  if (soloPreviewBtn) {
+    soloPreviewBtn.addEventListener('click', () => {
+      if (state.engine === 'orchestra') return;
+      AudioEngine.ensure();
+      AudioEngine.previewSolo(state.engine);
+    });
+  }
+
+  if (soloFlowInput) {
+    soloFlowInput.addEventListener('change', async () => {
+      const file = soloFlowInput.files && soloFlowInput.files[0];
+      soloFlowInput.value = '';
+      if (!file || state.engine === 'orchestra') return;
+      const eng = state.engine;
+      const sym = OrchestraEngine.getAudioEngine();
+      if (!sym) return;
+      sym.ensureContext();
+      sym.setMuted(!state.soundEnabled);
+      sym.setMasterVolume(state.orchVol / 100);
+      if (soloInstDot) {
+        soloInstDot.classList.remove('is-flow', 'is-synth');
+        soloInstDot.classList.add('is-loading');
+      }
+      try {
+        await sym.loadSoloCustomSampleFile(eng, file);
+        state.soloInst[eng] = 'custom';
+        syncSoloInstrumentUI();
+        updateLegend();
+        if (state.soundEnabled) {
+          AudioEngine.previewSolo(eng);
+        }
+      } catch (err) {
+        syncSoloInstrumentUI();
+        if (stageHint) {
+          stageHint.innerHTML = `Flow 音色导入失败：<strong>${err && err.message ? err.message : '音频解码失败'}</strong>`;
+        }
+      }
+    });
+  }
+
+  const sharedSymphonyForSolo = OrchestraEngine.getAudioEngine();
+  if (sharedSymphonyForSolo && typeof sharedSymphonyForSolo.onInstrumentState === 'function') {
+    sharedSymphonyForSolo.onInstrumentState((info) => {
+      if (!info || !info.instId) return;
+      soloInstLoadState[info.instId] = info.state;
+      if (state.engine !== 'orchestra' && AudioEngine.getActiveInst(state.engine) === info.instId) {
+        syncSoloInstrumentUI();
+      }
+    });
+  }
+
   // 3D 浮雕模式下鼠标轻微倾斜视差
   stageFrame.addEventListener('pointermove', (e) => {
     if (!state.isoMode) return;
@@ -14980,6 +15688,7 @@
   });
 
   // 初始化构建全部 6 大纯原生控件引擎（交响厅为第 1 顺位默认首屏）
+  populateSoloInstrumentSelect();
   OrchestraEngine.build();
   RangeEngine.build();
   RadioEngine.build();

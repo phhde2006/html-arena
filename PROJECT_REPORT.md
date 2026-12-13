@@ -19,9 +19,10 @@ flowchart TD
         E1DSP["2号协力：SymphonyAudioEngine<br/>18套真乐器多点采样 / 曲目智能配器 / 厅堂混响 / Flow校音"]
         E1BANK["本地真采样包：samples/<br/>9套核心真乐器126采样 + 双离线桥接包（另9套云端扩展）"]
         E1DIR["3号协力：SymphonyDirectorPack<br/>4首专属乐团编制演示曲 / 全局拖放幕 / 实况导演"]
-        E1A["保留原 5 大独奏引擎（1,326 控件）<br/>纯素颜 X / 3D 浮雕 V / DOM 探针"]
+        E1A["升级 5 大独奏舞台（1,326 控件）<br/>独立 18 套真乐器选单 / 试听 / Flow 炼音 / 纯素颜 X / 3D 浮雕 V"]
         E1BANK --> E1DSP
         E1DSP --> E1O
+        E1DSP --> E1A
         E1DIR --> E1O
         E1O --> E1A
     end
@@ -55,7 +56,7 @@ flowchart TD
 | 目录 / 文件路径 | 大小 / 行数 | 核心职责 |
 | --- | --- | --- |
 | `html-arena/index.html` | 27,437 B / 854 行 | **赛事裁判打分总台**：展示三强参赛卡片与必玩指引、支持独立新标签满血启动作品、内置 6 维度加权打分器、实时排行榜、纯原生 SVG 六维雷达图、本地 `localStorage` 持久化与评委报告一键复制。 |
-| `html-arena/contestant-1/index.html` | 552,739 B / 14,816 行 | **1号选手《万物皆表单 2.0 · 原生控件交响音乐厅》**（1号+2号+3号三方协作升级）：严格 0 `<canvas>`，完整保留原 5 大独奏引擎，新增首屏「表单交响厅」（326 个活体原生控件），支持 **18 套真实录音室乐器库**（9 套本地离线自带 + 9 套联网按需拉取 + 同家族真乐器断网回退）、**曲目驱动动态乐团登台（上传 MIDI 按 GM 0~127 精准识别原曲编制、上传音频按声学特征推演编制，动态改写四席乐器铭牌并自动休止缺席声部）**、全员 4 声部自由换乐器 + 一键复原原曲编制 + Flow Music 单音自动切静音与 440Hz 校音炼音槽、真实闭镲止音架子鼓与木质音乐厅立体声卷积混响。 |
+| `html-arena/contestant-1/index.html` | 579,519 B / 15,521 行 | **1号选手《万物皆表单 2.0 · 原生控件交响音乐厅》**（1号+2号+3号三方协作升级）：严格 0 `<canvas>`，首屏「表单交响厅」（326 个活体原生控件）支持 **18 套真实录音室乐器库**（9 套本地离线自带 + 9 套联网按需拉取 + 同家族真乐器断网回退）、**曲目驱动动态乐团登台**、全员 4 声部自由换乐器 + 一键复原原曲编制 + Flow Music 校音炼音槽；同时将全部 **5 大独立控件舞台**（`滑块磁流 <range>`、`单选示波 <radio>`、`复选光影 <checkbox>`、`仪表浮雕 <meter>`、`折叠虹膜 <details>`）全面接入同一套 18 套真实录音室乐器与独立 Flow 炼音槽，每个舞台独立配置与记忆所选乐器（默认分派钢弦吉他/大三角钢琴/Rhodes 电钢/管弦弦乐群/独奏小提琴，并可切真架子鼓/爵士真刷鼓与 1.0 原味波形声效对照）。 |
 | `html-arena/contestant-1/samples/` | 126 个 MP3 (~3.4 MB) + 双离线桥接包 | **全套本地离线真实乐器采样包**：收录 **9 套核心真实录音室乐器**（Salamander 大三角钢琴、原声钢弦木吉他、Rhodes 温暖电钢、管弦乐弦乐群、独奏小提琴、独奏大提琴、指弹电贝斯、真实录音室架子鼓、Gretsch 爵士真刷鼓），配 `piano-bank.js` 与 `ensemble-bank.js` 实现浏览器双击 `file://` 完全断网毫秒级解码，另在 `CREDITS.md` 完整记录 CC-BY / MIT 开源许可归属。 |
 | `html-arena/contestant-2/index.html` | 158,071 B / 4,313 行 | **2号选手《声纹凿刻仪 · PHONO-LATHE 1924》**：纯内存实时构建 18 圈连续螺旋物理沟槽、划痕脉冲、极坐标热翘曲与针尖积灰场，搭配 40× 暗场显微目镜、搓盘/划痕/烤弯/落尘工具、1924 号角/1972 动磁/1989 激光干涉三唱头、逆向密文盘与文字笔画直刻 `.wav` 导出。 |
 | `html-arena/contestant-3/index.html` | 144,543 B / 4,495 行 | **3号选手《本页正在越狱》**：开场伪装为静态交付验收单并 2 秒内触发按钮叛变，串联文字选中显影、剪贴板跨墙走私、真实窗口缩放挤压、活体 `<style>` 手术台、光标拷锁与右键蒸发秩序官、切屏量子偷渡以及终章真实 DOM 物理拆解沙盒。 |
@@ -88,6 +89,9 @@ flowchart TD
   -> ensureInstrumentLoaded() 按需惰性解码当前登台乐器（本地双桥接包 0 外网秒解 -> 云端 FluidR3_GM CDN 按需拉取 -> 同家族本地真乐器断网兜底）
   -> 实时发声：_playMelodicSampleNote()（分拨弦/弓弦/管乐/贝斯专属物理包络 + 厅堂卷积混响）+ _playRealDrumNote()（12 件真实鼓 + Hi-Hat 真实闭镲止音）
   -> 4 声部均配备原生 <select> 自由切换全部 18 套真实乐器、点击顶栏编制胶囊一键复原原曲配器、以及「Flow」按钮导入自定义音频自动切静音与 440Hz 校音
+  -> 5 大独奏舞台（range / radio / checkbox / meter / details）均在舞台底部挂载独立原生乐器选单 #solo-inst-select + 试听 + Flow 炼音槽：
+     - 每个舞台独立记忆所选乐器，经 AudioEngine 桥接至共享 SymphonyAudioEngine.playSoloNote() 与 _fitMidiForSoloInstrument() 自动音域贴合
+     - 切换为鼓组（drums_acoustic / drums_jazz）时，A-K 琴键与多米诺开合自动映射 12 件真实录音室套鼓；切换为 1.0 原味时完整保留经典物理/DFT 波表合成
 ```
 
 ### 3.3 2号选手（物理黑胶沟槽仿真）核心调用链
@@ -118,6 +122,7 @@ flowchart TD
 node "C:\Users\smart\.gemini\antigravity\brain\c2b33a88-7cda-4e41-8e35-6768836cb282\scratch\verify_arena.js"
 node "C:\Users\smart\.gemini\antigravity\brain\c2b33a88-7cda-4e41-8e35-6768836cb282\scratch\verify_piano_v23.js"
 node "C:\Users\smart\.gemini\antigravity\brain\c2b33a88-7cda-4e41-8e35-6768836cb282\scratch\verify_ensemble_v24.js"
+node "C:\Users\smart\.gemini\antigravity\brain\c2b33a88-7cda-4e41-8e35-6768836cb282\scratch\verify_solo_instruments_v25.js"
 ```
 
 ### 实测验收结果
@@ -135,6 +140,7 @@ node "C:\Users\smart\.gemini\antigravity\brain\c2b33a88-7cda-4e41-8e35-6768836cb
 | `TC-09` | 1号 2.0 蚊子音根治压测：15s/156 BPM 快节奏强颤音人声混音 + 3 分钟长曲离线扒谱 + 真机 CDP 100% 纯表单重演实测 | 15s 混音耗时 `21.85ms`（3 分钟长曲 `142.83ms`），100% 落在合法 7 音调性音阶、0 跑调、0 二度撞音、最小主音间隔 `>= 0.16s`；真机界面显示 `锁调 E小调`、26/28 `<meter>` 活跃、0 报错 | 通过 |
 | `TC-10` | 1号 2.0 真实三角钢琴采样与 Flow 炼音离线验收：CDP 强制断网（`offline: true`）+ `file://` 打开 + `1280×720` / `1440×900` + 音色 A/B 切换 + Flow WAV 导入 | 22/22 个 48kHz 立体声大三角钢琴采样离线 `126ms` 全解码就绪；活体控件 `322`、`canvasCount = 0`；导入带 150ms 静音头 + E4(+12c) WAV 测得 `E4 (331.9Hz) · 校音 -12c · 切除 150ms`（0 误差）；常规/纯素颜/3D 均 0 溢出、0 报错 | 通过 |
 | `TC-11` | 1号 2.0 全乐团 18 套真实乐器与动态登台双态验收（彻底断网 `offline: true` + 联网拉取云端古筝/萨克斯 + 上传无鼓弦乐三重奏/国风 MIDI + 手动改配与一键复原） | 9 套本地真乐器（126 采样）断网 `354ms` 全解码；联网拉取云端古筝（10 点）与萨克斯（9 点）`1.59s` 就绪；上传弦乐三重奏 MIDI 自动切换「维也纳室内弦乐重奏」且鼓组合上显示「休止」；活体控件 `326`、`canvasCount = 0`、`1280×720`/`1440×900`/纯素颜均 0 溢出、0 报错 | 通过 |
+| `TC-12` | 1号 2.0 全部 5 大独奏舞台（滑块磁流/单选示波/复选光影/仪表浮雕/折叠虹膜）真乐器自由切换、独立 Flow 炼音校音、鼓组 12 件套映射及双态视觉验收 | 5 舞台默认分派 5 套不同本地真乐器；`<select>` 含全量 18 套真乐器 + 1.0 原味 + Flow 共 20 项且交响模式自动隐藏；折叠虹膜切真架子鼓自动切 A-K 鼓件提示并释放焦点；复选光影导入 440Hz WAV 校音 `+0c`、精准切静音 `65ms`；多舞台独立记忆不串台；断网/联网（古筝 `154ms` 就绪）、`1280×720`/`1440×900`/纯素颜均 0 溢出、0 报错 | 通过 |
 
 ---
 
@@ -154,6 +160,7 @@ node "C:\Users\smart\.gemini\antigravity\brain\c2b33a88-7cda-4e41-8e35-6768836cb
 
 | 日期 | 变更内容 | 涉及文件 | 变更原因 |
 | --- | --- | --- | --- |
+| `2026-12-13` | 为全部 5 大原生控件独奏舞台（滑块磁流 `<range>`、单选示波 `<radio>`、复选光影 `<checkbox>`、仪表浮雕 `<meter>`、折叠虹膜 `<details>`）接入 18 套真实录音室采样乐器选单、一键试听、独立 Flow 自动切静音校音槽及 1.0 原味声效对照；每个舞台独立默认不同真实乐器并独立记忆所选音色，支持自动音域贴合与 12 件真实套鼓映射（含折叠虹膜多米诺真鼓滚奏） | `html-arena/contestant-1/index.html`, `html-arena/PROJECT_REPORT.md` | 响应用户反馈独奏控件舞台原来仅有一种固定合成音色，希望可以自由选择不同真实乐器游玩 |
 | `2026-12-13` | 全面升级 1号 2.0 全员真乐器与曲目驱动动态合奏团：扩容至 18 套真实录音室采样乐器（本地离线 9 套 126 采样含真实架子鼓与爵士真刷鼓 + 云端按需 9 套扩展 + 断网同家族真乐器静默兜底）；新增 MIDI GM (0~127) 与音频声学动态乐团识别，自动把曲目真正需要的乐器搬上台并休止缺席声部；4 声部全部开放自由换乐器、一键复原原曲编制与 Flow 自动校音槽 | `html-arena/contestant-1/index.html`, `html-arena/contestant-1/samples/*`, `html-arena/PROJECT_REPORT.md` | 响应用户确认钢琴真采样效果后，要求将其余乐器全面真采样化、扩充可选真乐器库，并由上传曲目动态决定合奏团登台乐器而非固定默认乐器 |
 | `2026-12-13` | 先行为“琴”双声部（主旋律 + 和弦阵）升级 Salamander 22 点真实音乐厅大三角钢琴多点采样与立体声卷积混响，构建本地离线采样包 `samples/`（支持双击 `file://` 断网秒载 + 公开 CDN 兜底），并在左侧声部闸门新增原生 `<select>` 实时 A/B 对比切换与 Flow Music 单音自动切静音/校音炼音槽 | `html-arena/contestant-1/index.html`, `html-arena/contestant-1/samples/*`, `html-arena/PROJECT_REPORT.md` | 响应用户反馈音色偏电子琴感，先敏捷把“琴”升级为真乐器实录采样并开放 Flow Music 独家音色试验入口 |
 | 2026-12-13 | 修正《花海 · 副歌纯伴奏》和弦与编排为权威原调走向（A大调 / 76 BPM / `| Dsus2 E | A | Dsus2 E | A Em7 A7 | Dmaj7 C#7 | F#m7 B7/D# | Bm7 | E7sus4 E7 |` / 867 音符），移除虚构主旋律干扰，聚焦高还原纯伴奏 | `html-arena/contestant-1/index.html`, `html-arena/PROJECT_REPORT.md` | 纠正此前初版误套卡农和弦导致辨识度偏差的问题 |

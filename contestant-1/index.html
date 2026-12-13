@@ -7,21 +7,22 @@
 <link id="dyn-favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318191C'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%231E5EFF'/%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #F2F1EC;
-    --bg-panel: #FAF9F6;
+    --bg: #F4F3EE;
+    --bg-panel: #FBFAF7;
     --bg-stage: #FFFFFF;
-    --ink: #17181C;
-    --ink-soft: #595C66;
-    --ink-faint: #8D909A;
-    --line: #DCD9CF;
-    --line-strong: #C2BEB1;
+    --ink: #18191D;
+    --ink-soft: #5F636E;
+    --ink-faint: #9498A3;
+    --line: #E6E3DA;
+    --line-strong: #CFCBC0;
     --accent: #1E5EFF;
+    --accent-soft: rgba(30, 94, 255, 0.08);
     --accent-warm: #E24A2B;
     --accent-green: #169C6B;
     --accent-gold: #D98A16;
     --accent-violet: #6D4AFF;
-    --shadow-sm: 0 1px 2px rgba(20, 22, 28, 0.05);
-    --shadow-md: 0 10px 30px rgba(20, 22, 28, 0.07), 0 1px 3px rgba(20, 22, 28, 0.05);
+    --shadow-sm: 0 1px 2px rgba(20, 22, 28, 0.04);
+    --shadow-md: 0 12px 32px rgba(20, 22, 28, 0.06), 0 1px 3px rgba(20, 22, 28, 0.04);
     --radius: 10px;
     --font-ui: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', system-ui, -apple-system, sans-serif;
     --font-mono: 'Cascadia Code', 'JetBrains Mono', 'Consolas', 'SFMono-Regular', monospace;
@@ -47,13 +48,13 @@
   /* 整体三分式精密实验台架构 */
   .app {
     display: grid;
-    grid-template-rows: 54px 1fr 62px;
+    grid-template-rows: 52px 1fr 56px;
     width: 100vw;
     height: 100vh;
     overflow: hidden;
     background-image:
-      radial-gradient(circle at 1px 1px, rgba(24, 25, 28, 0.055) 1px, transparent 0);
-    background-size: 20px 20px;
+      radial-gradient(circle at 1px 1px, rgba(24, 25, 28, 0.032) 1px, transparent 0);
+    background-size: 22px 22px;
     transition: background 0.35s ease;
   }
 
@@ -111,23 +112,20 @@
   }
 
   .brand-badge {
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 700;
     font-family: var(--font-mono);
-    padding: 2px 6px;
+    padding: 1.5px 6px;
     border-radius: 99px;
-    background: rgba(22, 156, 107, 0.12);
+    background: rgba(22, 156, 107, 0.09);
     color: var(--accent-green);
-    border: 1px solid rgba(22, 156, 107, 0.28);
-    letter-spacing: 0.02em;
+    border: 1px solid rgba(22, 156, 107, 0.22);
+    letter-spacing: 0.03em;
     white-space: nowrap;
   }
 
   .brand-sub {
-    font-size: 10.5px;
-    color: var(--ink-soft);
-    margin-top: 2px;
-    white-space: nowrap;
+    display: none;
   }
 
   /* 6大原生控件引擎切换器（含第1顺位交响厅） */
@@ -151,7 +149,7 @@
     font-family: var(--font-ui);
     font-size: 12px;
     font-weight: 600;
-    padding: 5px 9px;
+    padding: 5px 11px;
     border-radius: 7px;
     cursor: pointer;
     display: flex;
@@ -163,13 +161,7 @@
   }
 
   .engine-tab code {
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    padding: 1px 4px;
-    border-radius: 4px;
-    background: rgba(24, 25, 28, 0.06);
-    color: var(--ink-soft);
-    font-weight: 500;
+    display: none;
   }
 
   .engine-tab:hover {
@@ -253,6 +245,24 @@
   .tool-btn.raw-highlight.active {
     background: var(--accent-warm);
     border-color: var(--accent-warm);
+    color: #FFFFFF;
+  }
+
+  .tool-btn.guide-btn {
+    border-color: rgba(30, 94, 255, 0.28);
+    color: var(--accent);
+    background: rgba(30, 94, 255, 0.05);
+  }
+
+  .tool-btn.guide-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .tool-btn.guide-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
     color: #FFFFFF;
   }
 
@@ -386,16 +396,15 @@
     contain: layout style;
   }
 
-  /* 顶部指挥栏 */
+  /* 顶部指挥栏（极简双行：操作行 + 清爽时间轴） */
   .orch-cmdbar {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    padding: 7px 10px;
+    padding: 7px 11px;
     background: var(--bg-panel);
     border: 1px solid var(--line);
     border-radius: 10px;
-    box-shadow: var(--shadow-sm);
     flex-shrink: 0;
     contain: layout style;
     transform-style: preserve-3d;
@@ -608,39 +617,45 @@
   }
 
   .orch-mode-pill {
+    display: none;
     font-family: var(--font-mono);
     font-size: 9.5px;
     font-weight: 700;
-    padding: 2px 6px;
+    padding: 1.5px 6px;
     border-radius: 99px;
-    background: rgba(30, 94, 255, 0.1);
+    background: rgba(30, 94, 255, 0.09);
     color: var(--accent);
-    border: 1px solid rgba(30, 94, 255, 0.24);
+    border: 1px solid rgba(30, 94, 255, 0.22);
     white-space: nowrap;
     flex-shrink: 0;
   }
 
+  .orch-mode-pill.is-audio,
+  .orch-mode-pill.is-midi {
+    display: inline-flex;
+  }
+
   .orch-mode-pill.is-audio {
-    background: rgba(226, 74, 43, 0.1);
+    background: rgba(226, 74, 43, 0.09);
     color: var(--accent-warm);
-    border-color: rgba(226, 74, 43, 0.28);
+    border-color: rgba(226, 74, 43, 0.24);
   }
 
   .orch-track-title {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--ink);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 220px;
+    max-width: 210px;
     flex-shrink: 0;
   }
 
   .orch-progress {
     flex: 1;
     min-width: 120px;
-    height: 11px;
+    height: 10px;
     cursor: pointer;
     accent-color: var(--accent);
   }
@@ -656,46 +671,23 @@
 
   .orch-bpm-pill {
     font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--ink);
-    padding: 1px 6px;
-    border-radius: 5px;
-    background: rgba(24, 25, 28, 0.06);
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink-faint);
+    padding: 0 2px;
+    background: transparent;
     white-space: nowrap;
     flex-shrink: 0;
   }
 
   .orch-momentum-pill {
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 99px;
-    background: rgba(22, 156, 107, 0.1);
-    color: var(--accent-green);
-    border: 1px solid rgba(22, 156, 107, 0.25);
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: all 0.2s ease;
+    display: none;
   }
 
-  .orch-momentum-pill.phase-buildup {
-    background: rgba(217, 138, 22, 0.14);
-    color: #B45309;
-    border-color: rgba(217, 138, 22, 0.4);
-  }
-
-  .orch-momentum-pill.phase-peak,
-  .orch-momentum-pill.phase-drop {
-    background: rgba(226, 74, 43, 0.14);
-    color: #C81E1E;
-    border-color: rgba(226, 74, 43, 0.45);
-  }
-
-  /* 交响厅主体：左侧声部闸门 + 右侧 2×2 四象限 */
+  /* 交响厅主体：左侧精简声部栏 + 右侧 2×2 四象限 */
   .orch-body {
     display: grid;
-    grid-template-columns: 215px 1fr;
+    grid-template-columns: 204px 1fr;
     gap: 10px;
     min-height: 0;
     min-width: 0;
@@ -707,7 +699,7 @@
   .orch-stems {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 6px;
     min-height: 0;
     overflow: hidden;
     contain: layout style;
@@ -716,9 +708,9 @@
 
   .stem-gate {
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: 9px;
     background: var(--bg-panel);
-    padding: 4px 8px;
+    padding: 5px 8px;
     flex-shrink: 0;
     transition: border-color 0.18s ease, background 0.18s ease, transform 0.22s ease, opacity 0.18s ease;
     transform: translateZ(0px);
@@ -726,7 +718,7 @@
 
   .stem-gate[open] {
     background: #FFFFFF;
-    border-color: var(--line-strong);
+    border-color: var(--line);
     box-shadow: var(--shadow-sm);
   }
 
@@ -735,9 +727,9 @@
   }
 
   .stem-gate:not([open]) {
-    background: rgba(24, 25, 28, 0.04);
+    background: rgba(24, 25, 28, 0.03);
     border-style: dashed;
-    opacity: 0.78;
+    opacity: 0.72;
   }
 
   .stem-gate > summary {
@@ -755,44 +747,70 @@
     display: inline-flex;
     align-items: center;
     justify-content: space-between;
-    width: calc(100% - 16px);
+    width: calc(100% - 15px);
     gap: 4px;
     vertical-align: middle;
   }
 
   .stem-sum-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .stem-sum-name code {
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    font-weight: 600;
+  .stem-role-lbl {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* 展开时隐藏重复乐器名，折叠合上时自动显露方便识别 */
+  .stem-gate[open] .stem-inst-mini {
+    display: none;
+  }
+
+  .stem-inst-mini {
+    font-size: 10.5px;
+    font-weight: 500;
     color: var(--ink-soft);
-    margin-left: 2px;
+  }
+
+  .stem-sum-name code {
+    display: none;
   }
 
   .stem-status {
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: 9.5px;
     font-weight: 700;
-    padding: 1px 5px;
+    padding: 0 4px;
     border-radius: 99px;
-    background: rgba(22, 156, 107, 0.12);
+    background: transparent;
     color: var(--accent-green);
     flex-shrink: 0;
   }
 
+  /* 开启态极简为柔和翡翠指示点，彻底降噪 */
+  .stem-gate[open] .stem-status {
+    font-size: 0;
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    background: var(--accent-green);
+  }
+
   .stem-gate:not([open]) .stem-status {
-    background: rgba(226, 74, 43, 0.12);
+    background: rgba(226, 74, 43, 0.1);
     color: var(--accent-warm);
+    padding: 1px 6px;
   }
 
   .stem-status.is-rest {
-    background: rgba(100, 110, 126, 0.14);
+    background: rgba(100, 110, 126, 0.12);
     color: var(--ink-soft);
+    padding: 1px 6px;
   }
 
   .orch-ensemble-pill {
@@ -854,21 +872,24 @@
   .stem-timbre-select {
     flex: 1 1 auto;
     min-width: 0;
-    height: 20px;
-    padding: 0 4px;
-    border-radius: 5px;
-    border: 1px solid var(--line-strong);
-    background: #FFFFFF;
+    height: 22px;
+    padding: 0 5px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--bg-panel);
     color: var(--ink);
     font-family: var(--font-ui);
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 600;
     cursor: pointer;
     outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
   }
 
+  .stem-timbre-select:hover,
   .stem-timbre-select:focus {
-    border-color: var(--accent-blue);
+    border-color: var(--accent);
+    background: #FFFFFF;
   }
 
   .stem-flow-btn {
@@ -876,23 +897,24 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 20px;
-    padding: 0 6px;
-    border-radius: 5px;
-    border: 1px solid rgba(111, 66, 193, 0.34);
-    background: rgba(111, 66, 193, 0.08);
-    color: #5B2E91;
-    font-size: 9.5px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 6px;
+    border: 1px solid rgba(109, 74, 255, 0.25);
+    background: rgba(109, 74, 255, 0.06);
+    color: var(--accent-violet);
+    font-size: 10px;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
     user-select: none;
-    transition: background 0.14s ease, border-color 0.14s ease;
+    transition: all 0.14s ease;
   }
 
   .stem-flow-btn:hover {
-    background: rgba(111, 66, 193, 0.16);
-    border-color: rgba(111, 66, 193, 0.56);
+    background: var(--accent-violet);
+    border-color: var(--accent-violet);
+    color: #FFFFFF;
   }
 
   .stem-flow-btn.has-custom {
@@ -909,35 +931,35 @@
     pointer-events: none;
   }
 
-  /* 随节拍自动开合的迷你嵌套 <details> 折纸脉搏灯（定高防抖动！） */
+  /* 随节拍自动开合的轻量嵌套 <details> 折纸脉搏灯 */
   .orch-pulse-card {
-    height: 78px;
+    height: 74px;
     flex-shrink: 0;
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: 9px;
     background: var(--bg-panel);
-    padding: 4px 7px;
+    padding: 5px 7px;
     contain: layout style;
   }
 
   .pulse-nest {
-    border: 1px solid rgba(30, 94, 255, 0.3);
+    border: 1px solid rgba(30, 94, 255, 0.22);
     border-radius: 6px;
     padding: 2px 6px;
-    background: rgba(255, 255, 255, 0.9);
-    font-family: var(--font-mono);
+    background: rgba(255, 255, 255, 0.92);
+    font-family: var(--font-ui);
     font-size: 9.5px;
-    color: var(--ink);
+    color: var(--ink-soft);
   }
 
   .pulse-nest.lvl-1 {
-    border-color: rgba(22, 156, 107, 0.4);
+    border-color: rgba(22, 156, 107, 0.34);
     margin-top: 2px;
   }
 
   .pulse-nest.lvl-2 {
-    border-color: rgba(226, 74, 43, 0.45);
+    border-color: rgba(226, 74, 43, 0.38);
     margin-top: 2px;
   }
 
@@ -947,19 +969,21 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    line-height: 1.3;
+    line-height: 1.25;
     font-weight: 600;
     pointer-events: none;
   }
 
-  /* 3 号导演实时演出实况播报条 */
+  /* 轻质柔和的实况微播报卡（紧致贴底，拒绝空荡大框） */
   .orch-narrative {
-    flex: 1;
-    min-height: 70px;
+    flex: 0 1 auto;
+    margin-top: auto;
+    min-height: 64px;
+    max-height: 94px;
     border: 1px solid var(--line);
-    border-radius: 8px;
-    background: linear-gradient(160deg, #191B22 0%, #232734 100%);
-    color: #EEF0F6;
+    border-radius: 9px;
+    background: var(--bg-panel);
+    color: var(--ink);
     padding: 7px 9px;
     display: flex;
     flex-direction: column;
@@ -977,80 +1001,65 @@
   }
 
   .orch-narr-title {
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    color: #9CA3AF;
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ink-faint);
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    letter-spacing: 0.04em;
   }
 
   .orch-narr-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #38BDF8;
-    box-shadow: 0 0 6px #38BDF8;
+    background: var(--accent);
+    box-shadow: none;
   }
 
   .orch-narr-tag {
-    font-family: var(--font-mono);
+    font-family: var(--font-ui);
     font-size: 9.5px;
     font-weight: 700;
     padding: 1px 6px;
     border-radius: 99px;
-    background: rgba(56, 189, 248, 0.18);
-    color: #7DD3FC;
-    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(30, 94, 255, 0.08);
+    color: var(--accent);
+    border: 1px solid rgba(30, 94, 255, 0.18);
     white-space: nowrap;
   }
 
   .orch-narr-tag.tone-peak {
-    background: rgba(239, 68, 68, 0.22);
-    color: #FCA5A5;
-    border-color: rgba(239, 68, 68, 0.48);
+    background: rgba(226, 74, 43, 0.1);
+    color: var(--accent-warm);
+    border-color: rgba(226, 74, 43, 0.25);
   }
 
   .orch-narr-tag.tone-special {
-    background: rgba(167, 139, 250, 0.22);
-    color: #DDD6FE;
-    border-color: rgba(167, 139, 250, 0.5);
+    background: rgba(109, 74, 255, 0.1);
+    color: var(--accent-violet);
+    border-color: rgba(109, 74, 255, 0.24);
   }
 
   .orch-narr-tag.tone-warn {
-    background: rgba(245, 158, 11, 0.2);
-    color: #FDE68A;
-    border-color: rgba(245, 158, 11, 0.45);
+    background: rgba(217, 138, 22, 0.12);
+    color: #9A5B06;
+    border-color: rgba(217, 138, 22, 0.28);
   }
 
   .orch-narr-text {
     font-size: 11px;
-    line-height: 1.44;
-    color: #F3F4F6;
+    line-height: 1.45;
+    color: var(--ink-soft);
     overflow: hidden;
     display: -webkit-box;
-    -webkit-line-clamp: 4;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
   }
 
   .orch-narr-meta {
-    margin-top: auto;
-    padding-top: 5px;
-    border-top: 1px solid rgba(255, 255, 255, 0.09);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px;
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    color: #9CA3AF;
-    white-space: nowrap;
-  }
-
-  .orch-narr-meta strong {
-    color: #E5E7EB;
-    font-weight: 700;
+    display: none;
   }
 
   /* 右侧四象限 2×2 原生 <fieldset> 网格 */
@@ -1069,9 +1078,9 @@
   .quad-box {
     position: relative;
     margin: 0;
-    padding: 6px 8px 6px;
+    padding: 7px 9px 7px;
     background: #FFFFFF;
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line);
     border-radius: 10px;
     display: flex;
     flex-direction: column;
@@ -1084,22 +1093,22 @@
   }
 
   .quad-box.stem-muted {
-    opacity: 0.46;
+    opacity: 0.44;
     border-style: dashed;
   }
 
   .quad-box.is-engaged {
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgba(30, 94, 255, 0.12);
+    box-shadow: 0 0 0 2px rgba(30, 94, 255, 0.1);
   }
 
   .quad-legend {
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 1px 7px;
-    font-family: var(--font-mono);
-    font-size: 10.5px;
+    padding: 1px 8px;
+    font-family: var(--font-ui);
+    font-size: 11px;
     font-weight: 700;
     color: var(--ink);
     background: var(--bg-panel);
@@ -1108,30 +1117,36 @@
     white-space: nowrap;
   }
 
+  /* 平时隐去教学贴纸，仅在实时交互激活时浮现参数状态 */
   .quad-badge {
+    display: none;
     font-family: var(--font-ui);
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--ink-soft);
-    padding-left: 4px;
+    padding-left: 6px;
     border-left: 1px solid var(--line);
+  }
+
+  .quad-badge.active,
+  .quad-badge.hot {
+    display: inline;
   }
 
   .quad-badge.active {
     color: var(--accent);
-    font-weight: 700;
   }
 
   .quad-badge.hot {
     color: var(--accent-warm);
-    font-weight: 700;
   }
 
   .quad-mini-btn {
+    display: none;
     appearance: none;
-    border: 1px solid var(--line-strong);
-    background: #FFFFFF;
-    color: var(--ink-soft);
+    border: 1px solid var(--accent-violet);
+    background: var(--accent-violet);
+    color: #FFFFFF;
     font-family: var(--font-ui);
     font-size: 9.5px;
     font-weight: 700;
@@ -1139,18 +1154,15 @@
     border-radius: 99px;
     cursor: pointer;
     margin-left: 2px;
-    transition: all 0.14s ease;
-  }
-
-  .quad-mini-btn:hover {
-    border-color: var(--ink);
-    color: var(--ink);
+    transition: opacity 0.14s ease;
   }
 
   .quad-mini-btn.highlight {
-    background: var(--accent-violet);
-    border-color: var(--accent-violet);
-    color: #FFFFFF;
+    display: inline-flex;
+  }
+
+  .quad-mini-btn:hover {
+    opacity: 0.88;
   }
 
   /* 象限 1：主旋律示波琴 (24×7 radio) */
@@ -2115,6 +2127,283 @@
     transform: translateY(0);
   }
 
+  /* 交响模式下隐藏底栏重复的开始按钮（左上角指挥栏已配备主播放键） */
+  body.engine-orchestra #btn-freeze {
+    display: none;
+  }
+
+  /* ==================== 交互式使用指南弹层 ==================== */
+  .guide-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 22, 28, 0.42);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 80;
+  }
+
+  .guide-backdrop.open {
+    display: flex;
+  }
+
+  .guide-modal {
+    width: min(760px, 94vw);
+    max-height: min(620px, 88vh);
+    background: #FFFFFF;
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(18, 20, 28, 0.22);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    user-select: text;
+  }
+
+  .guide-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px 12px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-panel);
+  }
+
+  .guide-head-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .guide-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .guide-sub {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+  }
+
+  .guide-close {
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    color: var(--ink-soft);
+    font-size: 13px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all 0.14s ease;
+  }
+
+  .guide-close:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .guide-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 18px 0;
+    border-bottom: 1px solid var(--line);
+    background: #FFFFFF;
+    overflow-x: auto;
+  }
+
+  .guide-tab {
+    appearance: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--font-ui);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 12px 9px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.14s ease;
+  }
+
+  .guide-tab:hover {
+    color: var(--ink);
+  }
+
+  .guide-tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .guide-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px 18px;
+    background: #FFFFFF;
+  }
+
+  .guide-pane {
+    display: none;
+  }
+
+  .guide-pane.active {
+    display: block;
+  }
+
+  .guide-lead {
+    margin: 0 0 14px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .guide-card {
+    padding: 12px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg-panel);
+  }
+
+  .guide-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .guide-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .guide-pill {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: rgba(30, 94, 255, 0.08);
+    color: var(--accent);
+  }
+
+  .guide-card p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .guide-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .guide-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg-panel);
+  }
+
+  .guide-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .guide-step-body strong {
+    display: block;
+    font-size: 12.5px;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .guide-step-body span {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .guide-kbd-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .guide-kbd-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--bg-panel);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .guide-kbd-row kbd {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+    background: #FFFFFF;
+    border: 1px solid var(--line-strong);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 2px 7px;
+  }
+
+  .guide-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    border-top: 1px solid var(--line);
+    background: var(--bg-panel);
+    font-size: 11.5px;
+    color: var(--ink-faint);
+  }
+
+  body.raw-mode .guide-modal,
+  body.raw-mode .guide-card,
+  body.raw-mode .guide-step,
+  body.raw-mode .guide-kbd-row {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    border: 1px solid #767676 !important;
+    color: #000000 !important;
+  }
+
   /* ==================== 核心震撼：纯素颜 X 光裸奔模式 ==================== */
   body.raw-mode,
   body.raw-mode .app {
@@ -2383,7 +2672,7 @@
   }
 
   @media (max-height: 760px) {
-    .app { grid-template-rows: 48px 1fr 54px; }
+    .app { grid-template-rows: 46px 1fr 50px; }
     .stage-wrap { padding: 6px 14px 5px; }
     .stage-frame { padding: 8px 12px 32px; }
     .stage-footer-bar { bottom: 5px; }
@@ -2392,17 +2681,17 @@
     .wing-det { padding: 2px 7px; }
     #scene-orchestra { gap: 6px; }
     .orch-cmdbar { padding: 5px 9px; gap: 4px; }
-    .orch-stems { gap: 3px; }
-    .stem-gate { padding: 2px 7px; }
-    .stem-gate-body { padding-top: 1px; gap: 1px; }
+    .orch-stems { gap: 4px; }
+    .stem-gate { padding: 3px 7px; }
+    .stem-gate-body { padding-top: 2px; gap: 2px; }
     .stem-meter { height: 7px; }
     .stem-timbre-row { margin-top: 1px; gap: 3px; }
-    .stem-timbre-select, .stem-flow-btn { height: 17px; font-size: 9.5px; }
-    .orch-pulse-card { height: 56px; padding: 2px 6px; }
-    .orch-narrative { padding: 4px 8px; min-height: 54px; }
-    .orch-narr-text { font-size: 10.5px; line-height: 1.35; -webkit-line-clamp: 3; }
+    .stem-timbre-select, .stem-flow-btn { height: 19px; font-size: 10px; }
+    .orch-pulse-card { height: 68px; padding: 3px 6px; }
+    .orch-narrative { padding: 5px 8px; min-height: 52px; max-height: 76px; }
+    .orch-narr-text { font-size: 10.5px; line-height: 1.38; -webkit-line-clamp: 2; }
     .orch-quadrants { gap: 6px; }
-    .quad-box { padding: 4px 7px 5px; }
+    .quad-box { padding: 5px 7px 5px; }
     .orch-radio { width: 10.5px; height: 10.5px; }
     .orch-check { width: 14px; height: 14px; }
     .orch-meter-bar { height: 11px; }
@@ -2418,9 +2707,9 @@
       <div class="brand-text">
         <div class="brand-title">
           万物皆表单
-          <span class="brand-badge" id="zero-canvas-badge">2.0 · 0 CANVAS</span>
+          <span class="brand-badge" id="zero-canvas-badge">0 CANVAS</span>
         </div>
-        <div class="brand-sub">原生 HTML 控件交响音乐厅 · 物理声学炼金仪</div>
+        <div class="brand-sub">原生 HTML 控件交响音乐厅</div>
       </div>
     </div>
 
@@ -2437,15 +2726,18 @@
 
     <div class="top-actions">
       <button type="button" class="tool-btn raw-highlight" id="btn-raw" title="剥离全部配色与装饰，暴露系统原装控件 (快捷键 X)">
-        <span class="dot-ind"></span>纯素颜
+        <span class="dot-ind"></span>素颜
       </button>
-      <button type="button" class="tool-btn" id="btn-iso" title="掀翻表单，立起 3D 物理针雕沙盘 (快捷键 V)">
-        <span class="dot-ind"></span>3D 浮雕
+      <button type="button" class="tool-btn" id="btn-iso" title="立起 3D 物理浮雕沙盘 (快捷键 V)">
+        <span class="dot-ind"></span>3D
       </button>
       <button type="button" class="tool-btn" id="btn-inspector" title="实时查看指针下方的真实 HTML 元素源码">
-        <span class="dot-ind"></span>DOM 探针
+        <span class="dot-ind"></span>探针
       </button>
-      <button type="button" class="tool-btn active" id="btn-sound" title="开启或静音 Web Audio 原生合成音">
+      <button type="button" class="tool-btn guide-btn" id="btn-guide" title="打开各模块玩法与操作指南 (快捷键 ?)">
+        指南
+      </button>
+      <button type="button" class="tool-btn active" id="btn-sound" title="开启或静音声音">
         <span class="dot-ind"></span><span id="sound-text">声音</span>
       </button>
     </div>
@@ -2454,8 +2746,8 @@
   <!-- 中央主舞台：连外框本身也是真实原生 <fieldset> -->
   <main class="stage-wrap">
     <fieldset class="stage-frame" id="stage-frame">
-      <legend id="stage-legend">&lt;fieldset&gt; · 表单交响厅 · 5 类原生控件合奏中</legend>
-      <div class="raw-banner">纯素颜透视已开启：零样式原装系统控件全速合奏中</div>
+      <legend id="stage-legend">表单交响 · 326 控件</legend>
+      <div class="raw-banner">纯素颜模式：系统原装 HTML 控件实时驱动</div>
 
       <div class="stage-viewport" id="stage-viewport">
         <!-- 场景 0（默认首屏）：表单交响厅 <orchestra> -->
@@ -2464,23 +2756,23 @@
           <div class="orch-cmdbar">
             <div class="orch-cmd-top">
               <div class="orch-cmd-left">
-                <button type="button" class="orch-play-btn" id="orch-btn-play" title="开始或暂停合奏 (快捷键 Space)">▶ 开始合奏</button>
-                <button type="button" class="orch-icon-btn active" id="orch-btn-loop" title="单曲无缝循环开关">循环</button>
-                <label class="orch-upload-label" title="选择本地 MP3/WAV/OGG/M4A/FLAC 或 MIDI 乐谱（也可直接拖进窗口任意处）">
+                <button type="button" class="orch-play-btn" id="orch-btn-play" title="播放或暂停 (快捷键 Space)">▶ 播放</button>
+                <button type="button" class="orch-icon-btn active" id="orch-btn-loop" title="单曲循环开关">↻</button>
+                <label class="orch-upload-label" title="上传 MP3 / WAV / OGG / FLAC 或 MIDI（也可直接拖进窗口）">
                   <span>上传曲子</span>
                   <input type="file" id="orch-file-input" accept="audio/*,.mid,.midi,.mp3,.wav,.ogg,.m4a,.flac" data-orch-role="曲目上传入口 <input type=file>">
                 </label>
                 <div class="orch-score-group" id="orch-score-group" aria-label="内置示范曲选择">
-                  <button type="button" class="orch-score-btn active" data-score="huahai">花海伴奏</button>
-                  <button type="button" class="orch-score-btn" data-score="canon">表单卡农</button>
-                  <button type="button" class="orch-score-btn" data-score="neon_jazz">芯片爵士</button>
-                  <button type="button" class="orch-score-btn" data-score="origami_finale">星际折纸</button>
+                  <button type="button" class="orch-score-btn active" data-score="huahai">花海</button>
+                  <button type="button" class="orch-score-btn" data-score="canon">卡农</button>
+                  <button type="button" class="orch-score-btn" data-score="neon_jazz">爵士</button>
+                  <button type="button" class="orch-score-btn" data-score="origami_finale">折纸</button>
                 </div>
               </div>
 
-              <div class="orch-mix-box" id="orch-mix-box" title="快捷键 M 一键快切 0% ↔ 100%">
-                <span class="orch-mix-label" id="orch-mix-label">真大三角钢琴 ↔ 8-bit 机械</span>
-                <input type="range" class="orch-mix-slider" id="orch-mix-slider" min="0" max="100" value="0" data-orch-role="王牌交叉推子 · 真乐器↔8-bit机械">
+              <div class="orch-mix-box" id="orch-mix-box" title="在真乐器与 8-bit 机械（或原曲与重演）间自由滑移 · 快捷键 M">
+                <span class="orch-mix-label" id="orch-mix-label">真乐器 ↔ 8-bit</span>
+                <input type="range" class="orch-mix-slider" id="orch-mix-slider" min="0" max="100" value="0" data-orch-role="交叉推子">
                 <span class="orch-mix-val" id="orch-mix-val">0%</span>
                 <span class="orch-kbd">M</span>
               </div>
@@ -2488,30 +2780,30 @@
 
             <div class="orch-timeline-row">
               <span class="orch-mode-pill" id="orch-mode-pill">内置乐谱</span>
-              <span class="orch-track-title" id="orch-track-title">花海 · 副歌纯伴奏 (A大调)</span>
-              <button type="button" class="orch-ensemble-pill" id="orch-ensemble-pill" title="本曲自动识别登台的乐团编制（点击可一键复原原曲配器）" data-orch-role="动态登台乐团编制 <button>">流行摇滚真乐队</button>
-              <progress class="orch-progress" id="orch-progress" max="1000" value="0" title="点击或拖动跳转乐曲进度" data-orch-role="乐曲时间轴 <progress>"></progress>
+              <span class="orch-track-title" id="orch-track-title">花海 · 副歌纯伴奏</span>
+              <button type="button" class="orch-ensemble-pill" id="orch-ensemble-pill" title="本曲自动识别登台的乐团编制（点击一键复原原曲配器）" data-orch-role="动态登台乐团编制 <button>">流行摇滚真乐队</button>
+              <progress class="orch-progress" id="orch-progress" max="1000" value="0" title="点击或拖动跳转进度" data-orch-role="乐曲时间轴 <progress>"></progress>
               <span class="orch-time" id="orch-time">00:00 / 00:52</span>
               <span class="orch-bpm-pill" id="orch-bpm">76 BPM</span>
-              <span class="orch-momentum-pill" id="orch-momentum">待机就绪</span>
+              <span class="orch-momentum-pill" id="orch-momentum">待机</span>
             </div>
           </div>
 
-          <!-- 下部主体：左侧声部闸门 + 右侧四象限合奏台 -->
+          <!-- 下部主体：左侧精简声部闸门 + 右侧四象限合奏台 -->
           <div class="orch-body">
-            <aside class="orch-stems" aria-label="声部物理闸门与实况播报">
-              <details open class="stem-gate" id="stem-gate-lead" data-stem="lead" data-orch-role="声部物理闸门 · 主旋律">
-                <summary data-orch-role="声部物理闸门 · 主旋律">
+            <aside class="orch-stems" aria-label="声部开关与音色控制">
+              <details open class="stem-gate" id="stem-gate-lead" data-stem="lead" data-orch-role="声部开关 · 主旋律">
+                <summary data-orch-role="声部开关 · 主旋律" title="点击折叠即可静音主旋律">
                   <span class="stem-sum-inner">
-                    <span class="stem-sum-name"><span id="stem-name-lead">钢弦木吉他</span> <code>&lt;radio&gt;</code></span>
+                    <span class="stem-sum-name"><span class="stem-role-lbl">主旋律</span><span class="stem-inst-mini" id="stem-name-lead">钢弦木吉他</span> <code>&lt;radio&gt;</code></span>
                     <span class="stem-status" id="stem-status-lead">ON</span>
                   </span>
                 </summary>
                 <div class="stem-gate-body">
-                  <meter class="stem-meter" id="stem-meter-lead" min="0" max="1" low="0.34" high="0.72" optimum="0.18" value="0.06" data-orch-role="主旋律实时电平 <meter>"></meter>
+                  <meter class="stem-meter" id="stem-meter-lead" min="0" max="1" low="0.34" high="0.72" optimum="0.18" value="0.06" data-orch-role="主旋律电平 <meter>"></meter>
                   <div class="stem-timbre-row">
                     <select class="stem-timbre-select" id="stem-timbre-lead" data-stem="lead" aria-label="主旋律真实乐器选择" data-orch-role="主旋律乐器切换 <select>"></select>
-                    <label class="stem-flow-btn" id="stem-flow-btn-lead" title="导入 Flow Music 或本地音频单音，自动切除静音并校平至 A4=440Hz">
+                    <label class="stem-flow-btn" id="stem-flow-btn-lead" title="导入 Flow Music 或本地单音音频，自动切静音并校音">
                       <span>Flow</span>
                       <input type="file" id="stem-flow-input-lead" data-stem="lead" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" data-orch-role="主旋律 Flow 音色导入 <input type=file>">
                     </label>
@@ -2519,18 +2811,18 @@
                 </div>
               </details>
 
-              <details open class="stem-gate" id="stem-gate-chord" data-stem="chord" data-orch-role="声部物理闸门 · 和弦">
-                <summary data-orch-role="声部物理闸门 · 和弦">
+              <details open class="stem-gate" id="stem-gate-chord" data-stem="chord" data-orch-role="声部开关 · 和弦">
+                <summary data-orch-role="声部开关 · 和弦" title="点击折叠即可静音和弦">
                   <span class="stem-sum-inner">
-                    <span class="stem-sum-name"><span id="stem-name-chord">大三角钢琴</span> <code>&lt;checkbox&gt;</code></span>
+                    <span class="stem-sum-name"><span class="stem-role-lbl">和弦</span><span class="stem-inst-mini" id="stem-name-chord">大三角钢琴</span> <code>&lt;checkbox&gt;</code></span>
                     <span class="stem-status" id="stem-status-chord">ON</span>
                   </span>
                 </summary>
                 <div class="stem-gate-body">
-                  <meter class="stem-meter" id="stem-meter-chord" min="0" max="1" low="0.34" high="0.72" optimum="0.18" value="0.06" data-orch-role="和弦实时电平 <meter>"></meter>
+                  <meter class="stem-meter" id="stem-meter-chord" min="0" max="1" low="0.34" high="0.72" optimum="0.18" value="0.06" data-orch-role="和弦电平 <meter>"></meter>
                   <div class="stem-timbre-row">
                     <select class="stem-timbre-select" id="stem-timbre-chord" data-stem="chord" aria-label="和弦阵真实乐器选择" data-orch-role="和弦阵乐器切换 <select>"></select>
-                    <label class="stem-flow-btn" id="stem-flow-btn-chord" title="导入 Flow Music 或本地音频单音作为和弦乐器，自动切除静音并校音">
+                    <label class="stem-flow-btn" id="stem-flow-btn-chord" title="导入 Flow Music 或本地单音音频作为和弦乐器">
                       <span>Flow</span>
                       <input type="file" id="stem-flow-input-chord" data-stem="chord" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" data-orch-role="和弦阵 Flow 音色导入 <input type=file>">
                     </label>
@@ -2538,18 +2830,18 @@
                 </div>
               </details>
 
-              <details open class="stem-gate" id="stem-gate-bass" data-stem="bass" data-orch-role="声部物理闸门 · 贝斯">
-                <summary data-orch-role="声部物理闸门 · 贝斯">
+              <details open class="stem-gate" id="stem-gate-bass" data-stem="bass" data-orch-role="声部开关 · 贝斯">
+                <summary data-orch-role="声部开关 · 贝斯" title="点击折叠即可静音贝斯">
                   <span class="stem-sum-inner">
-                    <span class="stem-sum-name"><span id="stem-name-bass">指弹电贝斯</span> <code>&lt;range&gt;</code></span>
+                    <span class="stem-sum-name"><span class="stem-role-lbl">贝斯</span><span class="stem-inst-mini" id="stem-name-bass">指弹电贝斯</span> <code>&lt;range&gt;</code></span>
                     <span class="stem-status" id="stem-status-bass">ON</span>
                   </span>
                 </summary>
                 <div class="stem-gate-body">
-                  <meter class="stem-meter" id="stem-meter-bass" min="0" max="1" low="0.34" high="0.72" optimum="0.18" value="0.06" data-orch-role="贝斯实时电平 <meter>"></meter>
+                  <meter class="stem-meter" id="stem-meter-bass" min="0" max="1" low="0.34" high="0.72" optimum="0.18" value="0.06" data-orch-role="贝斯电平 <meter>"></meter>
                   <div class="stem-timbre-row">
                     <select class="stem-timbre-select" id="stem-timbre-bass" data-stem="bass" aria-label="低音声部真实乐器选择" data-orch-role="低音声部乐器切换 <select>"></select>
-                    <label class="stem-flow-btn" id="stem-flow-btn-bass" title="导入 Flow Music 或本地低音频单音，自动切除静音并校音">
+                    <label class="stem-flow-btn" id="stem-flow-btn-bass" title="导入 Flow Music 或本地低音音频单音">
                       <span>Flow</span>
                       <input type="file" id="stem-flow-input-bass" data-stem="bass" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" data-orch-role="低音声部 Flow 音色导入 <input type=file>">
                     </label>
@@ -2557,18 +2849,18 @@
                 </div>
               </details>
 
-              <details open class="stem-gate" id="stem-gate-drums" data-stem="drums" data-orch-role="声部物理闸门 · 鼓组">
-                <summary data-orch-role="声部物理闸门 · 鼓组">
+              <details open class="stem-gate" id="stem-gate-drums" data-stem="drums" data-orch-role="声部开关 · 鼓组">
+                <summary data-orch-role="声部开关 · 鼓组" title="点击折叠即可静音鼓组">
                   <span class="stem-sum-inner">
-                    <span class="stem-sum-name"><span id="stem-name-drums">录音室架子鼓</span> <code>&lt;meter&gt;</code></span>
+                    <span class="stem-sum-name"><span class="stem-role-lbl">鼓组</span><span class="stem-inst-mini" id="stem-name-drums">录音室架子鼓</span> <code>&lt;meter&gt;</code></span>
                     <span class="stem-status" id="stem-status-drums">ON</span>
                   </span>
                 </summary>
                 <div class="stem-gate-body">
-                  <meter class="stem-meter" id="stem-meter-drums" min="0" max="1" low="0.34" high="0.72" optimum="0.18" value="0.06" data-orch-role="鼓组实时电平 <meter>"></meter>
+                  <meter class="stem-meter" id="stem-meter-drums" min="0" max="1" low="0.34" high="0.72" optimum="0.18" value="0.06" data-orch-role="鼓组电平 <meter>"></meter>
                   <div class="stem-timbre-row">
                     <select class="stem-timbre-select" id="stem-timbre-drums" data-stem="drums" aria-label="打击乐真实鼓组选择" data-orch-role="打击乐鼓组切换 <select>"></select>
-                    <label class="stem-flow-btn" id="stem-flow-btn-drums" title="导入 Flow Music 或本地打击采样，自动切除静音即刻开敲">
+                    <label class="stem-flow-btn" id="stem-flow-btn-drums" title="导入 Flow Music 或本地打击采样">
                       <span>Flow</span>
                       <input type="file" id="stem-flow-input-drums" data-stem="drums" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" data-orch-role="打击乐 Flow 音色导入 <input type=file>">
                     </label>
@@ -2576,26 +2868,26 @@
                 </div>
               </details>
 
-              <!-- 随节拍自动开合的迷你嵌套 <details> 折纸脉搏灯（固定定高不抖动布局） -->
-              <div class="orch-pulse-card" title="随音乐节拍自动开合的 3 层嵌套原生 <details> 折纸脉搏灯">
-                <details open class="pulse-nest lvl-0" id="orch-pulse-l0" data-orch-role="折纸节拍脉搏灯 · 外环">
-                  <summary tabindex="-1" id="orch-pulse-s0">折纸脉搏 · 待机</summary>
-                  <details class="pulse-nest lvl-1" id="orch-pulse-l1" data-orch-role="折纸节拍脉搏灯 · 节拍层">
-                    <summary tabindex="-1" id="orch-pulse-s1">BEAT PULSE</summary>
-                    <details class="pulse-nest lvl-2" id="orch-pulse-l2" data-orch-role="折纸节拍脉搏灯 · 峰值核">
-                      <summary tabindex="-1" id="orch-pulse-s2">PEAK RESONANCE</summary>
+              <!-- 随节拍自动开合的轻量嵌套 <details> 节拍脉搏 -->
+              <div class="orch-pulse-card" title="随节拍自动开合的 3 层嵌套原生 <details>">
+                <details open class="pulse-nest lvl-0" id="orch-pulse-l0" data-orch-role="节拍脉搏 · 外环">
+                  <summary tabindex="-1" id="orch-pulse-s0">节拍脉搏</summary>
+                  <details class="pulse-nest lvl-1" id="orch-pulse-l1" data-orch-role="节拍脉搏 · 强拍层">
+                    <summary tabindex="-1" id="orch-pulse-s1">强拍律动</summary>
+                    <details class="pulse-nest lvl-2" id="orch-pulse-l2" data-orch-role="节拍脉搏 · 峰值核">
+                      <summary tabindex="-1" id="orch-pulse-s2">高能峰值</summary>
                     </details>
                   </details>
                 </details>
               </div>
 
-              <!-- 3 号导演实时演出实况播报条 -->
+              <!-- 轻质柔和实况微播报卡 -->
               <div class="orch-narrative" aria-live="polite">
                 <div class="orch-narr-head">
-                  <span class="orch-narr-title"><span class="orch-narr-dot" id="orch-narr-dot"></span>实况导演播报</span>
-                  <span class="orch-narr-tag" id="orch-narr-tag">待机</span>
+                  <span class="orch-narr-title"><span class="orch-narr-dot" id="orch-narr-dot"></span>实况</span>
+                  <span class="orch-narr-tag" id="orch-narr-tag">就绪</span>
                 </div>
-                <div class="orch-narr-text" id="orch-narr-text">乐团待命中——点击「开始合奏」，或把桌面 MP3 / WAV / MIDI 拖进窗口任意处开演！</div>
+                <div class="orch-narr-text" id="orch-narr-text">点击播放或拖入 MP3 / MIDI 即刻合奏。</div>
                 <div class="orch-narr-meta">
                   <span>声部 <strong id="orch-meta-stems">4/4</strong></span>
                   <span>能量 <strong id="orch-meta-energy">0%</strong></span>
@@ -2609,21 +2901,21 @@
               <!-- 象限 1：主旋律示波琴 (24×7 = 168 radio) -->
               <fieldset class="quad-box" id="quad-lead" data-orch-role="象限1 · 主旋律示波琴">
                 <legend class="quad-legend">
-                  <span id="quad-title-lead">钢弦木吉他 · 168×&lt;radio&gt;</span>
-                  <span class="quad-badge" id="orch-wave-badge">按住划动改音色</span>
-                  <button type="button" class="quad-mini-btn" id="btn-reset-wave" title="复位为默认实时波形">复位波表</button>
+                  <span id="quad-title-lead">钢弦木吉他</span>
+                  <span class="quad-badge" id="orch-wave-badge"></span>
+                  <button type="button" class="quad-mini-btn" id="btn-reset-wave" title="复位为默认波形">复位</button>
                 </legend>
-                <div class="orch-radio-grid" id="orch-radio-grid"></div>
+                <div class="orch-radio-grid" id="orch-radio-grid" title="按住划动可实时绘制波表改音色"></div>
               </fieldset>
 
               <!-- 象限 2：鼓点与和弦三态灯阵 (12×6 = 72 checkbox) -->
               <fieldset class="quad-box" id="quad-chord" data-orch-role="象限2 · 和弦与鼓点三态灯阵">
                 <legend class="quad-legend">
-                  <span id="quad-title-chord">大三角钢琴 · 72×&lt;checkbox&gt;</span>
-                  <span class="quad-badge" id="orch-chord-badge">点按/划过即兴加花</span>
+                  <span id="quad-title-chord">大三角钢琴</span>
+                  <span class="quad-badge" id="orch-chord-badge"></span>
                 </legend>
                 <div class="orch-chord-wrap">
-                  <div class="orch-check-grid" id="orch-check-grid"></div>
+                  <div class="orch-check-grid" id="orch-check-grid" title="点击或划过可锁调即兴加花（最底行为鼓点垫）"></div>
                   <div class="orch-note-axis" aria-hidden="true">
                     <span>C</span><span>C#</span><span>D</span><span>D#</span><span>E</span><span>F</span>
                     <span>F#</span><span>G</span><span>G#</span><span>A</span><span>A#</span><span>B</span>
@@ -2634,19 +2926,19 @@
               <!-- 象限 3：贝斯律动磁场 (9×4 = 36 range) -->
               <fieldset class="quad-box" id="quad-bass" data-orch-role="象限3 · 贝斯律动磁场">
                 <legend class="quad-legend">
-                  <span id="quad-title-bass">指弹电贝斯 · 36×&lt;range&gt;</span>
-                  <span class="quad-badge" id="orch-dj-badge">按住拖拽 · DJ 扫频</span>
+                  <span id="quad-title-bass">指弹电贝斯</span>
+                  <span class="quad-badge" id="orch-dj-badge"></span>
                 </legend>
-                <div class="orch-range-grid" id="orch-range-grid"></div>
+                <div class="orch-range-grid" id="orch-range-grid" title="按住拖拽触发 DJ 滤波扫频与声像摆动"></div>
               </fieldset>
 
               <!-- 象限 4：原生三色频谱峡谷 (24 meter) -->
               <fieldset class="quad-box" id="quad-meter" data-orch-role="象限4 · 原生三色频谱峡谷">
                 <legend class="quad-legend">
-                  <span id="quad-title-drums">录音室架子鼓 · 24×&lt;meter&gt;</span>
-                  <span class="quad-badge" id="orch-meter-badge">悬停频柱 +7dB 聚焦</span>
+                  <span id="quad-title-drums">录音室架子鼓</span>
+                  <span class="quad-badge" id="orch-meter-badge"></span>
                 </legend>
-                <div class="orch-meter-grid" id="orch-meter-grid"></div>
+                <div class="orch-meter-grid" id="orch-meter-grid" title="悬停任意频柱可 +7dB 实时聚焦该频段"></div>
               </fieldset>
             </div>
           </div>
@@ -2663,7 +2955,7 @@
       <!-- 舞台底部微提示、独奏真乐器选单与可点键盘 -->
       <div class="stage-footer-bar">
         <div class="stage-hint" id="stage-hint">
-          点<strong>「开始合奏」</strong>或直接把桌面 <strong>MP3/WAV/MIDI</strong> 拖进窗口 · 合上左侧 <strong>&lt;details&gt;</strong> 物理静音 · 按 <strong>A-K</strong> 锁调即兴 · <strong>M</strong> 快切纯表单重演
+          拖入音频 / MIDI 自动编排 · 按 <strong>A–K</strong> 锁调即兴
         </div>
         <div class="solo-inst-bar" id="solo-inst-bar" aria-label="当前独奏舞台乐器选择">
           <span class="solo-inst-dot" id="solo-inst-dot" title="真实乐器采样就绪"></span>
@@ -2726,12 +3018,12 @@
 
     <div class="param-group">
       <label class="param-item">
-        <span id="label-p1">总音量</span>
+        <span id="label-p1">音量</span>
         <input type="range" id="ctrl-p1" min="15" max="100" value="85">
         <span class="param-val" id="val-p1">85</span>
       </label>
       <label class="param-item">
-        <span id="label-p2">律动幅</span>
+        <span id="label-p2">律动</span>
         <input type="range" id="ctrl-p2" min="10" max="100" value="65">
         <span class="param-val" id="val-p2">65</span>
       </label>
@@ -2739,9 +3031,202 @@
 
     <div class="action-group">
       <button type="button" class="primary-btn" id="btn-pulse">即兴华彩</button>
-      <button type="button" class="tool-btn" id="btn-freeze" title="交响模式：播放/暂停；独奏模式：定格 (快捷键 Space)">开始合奏</button>
+      <button type="button" class="tool-btn" id="btn-freeze" title="独奏模式：定格演进 (快捷键 Space)">定格</button>
     </div>
   </footer>
+</div>
+
+<!-- 交互式使用指南弹层（点击顶栏「指南」或按 ? 键打开） -->
+<div class="guide-backdrop" id="guide-backdrop" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+  <div class="guide-modal">
+    <div class="guide-head">
+      <div class="guide-head-left">
+        <div class="brand-mark">&lt;/&gt;</div>
+        <div>
+          <div class="guide-title" id="guide-modal-title">万物皆表单 · 玩法与使用指南</div>
+          <div class="guide-sub">0 Canvas，全部画面均由浏览器原生 HTML 表单控件实时驱动</div>
+        </div>
+      </div>
+      <button type="button" class="guide-close" id="guide-close" aria-label="关闭使用指南">✕</button>
+    </div>
+
+    <div class="guide-tabs" role="tablist">
+      <button type="button" class="guide-tab active" data-guide-pane="start">30秒上手</button>
+      <button type="button" class="guide-tab" data-guide-pane="orchestra">表单交响厅</button>
+      <button type="button" class="guide-tab" data-guide-pane="instruments">真乐器与 Flow</button>
+      <button type="button" class="guide-tab" data-guide-pane="solo">五大独奏舞台</button>
+      <button type="button" class="guide-tab" data-guide-pane="keys">快捷键</button>
+    </div>
+
+    <div class="guide-body">
+      <!-- 1. 30秒上手 -->
+      <section class="guide-pane active" data-guide-pane="start">
+        <p class="guide-lead">整个网页没有使用任何 &lt;canvas&gt; 或图片，所有会动的波浪、声波、灯阵与频谱都是真正的 <strong>滑块、单选框、复选框、进度条与折叠面板</strong>。按下面 3 步即可玩透：</p>
+        <div class="guide-list">
+          <div class="guide-step">
+            <div class="guide-num">1</div>
+            <div class="guide-step-body">
+              <strong>听内置曲目或拖入你自己的歌</strong>
+              <span>点击左上角「▶ 播放」可试听《花海》《卡农》《爵士》《折纸》4 首专属编排示范曲；也可点击「上传曲子」或直接把电脑里的 <strong>MP3 / WAV / MIDI</strong> 拖进窗口任意位置，系统会自动识别曲目所需真实乐器并搬上合奏台。</span>
+            </div>
+          </div>
+          <div class="guide-step">
+            <div class="guide-num">2</div>
+            <div class="guide-step-body">
+              <strong>边听边动：每个区域都能上手互动</strong>
+              <span>合上左侧声部折叠面板可实时静音对应乐器；在右侧四个舞台上直接划动、点按或悬停即可改音色、即兴加花、做 DJ 扫频和频段聚焦；按键盘 <strong>A–K</strong> 可随时锁调弹奏。</span>
+            </div>
+          </div>
+          <div class="guide-step">
+            <div class="guide-num">3</div>
+            <div class="guide-step-body">
+              <strong>切换五大独奏舞台 + 必试彩蛋模式</strong>
+              <span>点顶部导航可切换 5 个单控件互动艺术装置，每个舞台底部都能自由切换 18 套真实乐器。随时点右上角<strong>「素颜 (X)」</strong>剥掉全部皮肤看纯系统原装控件，或点<strong>「3D (V)」</strong>立起立体沙盘、点<strong>「探针」</strong>实时查源码！</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 表单交响厅 -->
+      <section class="guide-pane" data-guide-pane="orchestra">
+        <p class="guide-lead">交响厅把一首曲子拆成 <strong>主旋律、和弦、贝斯、鼓组</strong> 四个声部，分别交由 4 种原生控件演奏，并支持边放边玩：</p>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <div class="guide-card-head">
+              <span class="guide-card-title">左上 · 主旋律示波琴</span>
+              <span class="guide-pill">168×&lt;radio&gt;</span>
+            </div>
+            <p><strong>按住鼠标横向划动</strong>，直接把单选框摆成你想要的波形形状，系统会做实时 DFT 谐波塑形改变音色；改动后标题栏会出现「复位」按钮。</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-head">
+              <span class="guide-card-title">右上 · 和弦与鼓点灯阵</span>
+              <span class="guide-pill">72×&lt;checkbox&gt;</span>
+            </div>
+            <p>利用复选框的勾选 / 半选 / 未选三态显示和声。<strong>点按或划过上方 5 行</strong>可自动锁调即兴加花，<strong>最底行</strong>是 12 键打击乐鼓垫。</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-head">
+              <span class="guide-card-title">左下 · 贝斯律动磁场</span>
+              <span class="guide-pill">36×&lt;range&gt;</span>
+            </div>
+            <p><strong>按住不放并上下左右拖拽</strong>，即刻化身 DJ 共振滤波台：左右扫频并摆动立体声像，上下调节共振峰值，松手平滑复位。</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-head">
+              <span class="guide-card-title">右下 · 三色频谱峡谷</span>
+              <span class="guide-pill">24×&lt;meter&gt;</span>
+            </div>
+            <p>纯靠原生 &lt;meter&gt; 阈值呈现绿/黄/红三色。<strong>鼠标悬停在任意一根频柱上</strong>，会实时给该频段叠加 +7dB 听觉聚焦放大。</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-head">
+              <span class="guide-card-title">左侧 · 声部开关与节拍</span>
+              <span class="guide-pill">&lt;details&gt;</span>
+            </div>
+            <p>点击任意声部面板的小三角<strong>折叠合上即物理静音</strong>，展开即复播。未用到的声部会自动标「休止」，点开或换乐器即可随时请它加演。</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-head">
+              <span class="guide-card-title">右上 · 交叉推子 (M)</span>
+              <span class="guide-pill">0% ↔ 100%</span>
+            </div>
+            <p>MIDI 模式下在<strong>真实录音室乐团 ↔ 8-bit 机械音色</strong>间滑移；上传 MP3/WAV 后，向右拉满可让原曲退场、由原生表单锁调现场重演。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 真乐器与 Flow -->
+      <section class="guide-pane" data-guide-pane="instruments">
+        <p class="guide-lead">内置 <strong>18 套真实录音室采样乐器</strong>（9 套已打包本地，双击离线秒响；9 套联网按需拉取，断网自动回退同家族本地真乐器）：</p>
+        <div class="guide-list">
+          <div class="guide-step">
+            <div class="guide-num">A</div>
+            <div class="guide-step-body">
+              <strong>曲目驱动动态合奏团</strong>
+              <span>上传 MIDI 时会读取每一轨的标准乐器编号（GM 0–127），上传音频时根据节奏与声学特征推演编制，把曲子真正需要的乐器搬上台（例如纯钢琴曲或弦乐重奏会自动让鼓组「休止」）。手动改配后，点击时间轴旁的<strong>编制标签</strong>可一键复原原曲配器。</span>
+            </div>
+          </div>
+          <div class="guide-step">
+            <div class="guide-num">B</div>
+            <div class="guide-step-body">
+              <strong>自由换装 18 套真实乐器</strong>
+              <span>本地离线 9 套：大三角钢琴、钢弦木吉他、Rhodes 电钢、管弦弦乐群、独奏小提琴、独奏大提琴、指弹电贝斯、录音室架子鼓、爵士真刷鼓。<br>云端扩展 9 套：尼龙古典吉他、清音电吉他、原声贝斯、中音萨克斯、西洋长笛、东方古筝、交响竖琴、水晶钢片琴、交响小号。</span>
+            </div>
+          </div>
+          <div class="guide-step">
+            <div class="guide-num">C</div>
+            <div class="guide-step-body">
+              <strong>Flow 自定义炼音槽（自动切静音 + 自动校音）</strong>
+              <span>点击任意声部或独奏舞台的紫色 <strong>Flow</strong> 按钮，导入你在 Flow Music 或本地录制的单个乐器音符音频（WAV/MP3/OGG），引擎会自动切除开头空白静音、检测真实基频并校准到 A4=440Hz，立刻就能当成一整套不跑调的新乐器弹奏或合奏。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 五大独奏舞台 -->
+      <section class="guide-pane" data-guide-pane="solo">
+        <p class="guide-lead">顶栏右侧 5 个舞台把每种原生控件做到了极限。每个舞台底部都有独立的<strong>乐器选单 + 试听 + Flow</strong>，默认各配不同真乐器且独立记忆：</p>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <div class="guide-card-head">
+              <span class="guide-card-title">滑块磁流</span>
+              <span class="guide-pill">默认 · 钢弦木吉他</span>
+            </div>
+            <p>176 根原生滑块构成磁流体。移动鼠标扰动磁场，或<strong>直接拖住任意一颗滑块圆头</strong>牵动整片波浪；切换「3D 旋转环面」再开 3D 模式视觉极佳。</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-head">
+              <span class="guide-card-title">单选示波</span>
+              <span class="guide-pill">默认 · 大三角钢琴</span>
+            </div>
+            <p>480 颗真互斥单选框组成琴弦与示波器。可拨弦、看重力弹珠反弹，或在「手绘声波板」切回 <strong>1.0 原味声效</strong>，亲耳听你画的形状变成音色。</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-head">
+              <span class="guide-card-title">复选光影</span>
+              <span class="guide-pill">默认 · Rhodes 电钢</span>
+            </div>
+            <p>448 颗三态复选框渲染 3D 光照球环、康威生命游戏、浮雕汉字与多米诺水波。按住鼠标直接涂抹播种或搅动汉字涟漪。</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-head">
+              <span class="guide-card-title">仪表浮雕</span>
+              <span class="guide-pill">默认 · 管弦弦乐群</span>
+            </div>
+            <p>192 个原生进度仪表组成三色海啸、火山与频谱瀑布。移动或点击隆起红峰，强烈建议搭配右上角 <strong>3D (V)</strong> 观看立体山脉。</p>
+          </div>
+          <div class="guide-card" style="grid-column: 1 / -1;">
+            <div class="guide-card-head">
+              <span class="guide-card-title">折叠虹膜</span>
+              <span class="guide-pill">默认 · 独奏小提琴 / 推荐试真架子鼓</span>
+            </div>
+            <p>中央 12 层真嵌套 &lt;details&gt; 递归光圈 + 两侧 16 片折叠翼。试着在底部把乐器切换成<strong>「录音室架子鼓」</strong>再点右下角<strong>「连锁快门」</strong>，或切「多米诺折叠」亲手点一个小三角，会触发 12 层立体声真实套鼓滚奏！</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 快捷键 -->
+      <section class="guide-pane" data-guide-pane="keys">
+        <p class="guide-lead">记住这几个快捷键，演奏和展示效率翻倍：</p>
+        <div class="guide-kbd-grid">
+          <div class="guide-kbd-row"><span>切换 6 大舞台（交响 + 5 独奏）</span><kbd>1</kbd> ~ <kbd>6</kbd></div>
+          <div class="guide-kbd-row"><span>锁调即兴 / 音阶弹奏 / 8 键套鼓</span><kbd>A</kbd> ~ <kbd>K</kbd></div>
+          <div class="guide-kbd-row"><span>交响播放暂停 / 独奏定格</span><kbd>Space</kbd></div>
+          <div class="guide-kbd-row"><span>快切真乐器 ↔ 8-bit 或原曲 ↔ 重演</span><kbd>M</kbd></div>
+          <div class="guide-kbd-row"><span>纯素颜透视（还原系统原装控件）</span><kbd>X</kbd></div>
+          <div class="guide-kbd-row"><span>3D 立体浮雕沙盘模式</span><kbd>V</kbd></div>
+          <div class="guide-kbd-row"><span>打开 / 关闭本使用指南</span><kbd>?</kbd> / <kbd>Esc</kbd></div>
+          <div class="guide-kbd-row"><span>拖放任意本地 MP3 / WAV / MIDI</span><kbd>拖入窗口</kbd></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="guide-foot">
+      <span>本地断网同样完整可用（内置 9 套真实录音室采样包）</span>
+      <span>按 Esc 或点击遮罩关闭</span>
+    </div>
+  </div>
 </div>
 
 <!-- 本地离线全套真实乐器多点采样桥接包（9 套核心真乐器：大三角钢琴/钢弦吉他/电钢/弦乐/小提琴/大提琴/电贝斯/录音室真鼓/爵士刷鼓；file:// 离线零外网秒载） -->
@@ -11310,81 +11795,87 @@
 
   const ENGINE_META = {
     orchestra: {
-      tag: '5类原生控件交响厅',
+      title: '表单交响',
+      tag: '5类原生控件',
       count: 315,
       actionText: '即兴华彩',
-      p1: '总音量',
-      p2: '律动幅',
+      p1: '音量',
+      p2: '律动',
       presets: [
-        { id: 'symphony', name: '全员交响', hint: '点<strong>「开始合奏」</strong>或把桌面 <strong>MP3/WAV/MIDI</strong> 拖进窗口 · 合上左侧 <strong>&lt;details&gt;</strong> 物理静音 · 按 <strong>A-K</strong> 锁调即兴 · <strong>M</strong> 快切纯表单重演' },
-        { id: 'pureform', name: '纯表单重演', hint: '交叉推子已拉满至 <strong>100%</strong>！音频模式下原曲退场由原生表单现场重演，乐谱模式下切入 <strong>8-bit 机械音色</strong> · 按 <strong>M</strong> 随时切回' },
-        { id: 'rhythm', name: '低音鼓组独奏', hint: '已自动合上主旋律与和弦的 <strong>&lt;details&gt;</strong> 闸门实现物理静音 · 拖拽左下 <strong>&lt;range&gt;</strong> 磁场感受 DJ 共振扫频！' },
-        { id: 'acapella', name: '示波清唱独奏', hint: '仅保留主旋律与和弦声部 · <strong>按住鼠标划过左上 168 颗单选框</strong>即可实时用 DFT 改变主旋律合成器音色！' }
+        { id: 'symphony', name: '全员合奏', hint: '拖入音频 / MIDI 自动配器 · 按 <strong>A–K</strong> 锁调即兴' },
+        { id: 'pureform', name: '纯表单重演', hint: '已切至 <strong>100%</strong> 重演 / 8-bit 机械音色 · 按 <strong>M</strong> 切回' },
+        { id: 'rhythm', name: '鼓与贝斯', hint: '已静音旋律与和弦 · 按住左下磁场可做 <strong>DJ 扫频</strong>' },
+        { id: 'acapella', name: '旋律清唱', hint: '仅留旋律与和弦 · 按住划过左上单选框可改波表音色' }
       ]
     },
     range: {
+      title: '滑块磁流',
       tag: '<input type="range">',
       count: 176,
       actionText: '引爆波纹',
       p1: '场强',
       p2: '阻尼',
       presets: [
-        { id: 'magnet', name: '铁磁波浪', hint: '移动鼠标化作磁极旋转 176 根滑块 · <strong>直接拖住任意一根滑块的圆头</strong>可拉动整片海洋' },
-        { id: 'torus', name: '3D 旋转环面', hint: '176 根原生滑块实时织出 3D 环面光影雕塑 · 开启右上角 <strong>3D 浮雕</strong> 立体观感更炸裂' },
-        { id: 'interfere', name: '双缝干涉', hint: '量子相干双波源干涉 · <strong>点击或拖动舞台</strong>移动第二波源，观察波腹与波节分布' },
-        { id: 'vortex', name: '引力漩涡', hint: '鼠标化作奇点中心，周围所有原生滑块沿切线排成吸积盘并向视界坠落' }
+        { id: 'magnet', name: '铁磁波浪', hint: '移动鼠标扰动磁场 · 拖住滑块圆头可牵动整片波浪' },
+        { id: 'torus', name: '3D 环面', hint: '176 根滑块织出旋转环面 · 推荐开启 <strong>3D (V)</strong>' },
+        { id: 'interfere', name: '双缝干涉', hint: '点击或拖动舞台移动第二波源，观察波纹干涉' },
+        { id: 'vortex', name: '引力漩涡', hint: '移动鼠标控制漩涡中心，按 <strong>A–K</strong> 弹奏' }
       ]
     },
     radio: {
+      title: '单选示波',
       tag: '<input type="radio">',
       count: 480,
-      actionText: '演奏此波形',
+      actionText: '演奏波形',
       p1: '张力',
       p2: '阻尼',
       presets: [
-        { id: 'pluck', name: '拨弦傅里叶琴', hint: '每列共享原生互斥 name · <strong>按住划过任意单选框拨弦</strong>，按 <strong>A-K</strong> 用此刻圆点形状做真实 DFT 发声！' },
-        { id: 'standing', name: '双波共振', hint: '两列行波在 480 个单选框间相向干涉 · 按住任意列可像按住琴弦泛音点一样制造波节' },
-        { id: 'gravity', name: '重力弹珠台', hint: '<strong>点击或划过上方单选框</strong>扔下物理重力弹珠，看它沿单选轨道加速坠落、触底反弹发声！' },
-        { id: 'sculpt', name: '手绘声波板', hint: '<strong>直接把单选框当画板</strong>点出方波/锯齿/正弦，点右侧“演奏此波形”或按 <strong>A-K</strong> 听形状变成音色！' }
+        { id: 'pluck', name: '拨弦示波', hint: '按住划过单选框拨弦 · 按 <strong>A–K</strong> 弹奏' },
+        { id: 'standing', name: '双波共振', hint: '按住任意一列制造泛音波节 · 可随时切换底部乐器' },
+        { id: 'gravity', name: '重力弹珠', hint: '点击上方扔下重力弹珠，触底反弹发声' },
+        { id: 'sculpt', name: '手绘声波', hint: '直接点画波形，切 <strong>1.0 原味</strong> 可听形状变音色' }
       ]
     },
     checkbox: {
+      title: '复选光影',
       tag: '<input type="checkbox">',
       count: 448,
       actionText: '投放脉冲',
       p1: '速率',
       p2: '阈值',
       presets: [
-        { id: 'ray3d', name: '3D 光影雕刻', hint: '利用原生勾选框鲜为人知的<strong>第三态 indeterminate 横杠</strong>作灰阶，实时渲染 3D 光照球环 · 移动鼠标改光源！' },
-        { id: 'life', name: '康威生命演化', hint: '经典生命游戏在 448 个复选框中自主繁衍 · <strong>按住鼠标直接涂抹复选框</strong>播种新生命！' },
-        { id: 'hanzi', name: '汉字浮雕 · 奇迹', hint: '纯数学矩阵在复选框上浮雕汉字（点右下按钮切换词组）· <strong>鼠标划过可把文字搅成涟漪</strong>！' },
-        { id: 'domino', name: '多米诺水波', hint: '点击或拖拽复选框投石入湖，激起由 [✓] 波峰与 [-] 半选波谷交织的彩色连锁海浪！' }
+        { id: 'ray3d', name: '3D 光影球', hint: '移动鼠标改变光照方向 · 点击投出涟漪' },
+        { id: 'life', name: '生命演化', hint: '按住鼠标直接涂抹复选框播种新生命' },
+        { id: 'hanzi', name: '汉字浮雕', hint: '划过可把汉字搅成涟漪 · 点右下角切换词组' },
+        { id: 'domino', name: '多米诺波', hint: '点击或拖拽投石激起三态连锁水波' }
       ]
     },
     meter: {
+      title: '仪表浮雕',
       tag: '<meter>',
       count: 192,
       actionText: '掀起海啸',
       p1: '波能',
       p2: '流速',
       presets: [
-        { id: 'tsunami', name: '三色沸腾海啸', hint: '零手动染色！完全依靠原生 <strong>&lt;meter&gt; low/high/optimum</strong> 阈值引擎自动呈绿→黄→红三色海啸！' },
-        { id: 'volcano', name: '3D 火山山脉', hint: '移动鼠标化作地质隆起器，指哪哪座山脉拔起熔岩红峰 · 强烈建议开启右上角 <strong>3D 浮雕</strong>！' },
-        { id: 'spectrum', name: '声学频谱瀑布', hint: '192 个原生进度仪表化作录音棚 3D 音频频谱瀑布 · 按键盘 <strong>A-K</strong> 实时打入高能频段！' },
-        { id: 'spiral', name: '双星旋臂', hint: '双引力旋涡驱动绿/黄/红三色星云旋臂 · 拖动鼠标牵引其中一颗引力星核！' }
+        { id: 'tsunami', name: '三色海啸', hint: '点击掀起三色海浪 · 按 <strong>A–K</strong> 叠加音色' },
+        { id: 'volcano', name: '3D 火山', hint: '移动鼠标隆起熔岩红峰 · 推荐开启 <strong>3D (V)</strong>' },
+        { id: 'spectrum', name: '频谱瀑布', hint: '点击或按 <strong>A–K</strong> 打入高能频段' },
+        { id: 'spiral', name: '双星旋臂', hint: '拖动鼠标牵引三色星云旋臂' }
       ]
     },
     details: {
-      tag: '<details><summary>',
+      title: '折叠虹膜',
+      tag: '<details>',
       count: 28,
       actionText: '连锁快门',
       p1: '律动',
       p2: '旋扭',
       presets: [
-        { id: 'inception', name: '盗梦递归光圈', hint: '中央是 <strong>12 层真嵌套 &lt;details&gt;</strong> 递归建筑，纯靠切换原生 open 属性驱动层层伸缩！' },
-        { id: 'butterfly', name: '折纸呼吸翼', hint: '中央 12 层螺旋隧道全开旋扭，两侧 16 片原生折叠翼随呼吸韵律起伏开合！' },
-        { id: 'domino_det', name: '多米诺折叠', hint: '<strong>亲手点击任意一个 &lt;summary&gt; 小三角</strong>，触发从指尖向外扩散的折叠多米诺波！' },
-        { id: 'manual', name: '全手动拆解', hint: '已交出全部控制权！亲自一层层点开与合上 12 层递归套娃，切 <strong>纯素颜</strong> 看原装黑三角奇观！' }
+        { id: 'inception', name: '递归光圈', hint: '12 层真嵌套折叠光圈 · 试试切<strong>录音室架子鼓</strong>点快门' },
+        { id: 'butterfly', name: '呼吸翼', hint: '16 片折叠翼随节拍起伏 · 按 <strong>A–K</strong> 演奏' },
+        { id: 'domino_det', name: '多米诺折叠', hint: '亲手点击任意一个小三角触发连锁多米诺波' },
+        { id: 'manual', name: '手动拆解', hint: '逐层手点 12 层套娃 · 按 <strong>X</strong> 切换素颜透视' }
       ]
     }
   };
@@ -12055,8 +12546,8 @@
       const isAudioMode = symphonyAudio.mode === 'audio';
       const hasReal = STEMS.some((s) => symphonyAudio.getStemTimbre(s) !== 'synth');
       mixLabel.textContent = isAudioMode
-        ? (hasReal ? '原曲 ↔ 真乐团重演' : '原曲 ↔ 纯表单重演')
-        : (hasReal ? '真实乐团 ↔ 8-bit 机械' : '合成管弦 ↔ 8-bit 机械');
+        ? '原曲 ↔ 重演'
+        : (hasReal ? '真乐器 ↔ 8-bit' : '合成 ↔ 8-bit');
       mixBox.classList.toggle('is-pure', symphonyAudio.mixRatio >= 0.85);
     }
 
@@ -12136,8 +12627,8 @@
         }
         if (quadTitleEls[s]) {
           quadTitleEls[s].textContent = info.active
-            ? `${label} · ${QUAD_CTRL_SUFFIX[s]}`
-            : `${label} (本曲休止) · ${QUAD_CTRL_SUFFIX[s]}`;
+            ? `${label}`
+            : `${label} · 休止`;
         }
         const sel = stemTimbreSelects[s];
         if (sel && sel.querySelector(`option[value="${info.instrument}"]`)) {
@@ -12183,10 +12674,10 @@
       if (playing !== lastPlayBtnState) {
         lastPlayBtnState = playing;
         btnPlay.classList.toggle('is-playing', playing);
-        btnPlay.textContent = playing ? '❚❚ 暂停合奏' : '▶ 开始合奏';
+        btnPlay.textContent = playing ? '❚❚ 暂停' : '▶ 播放';
         if (state.engine === 'orchestra') {
           btnFreeze.classList.toggle('active', playing);
-          btnFreeze.textContent = playing ? '暂停合奏' : '开始合奏';
+          btnFreeze.textContent = playing ? '暂停' : '播放';
           updateLegend();
         }
       }
@@ -12197,17 +12688,19 @@
       trackTitle.title = symphonyAudio.subtitle || symphonyAudio.title || '';
       if (sourceOrigin === 'audio') {
         const compactKey = symphonyAudio.keyLabel ? symphonyAudio.keyLabel.replace(/\s+/g, '') : '';
-        modePill.textContent = compactKey ? `锁调 ${compactKey}` : '本地音频';
+        modePill.textContent = compactKey ? `锁调 ${compactKey}` : '音频';
         modePill.title = symphonyAudio.subtitle || '离线自动扒谱锁调音频';
         modePill.classList.add('is-audio');
+        modePill.classList.remove('is-midi');
       } else if (sourceOrigin === 'midi') {
-        modePill.textContent = '本地 MIDI';
+        modePill.textContent = 'MIDI';
         modePill.title = symphonyAudio.subtitle || '本地标准 MIDI 乐谱';
         modePill.classList.remove('is-audio');
+        modePill.classList.add('is-midi');
       } else {
-        modePill.textContent = '内置乐谱';
+        modePill.textContent = '内置';
         modePill.title = symphonyAudio.subtitle || '内置四声部示范曲';
-        modePill.classList.remove('is-audio');
+        modePill.classList.remove('is-audio', 'is-midi');
       }
       scoreBtns.forEach((b) => {
         b.classList.toggle('active', sourceOrigin === 'builtin' && b.dataset.score === currentScoreId);
@@ -12448,7 +12941,7 @@
         focusBandIdx = null;
         symphonyAudio.setFocusBand(null);
         meterSlots.forEach((s) => s.classList.remove('is-focused'));
-        meterBadge.textContent = '悬停频柱 +7dB 聚焦';
+        meterBadge.textContent = '';
         meterBadge.classList.remove('active');
         quadEls.drums.classList.remove('is-engaged');
       });
@@ -12470,7 +12963,8 @@
         const next = !symphonyAudio.loop;
         symphonyAudio.setLoop(next);
         btnLoop.classList.toggle('active', next);
-        btnLoop.textContent = next ? '循环' : '单次';
+        btnLoop.textContent = next ? '↻' : '1';
+        btnLoop.title = next ? '单曲循环（点击切单次）' : '单次播放（点击切循环）';
       });
 
       fileInput.addEventListener('change', () => {
@@ -12809,12 +13303,12 @@
         hasCustomWave = false;
         symphonyAudio.resetCustomRadioWave();
         btnResetWave.classList.remove('highlight');
-        waveBadge.textContent = '按住划动改音色';
+        waveBadge.textContent = '';
         waveBadge.classList.remove('active');
         emitDirectorEvent({
           type: 'reset_wave',
-          text: '主旋律波表已复位为默认声学波形。',
-          tag: '波表复位',
+          text: '主旋律波表已复位为默认波形。',
+          tag: '已复位',
           tone: 'info',
           force: true
         });
@@ -12879,7 +13373,7 @@
         quadEls.chord.classList.remove('is-engaged');
         setTimeout(() => {
           if (!isPaintingCheck) {
-            chordBadge.textContent = '点按/划过即兴加花';
+            chordBadge.textContent = '';
             chordBadge.classList.remove('active', 'hot');
           }
         }, 900);
@@ -12940,7 +13434,7 @@
         symphonyAudio.setDjFilter(false);
         rangeGrid.classList.remove('is-dj');
         quadEls.bass.classList.remove('is-engaged');
-        djBadge.textContent = '按住拖拽 · DJ 扫频';
+        djBadge.textContent = '';
         djBadge.classList.remove('hot');
       }
       rangeGrid.addEventListener('pointerup', endDj);
@@ -13134,9 +13628,7 @@
     }
 
     function getLegendExtra() {
-      const status = symphonyAudio.playing ? '合奏中' : '待机';
-      const sec = lastLegendSec ? ` · ${lastLegendSec}` : '';
-      return ` · 《${symphonyAudio.title}》 (${status}${sec})`;
+      return ` · 《${symphonyAudio.title}》`;
     }
 
     function countLiveControls() {
@@ -13251,14 +13743,14 @@
           if (!pulseL0.open) { pulseL0.open = true; state.domOpsThisSec++; }
           if (pulseL1.open !== open1) { pulseL1.open = open1; state.domOpsThisSec++; }
           if (pulseL2.open !== open2) { pulseL2.open = open2; state.domOpsThisSec++; }
-          const nextS0 = `折纸脉搏 · #${momentum.beatIndex} · ${Math.round(frame.energy * 100)}%`;
+          const nextS0 = `节拍 · #${momentum.beatIndex} · ${Math.round(frame.energy * 100)}%`;
           if (pulseS0.textContent !== nextS0) pulseS0.textContent = nextS0;
         } else {
           const breath1 = Math.sin(t * 2.0) > 0.25;
           if (!pulseL0.open) pulseL0.open = true;
           if (pulseL1.open !== breath1) { pulseL1.open = breath1; state.domOpsThisSec++; }
           if (pulseL2.open) { pulseL2.open = false; state.domOpsThisSec++; }
-          if (pulseS0.textContent !== '折纸脉搏 · 待机') pulseS0.textContent = '折纸脉搏 · 待机';
+          if (pulseS0.textContent !== '节拍脉搏') pulseS0.textContent = '节拍脉搏';
         }
       }
 
@@ -15343,17 +15835,15 @@
     const pObj = meta.presets.find(p => p.id === state.preset) || meta.presets[0];
     if (state.engine === 'orchestra') {
       const count = OrchestraEngine.countLiveControls();
-      stageLegend.textContent = `<fieldset> · ${count} 个活体原生控件 · ${pObj.name}${OrchestraEngine.getLegendExtra()}`;
+      stageLegend.textContent = `${meta.title} · ${count} 控件${OrchestraEngine.getLegendExtra()}`;
       return;
     }
     let extra = '';
     if (state.engine === 'checkbox' && state.preset === 'hanzi') {
-      extra = ` · 当前词组「${CheckboxEngine.getCurrentWordLabel()}」`;
-    } else if (state.engine === 'radio') {
-      extra = RadioEngine.getMetaInfo();
+      extra = ` · 「${CheckboxEngine.getCurrentWordLabel()}」`;
     }
     const instLabel = AudioEngine.getSoloInstShortName(state.engine);
-    stageLegend.textContent = `<fieldset> · ${meta.count} × ${meta.tag} · ${pObj.name}${extra} · 乐器：${instLabel}`;
+    stageLegend.textContent = `${meta.title} · ${meta.count} 控件 · ${pObj.name}${extra} · ${instLabel}`;
   }
 
   function renderPresets() {
@@ -15658,11 +16148,55 @@
     }
   });
 
-  // 全局快捷键：1-6 引擎切换、A-K 演奏/锁调即兴、X 素颜、V 3D 浮雕、M 快切纯表单、Space 播放/定格
+  const btnGuide = document.getElementById('btn-guide');
+  const guideBackdrop = document.getElementById('guide-backdrop');
+  const guideClose = document.getElementById('guide-close');
+  const guideTabs = Array.from(document.querySelectorAll('.guide-tab'));
+  const guidePanes = Array.from(document.querySelectorAll('.guide-pane'));
+
+  function setGuideOpen(open) {
+    if (!guideBackdrop) return;
+    guideBackdrop.classList.toggle('open', open);
+    if (btnGuide) btnGuide.classList.toggle('active', open);
+  }
+
+  function toggleGuide() {
+    if (!guideBackdrop) return;
+    setGuideOpen(!guideBackdrop.classList.contains('open'));
+  }
+
+  if (btnGuide) btnGuide.addEventListener('click', toggleGuide);
+  if (guideClose) guideClose.addEventListener('click', () => setGuideOpen(false));
+  if (guideBackdrop) {
+    guideBackdrop.addEventListener('click', (e) => {
+      if (e.target === guideBackdrop) setGuideOpen(false);
+    });
+  }
+  guideTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.guidePane;
+      guideTabs.forEach((t) => t.classList.toggle('active', t === tab));
+      guidePanes.forEach((p) => p.classList.toggle('active', p.dataset.guidePane === target));
+    });
+  });
+
+  // 全局快捷键：1-6 引擎切换、A-K 演奏/锁调即兴、X 素颜、V 3D 浮雕、M 快切纯表单、Space 播放/定格、? 指南
   window.addEventListener('keydown', (e) => {
     if (e.repeat) return;
     const activeTag = document.activeElement && document.activeElement.tagName;
     if (activeTag === 'INPUT' && document.activeElement.type === 'text') return;
+
+    if (e.key === 'Escape' && guideBackdrop && guideBackdrop.classList.contains('open')) {
+      e.preventDefault();
+      setGuideOpen(false);
+      return;
+    }
+    if (e.key === '?' || (e.key === '/' && e.shiftKey)) {
+      e.preventDefault();
+      toggleGuide();
+      return;
+    }
+    if (guideBackdrop && guideBackdrop.classList.contains('open')) return;
 
     const k = e.key.toLowerCase();
     if (k in KEY_TO_IDX) {
@@ -15701,7 +16235,7 @@
   const canvasCount = document.querySelectorAll('canvas').length;
   const zeroBadge = document.getElementById('zero-canvas-badge');
   if (zeroBadge) {
-    zeroBadge.textContent = `2.0 · ${canvasCount} CANVAS`;
+    zeroBadge.textContent = `${canvasCount} CANVAS`;
   }
 
   // 主动画驱动循环

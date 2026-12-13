@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>万物皆表单 2.0 · 原生控件交响音乐厅</title>
+<title>视乐 · 原生表单交响与黑胶压盘工坊</title>
 <link id="dyn-favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318191C'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%231E5EFF'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -80,19 +80,28 @@
   }
 
   .brand-mark {
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
-    background: var(--ink);
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #242733 0%, #121318 100%);
     color: #fff;
     display: grid;
     place-items: center;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: 0 2px 8px rgba(17, 19, 26, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     flex-shrink: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .brand-mark:hover {
+    transform: translateY(-1px) scale(1.03);
+    box-shadow: 0 4px 12px rgba(30, 94, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  .brand-mark svg {
+    width: 24px;
+    height: 24px;
+    display: block;
   }
 
   .brand-text {
@@ -102,25 +111,12 @@
   }
 
   .brand-title {
-    font-size: 14.5px;
-    font-weight: 700;
-    letter-spacing: 0.03em;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
     display: flex;
     align-items: center;
     gap: 6px;
-    white-space: nowrap;
-  }
-
-  .brand-badge {
-    font-size: 9px;
-    font-weight: 700;
-    font-family: var(--font-mono);
-    padding: 1.5px 6px;
-    border-radius: 99px;
-    background: rgba(22, 156, 107, 0.09);
-    color: var(--accent-green);
-    border: 1px solid rgba(22, 156, 107, 0.22);
-    letter-spacing: 0.03em;
     white-space: nowrap;
   }
 
@@ -128,7 +124,7 @@
     display: none;
   }
 
-  /* 6大原生控件引擎切换器（含第1顺位交响厅） */
+  /* 7大舞台切换器（含第1顺位交响厅 + 第7顺位黑胶压盘） */
   .engine-tabs {
     display: flex;
     align-items: center;
@@ -137,8 +133,15 @@
     background: rgba(24, 25, 28, 0.048);
     border: 1px solid var(--line);
     border-radius: 10px;
-    flex-shrink: 1;
+    flex: 0 1 auto;
     min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+
+  .engine-tabs::-webkit-scrollbar {
+    display: none;
   }
 
   .engine-tab {
@@ -839,6 +842,188 @@
     color: #9A5B06;
   }
 
+  .orch-default-btn {
+    font-family: var(--font-ui);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 99px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink-soft);
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .orch-default-btn:hover {
+    background: #F3EFE9;
+    border-color: var(--ink-muted);
+    color: var(--ink);
+  }
+
+  .orch-default-btn.is-dirty {
+    background: rgba(217, 138, 22, 0.14);
+    border-color: rgba(217, 138, 22, 0.56);
+    color: #9A5B06;
+    font-weight: 700;
+    box-shadow: 0 1px 4px rgba(217, 138, 22, 0.14);
+  }
+
+  .orch-default-btn.is-dirty:hover {
+    background: rgba(217, 138, 22, 0.24);
+    border-color: rgba(217, 138, 22, 0.78);
+    color: #7A4603;
+  }
+
+  /* 压制黑胶母盘按钮与第 7 舞台黑胶物理工坊样式 */
+  .orch-press-btn {
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 1px solid rgba(154, 52, 18, 0.34);
+    background: linear-gradient(180deg, #2A2420 0%, #171311 100%);
+    color: #F4D99B;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  }
+
+  .orch-press-btn:hover {
+    border-color: #D99B38;
+    box-shadow: 0 2px 8px rgba(28, 22, 18, 0.22);
+    transform: translateY(-0.5px);
+  }
+
+  .orch-press-btn.is-busy {
+    opacity: 0.76;
+    pointer-events: none;
+  }
+
+  .orch-press-btn .vinyl-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #E05344;
+    box-shadow: 0 0 6px rgba(224, 83, 68, 0.75);
+  }
+
+  .engine-tab.tab-vinyl .tab-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #C98A2E;
+    display: inline-block;
+    margin-right: 4px;
+  }
+
+  .engine-tab.tab-vinyl.active {
+    background: linear-gradient(180deg, #27201B 0%, #171310 100%);
+    color: #F5DCA2;
+    border-color: rgba(201, 154, 73, 0.55);
+  }
+
+  body.engine-vinyl .app {
+    grid-template-rows: 52px 1fr;
+  }
+
+  body.engine-vinyl .dock,
+  body.engine-vinyl .stage-footer-bar,
+  body.engine-vinyl #stage-legend,
+  body.engine-vinyl .stage-frame > legend {
+    display: none !important;
+  }
+
+  body.engine-vinyl .stage-wrap {
+    padding: 6px 12px 10px;
+  }
+
+  body.engine-vinyl .stage-frame {
+    padding: 0;
+    border-color: #2E2620;
+    background: #14110F;
+    overflow: hidden;
+  }
+
+  .scene-vinyl {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #14110F;
+    border-radius: 13px;
+    overflow: hidden;
+  }
+
+  .vinyl-frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #14110F;
+  }
+
+  .vinyl-press-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(16, 13, 11, 0.84);
+    backdrop-filter: blur(6px);
+  }
+
+  .vinyl-press-overlay.show {
+    display: flex;
+  }
+
+  .vinyl-press-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 24px 32px;
+    border-radius: 14px;
+    border: 1px solid rgba(201, 154, 73, 0.42);
+    background: linear-gradient(180deg, #221C17 0%, #15110E 100%);
+    color: #F4E6C8;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  }
+
+  .vinyl-press-disc {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 3px solid rgba(242, 213, 148, 0.3);
+    border-top-color: #E05344;
+    border-right-color: #F2D594;
+    animation: vinylSpin 0.8s linear infinite;
+  }
+
+  @keyframes vinylSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  .vinyl-press-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #F6DFAD;
+  }
+
+  .vinyl-press-sub {
+    font-size: 11.5px;
+    color: rgba(244, 230, 200, 0.72);
+  }
+
   .stem-gate-body {
     padding: 4px 0 1px 2px;
     display: flex;
@@ -890,45 +1075,6 @@
   .stem-timbre-select:focus {
     border-color: var(--accent);
     background: #FFFFFF;
-  }
-
-  .stem-flow-btn {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 22px;
-    padding: 0 7px;
-    border-radius: 6px;
-    border: 1px solid rgba(109, 74, 255, 0.25);
-    background: rgba(109, 74, 255, 0.06);
-    color: var(--accent-violet);
-    font-size: 10px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-    user-select: none;
-    transition: all 0.14s ease;
-  }
-
-  .stem-flow-btn:hover {
-    background: var(--accent-violet);
-    border-color: var(--accent-violet);
-    color: #FFFFFF;
-  }
-
-  .stem-flow-btn.has-custom {
-    background: rgba(22, 156, 107, 0.12);
-    border-color: rgba(22, 156, 107, 0.44);
-    color: var(--accent-green);
-  }
-
-  .stem-flow-btn input[type="file"] {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
   }
 
   /* 随节拍自动开合的轻量嵌套 <details> 折纸脉搏灯 */
@@ -1753,10 +1899,6 @@
     animation: soloDotPulse 0.9s infinite ease-in-out;
   }
 
-  .solo-inst-dot.is-flow {
-    background: var(--accent-violet);
-  }
-
   .solo-inst-dot.is-synth {
     background: var(--ink-faint);
   }
@@ -1794,8 +1936,7 @@
     border-color: var(--accent);
   }
 
-  .solo-preview-btn,
-  .solo-flow-btn {
+  .solo-preview-btn {
     appearance: none;
     display: inline-flex;
     align-items: center;
@@ -1818,35 +1959,6 @@
     border-color: var(--accent);
     color: var(--accent);
     background: var(--accent-soft);
-  }
-
-  .solo-flow-btn {
-    position: relative;
-    overflow: hidden;
-    color: var(--accent-violet);
-    border-color: rgba(109, 74, 255, 0.32);
-    background: rgba(109, 74, 255, 0.08);
-  }
-
-  .solo-flow-btn:hover {
-    background: var(--accent-violet);
-    border-color: var(--accent-violet);
-    color: #FFFFFF;
-  }
-
-  .solo-flow-btn.has-custom {
-    background: var(--accent-violet);
-    border-color: var(--accent-violet);
-    color: #FFFFFF;
-  }
-
-  .solo-flow-btn input[type="file"] {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    cursor: pointer;
-    width: 100%;
-    height: 100%;
   }
 
   .mini-keys {
@@ -2571,12 +2683,12 @@
   body.raw-mode .quad-mini-btn,
   body.raw-mode .stem-status,
   body.raw-mode .stem-timbre-select,
-  body.raw-mode .stem-flow-btn,
   body.raw-mode .solo-inst-bar,
   body.raw-mode .solo-inst-select,
   body.raw-mode .solo-preview-btn,
-  body.raw-mode .solo-flow-btn,
   body.raw-mode .orch-ensemble-pill,
+  body.raw-mode .orch-default-btn,
+  body.raw-mode .orch-press-btn,
   body.raw-mode .orch-mode-pill,
   body.raw-mode .orch-bpm-pill,
   body.raw-mode .orch-momentum-pill,
@@ -2671,8 +2783,29 @@
     .stage-footer-bar { gap: 8px; }
   }
 
+  @media (max-width: 1120px) {
+    .topbar { padding: 0 10px; gap: 6px; }
+    .brand { gap: 6px; }
+    .brand-mark { width: 26px; height: 26px; border-radius: 7px; }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .brand-title { font-size: 13.5px; }
+    .engine-tabs { gap: 2px; padding: 2px; }
+    .engine-tab { padding: 4px 7px; font-size: 11px; gap: 3px; }
+    .top-actions { gap: 4px; }
+    .tool-btn { padding: 4px 7px; font-size: 10.5px; gap: 3px; }
+    .tool-btn .dot-ind { display: none; }
+  }
+
+  @media (max-width: 820px) {
+    .topbar { padding: 0 8px; gap: 5px; }
+    .engine-tab { padding: 4px 6px; font-size: 10.5px; }
+    .engine-tab .tab-dot { display: none; }
+    .tool-btn { padding: 4px 6px; font-size: 10px; }
+  }
+
   @media (max-height: 760px) {
     .app { grid-template-rows: 46px 1fr 50px; }
+    body.engine-vinyl .app { grid-template-rows: 46px 1fr; }
     .stage-wrap { padding: 6px 14px 5px; }
     .stage-frame { padding: 8px 12px 32px; }
     .stage-footer-bar { bottom: 5px; }
@@ -2686,7 +2819,7 @@
     .stem-gate-body { padding-top: 2px; gap: 2px; }
     .stem-meter { height: 7px; }
     .stem-timbre-row { margin-top: 1px; gap: 3px; }
-    .stem-timbre-select, .stem-flow-btn { height: 19px; font-size: 10px; }
+    .stem-timbre-select { height: 19px; font-size: 10px; }
     .orch-pulse-card { height: 68px; padding: 3px 6px; }
     .orch-narrative { padding: 5px 8px; min-height: 52px; max-height: 76px; }
     .orch-narr-text { font-size: 10.5px; line-height: 1.38; -webkit-line-clamp: 2; }
@@ -2703,17 +2836,34 @@
   <!-- 顶部精密控制栏 -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark">&lt;/&gt;</div>
+      <div class="brand-mark" aria-hidden="true" title="视乐 · 声波之瞳">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="syEyeArc" x1="3" y1="14" x2="25" y2="14" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.72"/>
+              <stop offset="50%" stop-color="#F8FAFC" stop-opacity="0.96"/>
+              <stop offset="100%" stop-color="#F5B94E" stop-opacity="0.88"/>
+            </linearGradient>
+            <linearGradient id="syCoreBar" x1="14" y1="7" x2="14" y2="21" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7DD3FC"/>
+              <stop offset="55%" stop-color="#818CF8"/>
+              <stop offset="100%" stop-color="#F5B94E"/>
+            </linearGradient>
+          </defs>
+          <path d="M3.6 14C6.8 8.3 10.4 6.2 14 6.2C17.6 6.2 21.2 8.3 24.4 14C21.2 19.7 17.6 21.8 14 21.8C10.4 21.8 6.8 19.7 3.6 14Z" stroke="url(#syEyeArc)" stroke-width="1.55" stroke-linejoin="round"/>
+          <rect x="9.6" y="11.2" width="2.1" height="5.6" rx="1.05" fill="#38BDF8"/>
+          <rect x="12.95" y="8.9" width="2.1" height="10.2" rx="1.05" fill="url(#syCoreBar)"/>
+          <rect x="16.3" y="10.4" width="2.1" height="7.2" rx="1.05" fill="#F5B94E"/>
+          <circle cx="20.4" cy="9.4" r="1.15" fill="#FDE68A"/>
+        </svg>
+      </div>
       <div class="brand-text">
-        <div class="brand-title">
-          万物皆表单
-          <span class="brand-badge" id="zero-canvas-badge">0 CANVAS</span>
-        </div>
-        <div class="brand-sub">原生 HTML 控件交响音乐厅</div>
+        <div class="brand-title">视乐</div>
+        <div class="brand-sub">原生表单交响 · 物理黑胶工坊</div>
       </div>
     </div>
 
-    <nav class="engine-tabs" aria-label="原生控件引擎切换">
+    <nav class="engine-tabs" aria-label="舞台切换">
       <button type="button" class="engine-tab tab-featured active" data-engine="orchestra">
         <span class="tab-dot"></span>表单交响 <code>&lt;orchestra&gt;</code>
       </button>
@@ -2722,6 +2872,9 @@
       <button type="button" class="engine-tab" data-engine="checkbox">复选光影 <code>&lt;checkbox&gt;</code></button>
       <button type="button" class="engine-tab" data-engine="meter">仪表浮雕 <code>&lt;meter&gt;</code></button>
       <button type="button" class="engine-tab" data-engine="details">折叠虹膜 <code>&lt;details&gt;</code></button>
+      <button type="button" class="engine-tab tab-vinyl" data-engine="vinyl" title="将《视乐》编排压制成 18 圈物理黑胶母盘 (快捷键 7)">
+        <span class="tab-dot"></span>黑胶压盘
+      </button>
     </nav>
 
     <div class="top-actions">
@@ -2763,11 +2916,12 @@
                   <input type="file" id="orch-file-input" accept="audio/*,.mid,.midi,.mp3,.wav,.ogg,.m4a,.flac" data-orch-role="曲目上传入口 <input type=file>">
                 </label>
                 <div class="orch-score-group" id="orch-score-group" aria-label="内置示范曲选择">
-                  <button type="button" class="orch-score-btn active" data-score="huahai">花海</button>
+                  <button type="button" class="orch-score-btn active" data-score="never_gonna" title="Never Gonna Give You Up (118 BPM)">Never Gonna</button>
                   <button type="button" class="orch-score-btn" data-score="canon">卡农</button>
                   <button type="button" class="orch-score-btn" data-score="neon_jazz">爵士</button>
                   <button type="button" class="orch-score-btn" data-score="origami_finale">折纸</button>
                 </div>
+                <button type="button" class="orch-press-btn" id="orch-btn-press-vinyl" title="将当前曲目与实时乐器配置离线压制成实体 18 圈黑胶母盘，进入黑胶工坊搓盘/划痕/导出 WAV" data-orch-role="离线压制实体黑胶母盘 <button>"><span class="vinyl-dot"></span>压制黑胶</button>
               </div>
 
               <div class="orch-mix-box" id="orch-mix-box" title="在真乐器与 8-bit 机械（或原曲与重演）间自由滑移 · 快捷键 M">
@@ -2780,11 +2934,12 @@
 
             <div class="orch-timeline-row">
               <span class="orch-mode-pill" id="orch-mode-pill">内置乐谱</span>
-              <span class="orch-track-title" id="orch-track-title">花海 · 副歌纯伴奏</span>
-              <button type="button" class="orch-ensemble-pill" id="orch-ensemble-pill" title="本曲自动识别登台的乐团编制（点击一键复原原曲配器）" data-orch-role="动态登台乐团编制 <button>">流行摇滚真乐队</button>
+              <span class="orch-track-title" id="orch-track-title">Never Gonna Give You Up</span>
+              <button type="button" class="orch-ensemble-pill" id="orch-ensemble-pill" title="本曲自动识别登台的乐团编制（点击一键复原原曲配器）" data-orch-role="动态登台乐团编制 <button>">80s 复古流行真乐队</button>
+              <button type="button" class="orch-default-btn" id="orch-btn-default-inst" title="一键恢复当前曲目的默认乐器组合" data-orch-role="一键恢复默认乐器 <button>">↺ 一键默认</button>
               <progress class="orch-progress" id="orch-progress" max="1000" value="0" title="点击或拖动跳转进度" data-orch-role="乐曲时间轴 <progress>"></progress>
-              <span class="orch-time" id="orch-time">00:00 / 00:52</span>
-              <span class="orch-bpm-pill" id="orch-bpm">76 BPM</span>
+              <span class="orch-time" id="orch-time">00:00 / 03:30</span>
+              <span class="orch-bpm-pill" id="orch-bpm">118 BPM</span>
               <span class="orch-momentum-pill" id="orch-momentum">待机</span>
             </div>
           </div>
@@ -2795,7 +2950,7 @@
               <details open class="stem-gate" id="stem-gate-lead" data-stem="lead" data-orch-role="声部开关 · 主旋律">
                 <summary data-orch-role="声部开关 · 主旋律" title="点击折叠即可静音主旋律">
                   <span class="stem-sum-inner">
-                    <span class="stem-sum-name"><span class="stem-role-lbl">主旋律</span><span class="stem-inst-mini" id="stem-name-lead">钢弦木吉他</span> <code>&lt;radio&gt;</code></span>
+                    <span class="stem-sum-name"><span class="stem-role-lbl">主旋律</span><span class="stem-inst-mini" id="stem-name-lead">大三角钢琴</span> <code>&lt;radio&gt;</code></span>
                     <span class="stem-status" id="stem-status-lead">ON</span>
                   </span>
                 </summary>
@@ -2803,10 +2958,6 @@
                   <meter class="stem-meter" id="stem-meter-lead" min="0" max="1" low="0.34" high="0.72" optimum="0.18" value="0.06" data-orch-role="主旋律电平 <meter>"></meter>
                   <div class="stem-timbre-row">
                     <select class="stem-timbre-select" id="stem-timbre-lead" data-stem="lead" aria-label="主旋律真实乐器选择" data-orch-role="主旋律乐器切换 <select>"></select>
-                    <label class="stem-flow-btn" id="stem-flow-btn-lead" title="导入 Flow Music 或本地单音音频，自动切静音并校音">
-                      <span>Flow</span>
-                      <input type="file" id="stem-flow-input-lead" data-stem="lead" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" data-orch-role="主旋律 Flow 音色导入 <input type=file>">
-                    </label>
                   </div>
                 </div>
               </details>
@@ -2814,7 +2965,7 @@
               <details open class="stem-gate" id="stem-gate-chord" data-stem="chord" data-orch-role="声部开关 · 和弦">
                 <summary data-orch-role="声部开关 · 和弦" title="点击折叠即可静音和弦">
                   <span class="stem-sum-inner">
-                    <span class="stem-sum-name"><span class="stem-role-lbl">和弦</span><span class="stem-inst-mini" id="stem-name-chord">大三角钢琴</span> <code>&lt;checkbox&gt;</code></span>
+                    <span class="stem-sum-name"><span class="stem-role-lbl">和弦</span><span class="stem-inst-mini" id="stem-name-chord">Rhodes 电钢</span> <code>&lt;checkbox&gt;</code></span>
                     <span class="stem-status" id="stem-status-chord">ON</span>
                   </span>
                 </summary>
@@ -2822,10 +2973,6 @@
                   <meter class="stem-meter" id="stem-meter-chord" min="0" max="1" low="0.34" high="0.72" optimum="0.18" value="0.06" data-orch-role="和弦电平 <meter>"></meter>
                   <div class="stem-timbre-row">
                     <select class="stem-timbre-select" id="stem-timbre-chord" data-stem="chord" aria-label="和弦阵真实乐器选择" data-orch-role="和弦阵乐器切换 <select>"></select>
-                    <label class="stem-flow-btn" id="stem-flow-btn-chord" title="导入 Flow Music 或本地单音音频作为和弦乐器">
-                      <span>Flow</span>
-                      <input type="file" id="stem-flow-input-chord" data-stem="chord" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" data-orch-role="和弦阵 Flow 音色导入 <input type=file>">
-                    </label>
                   </div>
                 </div>
               </details>
@@ -2841,10 +2988,6 @@
                   <meter class="stem-meter" id="stem-meter-bass" min="0" max="1" low="0.34" high="0.72" optimum="0.18" value="0.06" data-orch-role="贝斯电平 <meter>"></meter>
                   <div class="stem-timbre-row">
                     <select class="stem-timbre-select" id="stem-timbre-bass" data-stem="bass" aria-label="低音声部真实乐器选择" data-orch-role="低音声部乐器切换 <select>"></select>
-                    <label class="stem-flow-btn" id="stem-flow-btn-bass" title="导入 Flow Music 或本地低音音频单音">
-                      <span>Flow</span>
-                      <input type="file" id="stem-flow-input-bass" data-stem="bass" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" data-orch-role="低音声部 Flow 音色导入 <input type=file>">
-                    </label>
                   </div>
                 </div>
               </details>
@@ -2860,10 +3003,6 @@
                   <meter class="stem-meter" id="stem-meter-drums" min="0" max="1" low="0.34" high="0.72" optimum="0.18" value="0.06" data-orch-role="鼓组电平 <meter>"></meter>
                   <div class="stem-timbre-row">
                     <select class="stem-timbre-select" id="stem-timbre-drums" data-stem="drums" aria-label="打击乐真实鼓组选择" data-orch-role="打击乐鼓组切换 <select>"></select>
-                    <label class="stem-flow-btn" id="stem-flow-btn-drums" title="导入 Flow Music 或本地打击采样">
-                      <span>Flow</span>
-                      <input type="file" id="stem-flow-input-drums" data-stem="drums" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" data-orch-role="打击乐 Flow 音色导入 <input type=file>">
-                    </label>
                   </div>
                 </div>
               </details>
@@ -2950,6 +3089,16 @@
         <section class="scene" id="scene-checkbox" aria-label="复选光影阵舞台"></section>
         <section class="scene" id="scene-meter" aria-label="仪表浮雕海舞台"></section>
         <section class="scene" id="scene-details" aria-label="折叠虹膜舞台"></section>
+        <!-- 第 7 舞台：物理黑胶压盘工坊（按需挂载 2 号声纹凿刻仪，前 6 舞台保持严格 0 Canvas） -->
+        <section class="scene scene-vinyl" id="scene-vinyl" aria-label="物理黑胶压盘工坊">
+          <div class="vinyl-press-overlay" id="vinyl-press-overlay" aria-live="polite">
+            <div class="vinyl-press-card">
+              <div class="vinyl-press-disc"></div>
+              <div class="vinyl-press-title" id="vinyl-press-title">正在离线压制 18 圈物理黑胶母盘…</div>
+              <div class="vinyl-press-sub" id="vinyl-press-sub">正在合成 18 套真实乐器多点采样与音乐厅混响</div>
+            </div>
+          </div>
+        </section>
       </div>
 
       <!-- 舞台底部微提示、独奏真乐器选单与可点键盘 -->
@@ -2962,10 +3111,6 @@
           <span class="solo-inst-lbl">乐器</span>
           <select class="solo-inst-select" id="solo-inst-select" aria-label="当前独奏舞台真实乐器选择" data-orch-role="独奏舞台真实乐器切换 <select>"></select>
           <button type="button" class="solo-preview-btn" id="solo-preview-btn" title="立即试听当前选中的真实乐器">试听</button>
-          <label class="solo-flow-btn" id="solo-flow-btn" title="为当前独奏舞台导入 Flow Music 或本地音频单音，自动切除静音并校平至 A4=440Hz">
-            <span>Flow</span>
-            <input type="file" id="solo-flow-input" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" data-orch-role="独奏舞台 Flow 音色导入 <input type=file>">
-          </label>
         </div>
         <div class="mini-keys" id="mini-keys" aria-label="交互音阶按键">
           <button type="button" class="key-cap" data-key="a" data-idx="0" title="演奏 / 即兴 1 (A)">A</button>
@@ -3041,10 +3186,18 @@
   <div class="guide-modal">
     <div class="guide-head">
       <div class="guide-head-left">
-        <div class="brand-mark">&lt;/&gt;</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.6 14C6.8 8.3 10.4 6.2 14 6.2C17.6 6.2 21.2 8.3 24.4 14C21.2 19.7 17.6 21.8 14 21.8C10.4 21.8 6.8 19.7 3.6 14Z" stroke="#E2E8F0" stroke-width="1.55" stroke-linejoin="round"/>
+            <rect x="9.6" y="11.2" width="2.1" height="5.6" rx="1.05" fill="#38BDF8"/>
+            <rect x="12.95" y="8.9" width="2.1" height="10.2" rx="1.05" fill="#A5B4FC"/>
+            <rect x="16.3" y="10.4" width="2.1" height="7.2" rx="1.05" fill="#F5B94E"/>
+            <circle cx="20.4" cy="9.4" r="1.15" fill="#FDE68A"/>
+          </svg>
+        </div>
         <div>
-          <div class="guide-title" id="guide-modal-title">万物皆表单 · 玩法与使用指南</div>
-          <div class="guide-sub">0 Canvas，全部画面均由浏览器原生 HTML 表单控件实时驱动</div>
+          <div class="guide-title" id="guide-modal-title">视乐 · 玩法与使用指南</div>
+          <div class="guide-sub">前 6 舞台严格 0 Canvas 原生控件驱动 · 第 7 舞台联动实体黑胶压盘工坊</div>
         </div>
       </div>
       <button type="button" class="guide-close" id="guide-close" aria-label="关闭使用指南">✕</button>
@@ -3053,8 +3206,9 @@
     <div class="guide-tabs" role="tablist">
       <button type="button" class="guide-tab active" data-guide-pane="start">30秒上手</button>
       <button type="button" class="guide-tab" data-guide-pane="orchestra">表单交响厅</button>
-      <button type="button" class="guide-tab" data-guide-pane="instruments">真乐器与 Flow</button>
+      <button type="button" class="guide-tab" data-guide-pane="instruments">18 套真乐器</button>
       <button type="button" class="guide-tab" data-guide-pane="solo">五大独奏舞台</button>
+      <button type="button" class="guide-tab" data-guide-pane="vinyl">黑胶压盘工坊</button>
       <button type="button" class="guide-tab" data-guide-pane="keys">快捷键</button>
     </div>
 
@@ -3067,7 +3221,7 @@
             <div class="guide-num">1</div>
             <div class="guide-step-body">
               <strong>听内置曲目或拖入你自己的歌</strong>
-              <span>点击左上角「▶ 播放」可试听《花海》《卡农》《爵士》《折纸》4 首专属编排示范曲；也可点击「上传曲子」或直接把电脑里的 <strong>MP3 / WAV / MIDI</strong> 拖进窗口任意位置，系统会自动识别曲目所需真实乐器并搬上合奏台。</span>
+              <span>点击左上角「▶ 播放」可试听《Never Gonna Give You Up》《卡农》《爵士》《折纸》4 首专属编排示范曲；也可点击「上传曲子」或直接把电脑里的 <strong>MP3 / WAV / MIDI</strong> 拖进窗口任意位置，系统会自动识别曲目所需真实乐器并搬上合奏台。</span>
             </div>
           </div>
           <div class="guide-step">
@@ -3124,7 +3278,7 @@
               <span class="guide-card-title">左侧 · 声部开关与节拍</span>
               <span class="guide-pill">&lt;details&gt;</span>
             </div>
-            <p>点击任意声部面板的小三角<strong>折叠合上即物理静音</strong>，展开即复播。未用到的声部会自动标「休止」，点开或换乐器即可随时请它加演。</p>
+            <p>点击任意声部面板的小三角<strong>折叠合上即物理静音</strong>，展开即复播。未用到的声部会自动标「休止」；改动过任意乐器或开关后，随时点曲名右侧的<strong>「↺ 一键默认」</strong>即可完整还原该曲默认乐器组合。</p>
           </div>
           <div class="guide-card">
             <div class="guide-card-head">
@@ -3136,7 +3290,7 @@
         </div>
       </section>
 
-      <!-- 3. 真乐器与 Flow -->
+      <!-- 3. 18 套真乐器 -->
       <section class="guide-pane" data-guide-pane="instruments">
         <p class="guide-lead">内置 <strong>18 套真实录音室采样乐器</strong>（9 套已打包本地，双击离线秒响；9 套联网按需拉取，断网自动回退同家族本地真乐器）：</p>
         <div class="guide-list">
@@ -3144,7 +3298,7 @@
             <div class="guide-num">A</div>
             <div class="guide-step-body">
               <strong>曲目驱动动态合奏团</strong>
-              <span>上传 MIDI 时会读取每一轨的标准乐器编号（GM 0–127），上传音频时根据节奏与声学特征推演编制，把曲子真正需要的乐器搬上台（例如纯钢琴曲或弦乐重奏会自动让鼓组「休止」）。手动改配后，点击时间轴旁的<strong>编制标签</strong>可一键复原原曲配器。</span>
+              <span>上传 MIDI 时会读取每一轨的标准乐器编号（GM 0–127），上传音频时根据节奏与声学特征推演编制，把曲子真正需要的乐器搬上台（例如纯钢琴曲或弦乐重奏会自动让鼓组「休止」）。</span>
             </div>
           </div>
           <div class="guide-step">
@@ -3157,8 +3311,8 @@
           <div class="guide-step">
             <div class="guide-num">C</div>
             <div class="guide-step-body">
-              <strong>Flow 自定义炼音槽（自动切静音 + 自动校音）</strong>
-              <span>点击任意声部或独奏舞台的紫色 <strong>Flow</strong> 按钮，导入你在 Flow Music 或本地录制的单个乐器音符音频（WAV/MP3/OGG），引擎会自动切除开头空白静音、检测真实基频并校准到 A4=440Hz，立刻就能当成一整套不跑调的新乐器弹奏或合奏。</span>
+              <strong>一键默认复原 &amp; 旧合成对比</strong>
+              <span>每首曲子都会锁定独立的默认乐器组合。随意更换各声部乐器或静音后，随时点击曲名旁的<strong>「↺ 一键默认」</strong>即可完整还原该曲默认阵容与开关状态；下拉框底部还保留了旧版合成器与 1.0 原味声效供即时对照。</span>
             </div>
           </div>
         </div>
@@ -3166,7 +3320,7 @@
 
       <!-- 4. 五大独奏舞台 -->
       <section class="guide-pane" data-guide-pane="solo">
-        <p class="guide-lead">顶栏右侧 5 个舞台把每种原生控件做到了极限。每个舞台底部都有独立的<strong>乐器选单 + 试听 + Flow</strong>，默认各配不同真乐器且独立记忆：</p>
+        <p class="guide-lead">顶栏右侧 5 个舞台把每种原生控件做到了极限。每个舞台底部都有独立的<strong>乐器选单 + 一键试听</strong>，默认各配不同真乐器且独立记忆：</p>
         <div class="guide-grid">
           <div class="guide-card">
             <div class="guide-card-head">
@@ -3206,11 +3360,39 @@
         </div>
       </section>
 
-      <!-- 5. 快捷键 -->
+      <!-- 5. 黑胶压盘工坊 -->
+      <section class="guide-pane" data-guide-pane="vinyl">
+        <p class="guide-lead">《视乐》与物理声学实验台《声纹凿刻仪 1924》联机打通——<strong>先在表单交响厅编排演奏，再一键压成实体黑胶把玩与导出！</strong></p>
+        <div class="guide-list">
+          <div class="guide-step">
+            <div class="guide-num">1</div>
+            <div class="guide-step-body">
+              <strong>一键离线压制实体 18 圈黑胶母盘</strong>
+              <span>在交响厅选好曲目（或上传自己的 MIDI / MP3）、自由改配 18 套真实乐器与声部开关后，点击曲目栏旁的<strong>「● 压制黑胶」</strong>，引擎将离线高速合成 32.4 秒真实母带并直接刻进 18 圈螺旋物理沟槽，盘心纸标也会实时印上你的曲名与乐团阵容。</span>
+            </div>
+          </div>
+          <div class="guide-step">
+            <div class="guide-num">2</div>
+            <div class="guide-step-body">
+              <strong>搓盘、倒放、划痕、烤弯、三代唱头与导出 WAV</strong>
+              <span>在黑胶工坊里可以按住唱片搓盘、断电听转盘惯性滑停、切换 <strong>1924 机械号角 / 1972 动磁唱头 / 1989 激光干涉</strong>、拿刀划出真实爆豆跳针、用酒精灯烤弯抖晃，在 40× 显微镜下肉眼观测声纹沟槽，最后点<strong>「↓ 导出 WAV」</strong>带走成品音频！</span>
+            </div>
+          </div>
+          <div class="guide-step">
+            <div class="guide-num">3</div>
+            <div class="guide-step-body">
+              <strong>红宝石直刻工坊 &amp; 随时重压最新编排</strong>
+              <span>随时切回表单交响厅换歌或改配乐器，再点黑胶台顶栏的<strong>「✦ 压入视乐」</strong>即可秒级重压新碟；也可切入黑胶台右侧的「✦ 红宝石直刻工坊」，在空白蜡盘上亲手弹琴、把汉字刻进沟槽或直接手绘声波。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 快捷键 -->
       <section class="guide-pane" data-guide-pane="keys">
         <p class="guide-lead">记住这几个快捷键，演奏和展示效率翻倍：</p>
         <div class="guide-kbd-grid">
-          <div class="guide-kbd-row"><span>切换 6 大舞台（交响 + 5 独奏）</span><kbd>1</kbd> ~ <kbd>6</kbd></div>
+          <div class="guide-kbd-row"><span>切换 7 大舞台（交响 + 5 独奏 + 黑胶压盘）</span><kbd>1</kbd> ~ <kbd>7</kbd></div>
           <div class="guide-kbd-row"><span>锁调即兴 / 音阶弹奏 / 8 键套鼓</span><kbd>A</kbd> ~ <kbd>K</kbd></div>
           <div class="guide-kbd-row"><span>交响播放暂停 / 独奏定格</span><kbd>Space</kbd></div>
           <div class="guide-kbd-row"><span>快切真乐器 ↔ 8-bit 或原曲 ↔ 重演</span><kbd>M</kbd></div>
@@ -3764,138 +3946,6 @@
       }
     }
     return ir;
-  }
-
-  /**
-   * Flow Music / 本地音频单音自动炼音器：
-   * 1) 自动扫描切除前导静音并落于过零点（保证 0ms 节拍精准）
-   * 2) 峰值平滑归一化与首尾防爆淡入淡出
-   * 3) 多窗口 NSDF 基频测定与 A4=440Hz 自动音分校准
-   */
-  function analyzeAndTrimCustomSample(ctx, audioBuffer, rawName) {
-    const sr = audioBuffer.sampleRate || 44100;
-    const chCount = Math.min(2, Math.max(1, audioBuffer.numberOfChannels || 1));
-    const totalLen = audioBuffer.length;
-    const mono = new Float32Array(totalLen);
-
-    for (let ch = 0; ch < chCount; ch++) {
-      const src = audioBuffer.getChannelData(ch);
-      const w = 1 / chCount;
-      for (let i = 0; i < totalLen; i++) {
-        mono[i] += src[i] * w;
-      }
-    }
-
-    let maxAbs = 0;
-    for (let i = 0; i < totalLen; i++) {
-      const a = Math.abs(mono[i]);
-      if (a > maxAbs) maxAbs = a;
-    }
-    if (maxAbs < 0.0005) {
-      throw new Error('音频几乎无声，请换一段包含清晰乐器音色的音频');
-    }
-
-    // 1. 查找首个有效瞬态起音点，并回退至最近过零点
-    const onsetThresh = Math.max(0.012, maxAbs * 0.045);
-    let onsetIdx = 0;
-    for (let i = 0; i < totalLen; i++) {
-      if (Math.abs(mono[i]) >= onsetThresh) {
-        onsetIdx = i;
-        break;
-      }
-    }
-    const backLimit = Math.max(0, onsetIdx - Math.floor(sr * 0.003));
-    let trimStart = backLimit;
-    for (let i = onsetIdx; i > backLimit; i--) {
-      if ((mono[i] >= 0 && mono[i - 1] <= 0) || (mono[i] <= 0 && mono[i - 1] >= 0)) {
-        trimStart = i;
-        break;
-      }
-    }
-
-    // 保留最多 4.8 秒有效乐器发音段，裁剪尾部死寂空白
-    const maxSampleLen = Math.floor(sr * 4.8);
-    let trimEnd = Math.min(totalLen, trimStart + maxSampleLen);
-    const tailThresh = Math.max(0.003, maxAbs * 0.006);
-    while (trimEnd > trimStart + Math.floor(sr * 0.16) && Math.abs(mono[trimEnd - 1]) < tailThresh) {
-      trimEnd--;
-    }
-    const outLen = Math.max(Math.floor(sr * 0.12), trimEnd - trimStart);
-    const safeOutLen = Math.min(outLen, totalLen - trimStart);
-    const trimmedBuf = ctx.createBuffer(chCount, safeOutLen, sr);
-
-    const normScale = 0.88 / maxAbs;
-    const fadeInSamples = Math.min(Math.floor(sr * 0.002), Math.floor(safeOutLen * 0.1));
-    const fadeOutSamples = Math.min(Math.floor(sr * 0.045), Math.floor(safeOutLen * 0.25));
-
-    for (let ch = 0; ch < chCount; ch++) {
-      const src = audioBuffer.getChannelData(ch);
-      const dst = trimmedBuf.getChannelData(ch);
-      for (let i = 0; i < safeOutLen; i++) {
-        let g = normScale;
-        if (i < fadeInSamples) g *= i / Math.max(1, fadeInSamples);
-        if (i > safeOutLen - fadeOutSamples) {
-          g *= (safeOutLen - i) / Math.max(1, fadeOutSamples);
-        }
-        dst[i] = src[trimStart + i] * g;
-      }
-    }
-
-    // 2. 在起音稳定区取多窗口进行基频测音高，自动对齐 A4=440Hz
-    const winSize = 2048;
-    const monoTrim = new Float32Array(safeOutLen);
-    for (let i = 0; i < safeOutLen; i++) {
-      monoTrim[i] = mono[trimStart + i] * normScale;
-    }
-
-    const candidates = [];
-    const scratchHalf = new Float32Array(1024);
-    const probeOffsetsSec = [0.04, 0.11, 0.20, 0.32, 0.45];
-    for (let p = 0; p < probeOffsetsSec.length; p++) {
-      const startIdx = Math.floor(probeOffsetsSec[p] * sr);
-      if (startIdx + winSize > safeOutLen) break;
-      const slice = monoTrim.subarray(startIdx, startIdx + winSize);
-      const res = detectPitchNSDF(slice, sr, scratchHalf);
-      if (res && res.hz > 65 && res.confidence >= 0.42) {
-        candidates.push({ hz: res.hz, conf: res.confidence });
-      }
-    }
-
-    // 若音频较短，退一步从头扫一次
-    if (candidates.length === 0 && safeOutLen >= 1024) {
-      const slice = monoTrim.subarray(0, Math.min(winSize, safeOutLen));
-      const res = detectPitchNSDF(slice, sr, scratchHalf);
-      if (res && res.hz > 65 && res.confidence >= 0.30) {
-        candidates.push({ hz: res.hz, conf: res.confidence });
-      }
-    }
-
-    let rootMidi = 60;
-    let detectedHz = midiToFreq(60);
-    let detuneCents = 0;
-    let pitchDetected = false;
-
-    if (candidates.length > 0) {
-      candidates.sort((a, b) => a.hz - b.hz);
-      const midCand = candidates[Math.floor(candidates.length / 2)];
-      detectedHz = midCand.hz;
-      const exactMidi = freqToMidi(detectedHz);
-      rootMidi = clamp(Math.round(exactMidi), 36, 92);
-      detuneCents = Math.round((exactMidi - rootMidi) * 100);
-      pitchDetected = true;
-    }
-
-    return {
-      name: stripExtension(rawName || '') || 'Flow 自定义音色',
-      buffer: trimmedBuf,
-      rootMidi,
-      noteName: midiToNoteName(rootMidi),
-      detectedHz: Number(detectedHz.toFixed(1)),
-      detuneCents,
-      pitchDetected,
-      trimmedMs: Math.round((trimStart / sr) * 1000),
-      duration: Number((safeOutLen / sr).toFixed(2))
-    };
   }
 
   function clamp(v, min, max) {
@@ -6018,7 +6068,7 @@
       this._activeLeadNodes = new Set();
       this._activeMidiVoices = new Set();
 
-      // 真实多点采样乐器库（18 套真实乐器按需惰性解码）+ 曲目动态乐团编配 + Flow Music 自定义单音采样槽
+      // 真实多点采样乐器库（18 套真实乐器按需惰性解码）+ 曲目动态乐团编配
       this.stemTimbre = {
         lead: 'guitar_steel',
         chord: 'piano',
@@ -6048,13 +6098,6 @@
       this.pianoTotalCount = PIANO_SAMPLE_GRID.length;
       this._pianoLoadPromise = null;
       this._pianoStateListeners = new Set();
-      this._customStemSamples = {
-        lead: null,
-        chord: null,
-        bass: null,
-        drums: null
-      };
-      this._customSoloSamples = Object.create(null);
       this._soloSoftLastMs = 0;
 
       // 自定义单选框波表状态
@@ -6297,7 +6340,7 @@
       delayR.connect(merger, 0, 1);
       merger.connect(this._mixBus);
 
-      // 6b. 真实木质音乐厅立体声卷积混响（专为真实大三角钢琴与 Flow 自定义音色提供空气空间感）
+      // 6b. 真实木质音乐厅立体声卷积混响（为 18 套真实录音室采样乐器提供自然空气空间感）
       this._reverbSend = ctx.createGain();
       this._reverbSend.gain.value = 0.27;
       const revDamp = ctx.createBiquadFilter();
@@ -6874,7 +6917,7 @@
     }
 
     // ------------------------------------------------------------------------
-    // 真实大三角钢琴多点采样加载器 & Flow Music 自定义音色炼音接口
+    // 真实多点采样乐器加载器与曲目动态编制接口
     // ------------------------------------------------------------------------
 
     _emitPianoState() {
@@ -7091,18 +7134,26 @@
         stems: {}
       };
       const stems = {};
+      let isCustomized = false;
       for (const s of STEM_KEYS) {
         const instId = this.stemTimbre[s];
         const meta = INSTRUMENT_CATALOG[instId] || null;
-        const customInfo = instId === 'custom' ? this.getCustomSampleInfo(s) : null;
         const orig = base.stems && base.stems[s] ? base.stems[s] : null;
+        const recInst = orig ? orig.instrument : instId;
+        const recActive = orig ? (orig.active !== false) : this.stemActive[s];
+        const recMeta = INSTRUMENT_CATALOG[recInst] || null;
+        if (instId !== recInst || this.stemMuted[s] !== !recActive) {
+          isCustomized = true;
+        }
         stems[s] = {
           instrument: instId,
-          shortName: customInfo ? `Flow:${customInfo.name}` : (meta ? meta.shortName : instId),
-          fullName: customInfo ? `Flow 自定义: ${customInfo.name}` : (meta ? meta.name : instId),
+          shortName: meta ? meta.shortName : instId,
+          fullName: meta ? meta.name : instId,
           active: this.stemActive[s],
           muted: this.stemMuted[s],
-          recommended: orig ? orig.instrument : instId,
+          recommended: recInst,
+          recommendedActive: recActive,
+          recommendedShortName: recMeta ? recMeta.shortName : recInst,
           noteCount: orig ? (orig.noteCount || 0) : 0
         };
       }
@@ -7110,6 +7161,7 @@
         label: base.label,
         reason: base.reason,
         source: base.source,
+        isCustomized,
         stems
       };
     }
@@ -7117,17 +7169,35 @@
     applyEnsemble(ensembleObj, options = {}) {
       if (!ensembleObj || !ensembleObj.stems) return this.getEnsembleState();
       const respectRest = options.respectRest !== false;
-      this.ensemble = ensembleObj;
 
+      // 深拷贝固化当前曲目的权威默认乐器组合快照，防止后续交互修改污染默认配置
+      const clonedStems = {};
       for (const s of STEM_KEYS) {
         const cfg = ensembleObj.stems[s];
-        if (!cfg) continue;
-        const instId = INSTRUMENT_CATALOG[cfg.instrument] ? cfg.instrument : (s === 'drums' ? 'drums_acoustic' : (s === 'bass' ? 'bass_finger' : 'piano'));
-        this.stemTimbre[s] = instId;
-        const isActive = cfg.active !== false;
-        this.stemActive[s] = isActive;
+        const fallbackInst = s === 'drums' ? 'drums_acoustic' : (s === 'bass' ? 'bass_finger' : 'piano');
+        const instId = (cfg && INSTRUMENT_CATALOG[cfg.instrument]) ? cfg.instrument : fallbackInst;
+        const isActive = cfg ? (cfg.active !== false) : true;
+        clonedStems[s] = {
+          instrument: instId,
+          active: isActive,
+          noteCount: cfg ? (cfg.noteCount || 0) : 0,
+          gmProgram: cfg && typeof cfg.gmProgram === 'number' ? cfg.gmProgram : -1,
+          trackName: cfg && cfg.trackName ? String(cfg.trackName) : ''
+        };
+      }
+      this.ensemble = {
+        label: ensembleObj.label || classifyEnsembleName(clonedStems),
+        reason: ensembleObj.reason || '本曲默认真实乐器编制',
+        source: ensembleObj.source || 'score',
+        stems: clonedStems
+      };
+
+      for (const s of STEM_KEYS) {
+        const cfg = this.ensemble.stems[s];
+        this.stemTimbre[s] = cfg.instrument;
+        this.stemActive[s] = cfg.active;
         if (respectRest) {
-          this.setStemMute(s, !isActive);
+          this.setStemMute(s, !cfg.active);
         }
       }
 
@@ -7258,7 +7328,7 @@
       const needed = new Set();
       for (const s of STEM_KEYS) {
         const id = this.stemTimbre[s];
-        if (!id || id === 'synth' || id === 'custom') continue;
+        if (!id || id === 'synth') continue;
         needed.add(id);
         const meta = INSTRUMENT_CATALOG[id];
         if (meta && !meta.local && meta.fallbackId) {
@@ -7286,13 +7356,9 @@
 
     setStemTimbre(stem, timbreId) {
       if (!STEM_KEYS.includes(stem)) return this.stemTimbre[stem];
-      const valid = timbreId === 'custom' || Boolean(INSTRUMENT_CATALOG[timbreId]);
-      if (!valid) return this.stemTimbre[stem];
-      if (timbreId === 'custom' && !this._customStemSamples[stem]) {
-        return this.stemTimbre[stem];
-      }
+      if (!INSTRUMENT_CATALOG[timbreId]) return this.stemTimbre[stem];
       this.stemTimbre[stem] = timbreId;
-      if (this.ctx && timbreId !== 'synth' && timbreId !== 'custom') {
+      if (this.ctx && timbreId !== 'synth') {
         this.ensureInstrumentLoaded(timbreId);
         const meta = INSTRUMENT_CATALOG[timbreId];
         if (meta && !meta.local && meta.fallbackId) {
@@ -7305,69 +7371,6 @@
 
     getStemTimbre(stem) {
       return this.stemTimbre[stem] || 'synth';
-    }
-
-    getCustomSampleInfo(stem) {
-      const s = this._customStemSamples[stem];
-      if (!s) return null;
-      return {
-        name: s.name,
-        rootMidi: s.rootMidi,
-        noteName: s.noteName,
-        detectedHz: s.detectedHz,
-        detuneCents: s.detuneCents,
-        pitchDetected: s.pitchDetected,
-        trimmedMs: s.trimmedMs,
-        duration: s.duration
-      };
-    }
-
-    clearCustomSample(stem) {
-      if (!STEM_KEYS.includes(stem)) return;
-      this._customStemSamples[stem] = null;
-      if (this.stemTimbre[stem] === 'custom') {
-        const rec = this.ensemble && this.ensemble.stems && this.ensemble.stems[stem]
-          ? this.ensemble.stems[stem].instrument
-          : (stem === 'drums' ? 'drums_acoustic' : (stem === 'bass' ? 'bass_finger' : 'piano'));
-        this.stemTimbre[stem] = rec;
-      }
-      this._emitEnsembleChange();
-    }
-
-    async loadCustomSampleFile(stem, file) {
-      if (!file) throw new Error('未选择任何音色采样文件');
-      let ab;
-      if (typeof file.arrayBuffer === 'function') {
-        ab = await file.arrayBuffer();
-      } else if (typeof FileReader !== 'undefined') {
-        ab = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.onerror = () => reject(new Error('读取音色文件失败'));
-          reader.readAsArrayBuffer(file);
-        });
-      } else {
-        throw new Error('当前环境不支持读取文件');
-      }
-      return this.loadCustomSampleArrayBuffer(stem, ab, file.name || 'Flow 自定义音色');
-    }
-
-    async loadCustomSampleArrayBuffer(stem, arrayBuffer, filename = 'Flow 自定义音色') {
-      if (!STEM_KEYS.includes(stem)) {
-        throw new Error('不支持的声部名称: ' + stem);
-      }
-      const ctx = this.ensureContext();
-      if (!ctx) {
-        throw new Error('当前环境不支持 Web Audio API');
-      }
-      const bytes = toUint8View(arrayBuffer);
-      const copy = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-      const decoded = await this._decodeAudioBufferSafe(copy);
-      const processed = analyzeAndTrimCustomSample(ctx, decoded, filename);
-      this._customStemSamples[stem] = processed;
-      this.stemTimbre[stem] = 'custom';
-      this._emitEnsembleChange();
-      return this.getCustomSampleInfo(stem);
     }
 
     _fitMidiForSoloInstrument(instId, midi) {
@@ -7397,7 +7400,7 @@
 
     async ensureSoloInstrumentReady(instId, timeoutMs = 460) {
       this.ensureContext();
-      if (!instId || instId === 'synth' || instId === 'custom') return true;
+      if (!instId || instId === 'synth') return true;
       const meta = INSTRUMENT_CATALOG[instId];
       if (!meta) return false;
       const tasks = [this.ensureInstrumentLoaded(instId)];
@@ -7409,53 +7412,6 @@
         ]);
       } catch (_) {}
       return Boolean(this._resolveInstrumentBank(instId));
-    }
-
-    getSoloCustomSampleInfo(slotKey) {
-      const s = this._customSoloSamples[slotKey];
-      if (!s) return null;
-      return {
-        name: s.name,
-        rootMidi: s.rootMidi,
-        noteName: s.noteName,
-        detectedHz: s.detectedHz,
-        detuneCents: s.detuneCents,
-        pitchDetected: s.pitchDetected,
-        trimmedMs: s.trimmedMs,
-        duration: s.duration
-      };
-    }
-
-    async loadSoloCustomSampleFile(slotKey, file) {
-      if (!file) throw new Error('未选择任何音色采样文件');
-      let ab;
-      if (typeof file.arrayBuffer === 'function') {
-        ab = await file.arrayBuffer();
-      } else if (typeof FileReader !== 'undefined') {
-        ab = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.onerror = () => reject(new Error('读取音色文件失败'));
-          reader.readAsArrayBuffer(file);
-        });
-      } else {
-        throw new Error('当前环境不支持读取文件');
-      }
-      return this.loadSoloCustomSampleArrayBuffer(slotKey, ab, file.name || 'Flow 自定义音色');
-    }
-
-    async loadSoloCustomSampleArrayBuffer(slotKey, arrayBuffer, filename = 'Flow 自定义音色') {
-      const key = String(slotKey || 'solo');
-      const ctx = this.ensureContext();
-      if (!ctx) {
-        throw new Error('当前环境不支持 Web Audio API');
-      }
-      const bytes = toUint8View(arrayBuffer);
-      const copy = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-      const decoded = await this._decodeAudioBufferSafe(copy);
-      const processed = analyzeAndTrimCustomSample(ctx, decoded, filename);
-      this._customSoloSamples[key] = processed;
-      return this.getSoloCustomSampleInfo(key);
     }
 
     playSoloNote(instId, freqOrMidi, opts = {}) {
@@ -7475,12 +7431,6 @@
       const rawMidi = opts.isMidi
         ? Math.round(Number(freqOrMidi) || 60)
         : Math.round(freqToMidi(Number(freqOrMidi) || 261.63));
-
-      if (instId === 'custom') {
-        const sample = this._customSoloSamples[opts.customKey || 'solo'];
-        if (!sample || !sample.buffer) return false;
-        return this._playCustomSampleObject(sample, opts.role === 'chord', clamp(rawMidi, 36, 92), vel, dur, playAt, this._improvBus);
-      }
 
       const meta = INSTRUMENT_CATALOG[instId];
       if (!meta || meta.kind === 'synth') return false;
@@ -7512,7 +7462,7 @@
       return this._playMelodicSampleNote(instId, role, fittedMidi, vel, dur, playAt, this._improvBus);
     }
 
-    previewSoloInstrument(instId, slotKey = 'solo') {
+    previewSoloInstrument(instId) {
       if (this.muted || !instId || instId === 'synth') return false;
       const ctx = this.ensureContext();
       if (!ctx) return false;
@@ -7531,7 +7481,7 @@
           { slot: 7, vel: 0.70, dt: 0.60 }
         ];
         for (const step of seq) {
-          this.playSoloNote(instId, 60, { isMidi: true, drumSlot: step.slot, velocity: step.vel, when: now + step.dt, customKey: slotKey });
+          this.playSoloNote(instId, 60, { isMidi: true, drumSlot: step.slot, velocity: step.vel, when: now + step.dt });
         }
         return true;
       }
@@ -7543,7 +7493,7 @@
           { m: 45, dt: 0.46, dur: 0.54, vel: 0.90 }
         ];
         for (const n of bassSeq) {
-          this.playSoloNote(instId, n.m, { isMidi: true, velocity: n.vel, duration: n.dur, when: now + n.dt, role: 'bass', customKey: slotKey });
+          this.playSoloNote(instId, n.m, { isMidi: true, velocity: n.vel, duration: n.dur, when: now + n.dt, role: 'bass' });
         }
         return true;
       }
@@ -7554,8 +7504,7 @@
           isMidi: true,
           velocity: 0.74 + i * 0.04,
           duration: i === notes.length - 1 ? 1.05 : 0.52,
-          when: now + i * 0.105,
-          customKey: slotKey
+          when: now + i * 0.105
         });
       }
       return true;
@@ -7875,79 +7824,6 @@
       };
 
       src.start(when);
-      return true;
-    }
-
-    _playCustomSampleNote(stem, midi, velocity, duration, when, dest) {
-      const sample = this._customStemSamples[stem];
-      return this._playCustomSampleObject(sample, stem === 'chord', midi, velocity, duration, when, dest);
-    }
-
-    _playCustomSampleObject(sample, isChord, midi, velocity, duration, when, dest) {
-      if (!this.ctx || this._activeVoiceCount >= this._maxVoices) return false;
-      if (!sample || !sample.buffer) return false;
-
-      const ctx = this.ctx;
-      const vel = clamp(velocity, 0.08, 1.0);
-      const dur = clamp(duration, 0.06, 4.6);
-
-      const src = ctx.createBufferSource();
-      src.buffer = sample.buffer;
-      // 精准应用自动校音后的音分补偿，保证任意 Flow Music 素材放进曲子都不跑调
-      const semiShift = (midi - sample.rootMidi) * 100 - (sample.detuneCents || 0);
-      const rate = clamp(Math.pow(2, semiShift / 1200), 0.25, 4.0);
-      src.playbackRate.setValueAtTime(rate, when);
-
-      // 柔和保护滤波：避免高八度拉伸时产生刺耳毛刺
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      const stretchDamp = rate > 1.35 ? lerp(11000, 4200, clamp((rate - 1.35) / 1.8, 0, 1)) : 12500;
-      filter.frequency.setValueAtTime(isChord ? Math.min(stretchDamp, 5800) : stretchDamp, when);
-      filter.Q.value = 0.72;
-
-      const env = ctx.createGain();
-      const peakGain = isChord
-        ? clamp(Math.pow(vel, 1.2) * 0.36, 0.025, 0.42)
-        : clamp(Math.pow(vel, 1.1) * 0.68, 0.04, 0.76);
-
-      const maxPlaySec = Math.max(0.12, sample.buffer.duration / rate);
-      const release = isChord ? 0.34 : 0.26;
-      const holdEnd = Math.min(when + dur, when + Math.max(0.05, maxPlaySec - release));
-      const stopAt = Math.min(when + maxPlaySec + 0.01, holdEnd + release + 0.02);
-
-      env.gain.setValueAtTime(0.0001, when);
-      env.gain.linearRampToValueAtTime(peakGain, when + 0.004);
-      if (holdEnd > when + 0.008) {
-        env.gain.setValueAtTime(peakGain, holdEnd);
-      }
-      env.gain.exponentialRampToValueAtTime(0.0001, Math.max(holdEnd + 0.03, stopAt - 0.01));
-
-      src.connect(filter);
-      filter.connect(env);
-      env.connect(dest);
-      if (this._reverbSend) env.connect(this._reverbSend);
-
-      this._activeVoiceCount++;
-      const unregister = dest === this._improvBus
-        ? null
-        : this._registerMidiVoice((now) => {
-            env.gain.cancelScheduledValues(now);
-            env.gain.setValueAtTime(Math.max(0.0001, env.gain.value), now);
-            env.gain.linearRampToValueAtTime(0.0001, now + 0.025);
-            const cutAt = Math.max(now + 0.03, when + 0.001);
-            try { src.stop(cutAt); } catch (_) {}
-          });
-
-      src.onended = () => {
-        this._activeVoiceCount = Math.max(0, this._activeVoiceCount - 1);
-        if (unregister) unregister();
-        try { src.disconnect(); } catch (_) {}
-        try { filter.disconnect(); } catch (_) {}
-        try { env.disconnect(); } catch (_) {}
-      };
-
-      src.start(when);
-      src.stop(stopAt);
       return true;
     }
 
@@ -8284,9 +8160,6 @@
       const chip = this.mode === 'midi' ? this.mixRatio : 0.0;
       const timbre = this.stemTimbre.lead;
       if (chip < 0.60) {
-        if (timbre === 'custom' && this._customStemSamples.lead) {
-          if (this._playCustomSampleNote('lead', midi, velocity, duration, when, dest)) return;
-        }
         if (timbre !== 'synth' && INSTRUMENT_CATALOG[timbre] && INSTRUMENT_CATALOG[timbre].kind === 'melodic') {
           if (this._playMelodicSampleNote(timbre, 'lead', midi, velocity, duration, when, dest)) return;
         }
@@ -8404,9 +8277,6 @@
       const chip = this.mode === 'midi' ? this.mixRatio : 0.0;
       const timbre = this.stemTimbre.chord;
       if (chip < 0.60) {
-        if (timbre === 'custom' && this._customStemSamples.chord) {
-          if (this._playCustomSampleNote('chord', midi, velocity, duration, when, dest)) return;
-        }
         if (timbre !== 'synth' && INSTRUMENT_CATALOG[timbre] && INSTRUMENT_CATALOG[timbre].kind === 'melodic') {
           if (this._playMelodicSampleNote(timbre, 'chord', midi, velocity, duration, when, dest)) return;
         }
@@ -8492,9 +8362,6 @@
       const chip = this.mode === 'midi' ? this.mixRatio : 0.12;
       const timbre = this.stemTimbre.bass;
       if (chip < 0.60) {
-        if (timbre === 'custom' && this._customStemSamples.bass) {
-          if (this._playCustomSampleNote('bass', clamp(midi, 26, 62), velocity, duration, when, dest)) return;
-        }
         if (timbre !== 'synth' && INSTRUMENT_CATALOG[timbre] && INSTRUMENT_CATALOG[timbre].kind === 'melodic') {
           if (this._playMelodicSampleNote(timbre, 'bass', clamp(midi, 26, 64), velocity, duration, when, dest)) return;
         }
@@ -8569,10 +8436,6 @@
       const chip = this.mode === 'midi' ? this.mixRatio : 0.15;
       const timbre = this.stemTimbre.drums;
       if (chip < 0.60) {
-        if (timbre === 'custom' && this._customStemSamples.drums) {
-          const drumPitch = midi <= 37 ? 48 : (midi <= 41 ? 60 : 72);
-          if (this._playCustomSampleNote('drums', drumPitch, velocity, 0.35, when, dest)) return;
-        }
         if (timbre !== 'synth' && INSTRUMENT_CATALOG[timbre] && INSTRUMENT_CATALOG[timbre].kind === 'drums') {
           if (this._playRealDrumNote(timbre, midi, velocity, when, dest)) return;
         }
@@ -9150,6 +9013,299 @@
       return out;
     }
 
+    // ------------------------------------------------------------------------
+    // 黑胶压盘极速纯内存真实采样混音器：0.2s 级将当前《视乐》18 套真乐器合奏压制成 44.1kHz 物理沟槽母带
+    // ------------------------------------------------------------------------
+    async renderVinylMasterPCM(options = {}) {
+      const targetDurationSec = clamp(Number(options.durationSec) || 32.4, 4, 60);
+      const sampleRate = Math.round(Number(options.sampleRate) || 44100);
+      const startOffsetSec = Math.max(0, Number(options.startOffsetSec) || 0);
+      const totalSamples = Math.floor(targetDurationSec * sampleRate);
+
+      this.ensureContext();
+      await this.ensureEnsembleReady(1800);
+
+      const dryBuf = new Float32Array(totalSamples);
+      const revInBuf = new Float32Array(totalSamples);
+      const headPad = 0.08;
+      let scheduledNoteCount = 0;
+
+      // 从任意单/双声道 AudioBuffer 获取混缩后的单声道 Float32Array 缓存（零重复分配）
+      const monoCache = new WeakMap();
+      const getMonoData = (ab) => {
+        if (!ab) return null;
+        let arr = monoCache.get(ab);
+        if (arr) return arr;
+        const len = ab.length;
+        const c0 = ab.getChannelData(0);
+        if (ab.numberOfChannels <= 1) {
+          arr = c0;
+        } else {
+          const c1 = ab.getChannelData(1);
+          arr = new Float32Array(len);
+          for (let i = 0; i < len; i++) arr[i] = (c0[i] + c1[i]) * 0.5;
+        }
+        monoCache.set(ab, arr);
+        return arr;
+      };
+
+      // 将单颗真实多点采样精准移调、按采样率换算、加包络与明暗低通混入母带
+      const mixSampleBuffer = (ab, pitchRate, startSec, durSec, peakGain, attackSec, releaseSec, cutoffHz, revSendAmt) => {
+        const src = getMonoData(ab);
+        if (!src || src.length < 2) return;
+        const srRatio = (ab.sampleRate || 44100) / sampleRate;
+        const step = clamp(pitchRate * srRatio, 0.18, 5.0);
+        const startIdx = Math.floor(startSec * sampleRate);
+        if (startIdx >= totalSamples) return;
+
+        const maxSrcOut = Math.floor((src.length - 2) / step);
+        const attackN = Math.max(1, Math.floor(attackSec * sampleRate));
+        const holdN = Math.max(attackN + 1, Math.floor((durSec + 0.06) * sampleRate));
+        const relN = Math.max(64, Math.floor(releaseSec * sampleRate));
+        const totalN = Math.min(maxSrcOut, holdN + relN, totalSamples - startIdx);
+        if (totalN <= 0) return;
+
+        // 一阶低通系数模拟乐器家族与力度明暗度
+        const fc = clamp(cutoffHz || 8500, 350, sampleRate * 0.45);
+        const alpha = clamp((2 * Math.PI * fc) / (2 * Math.PI * fc + sampleRate), 0.04, 0.99);
+        let lp = 0;
+        let pos = 0;
+        const revScale = clamp(revSendAmt || 0, 0, 1.0);
+
+        for (let i = 0; i < totalN; i++) {
+          const p0 = pos | 0;
+          const frac = pos - p0;
+          const raw = src[p0] + (src[p0 + 1] - src[p0]) * frac;
+          pos += step;
+          lp += (raw - lp) * alpha;
+
+          let env = 1.0;
+          if (i < attackN) env = i / attackN;
+          else if (i > holdN) {
+            const u = (i - holdN) / relN;
+            env = u >= 1 ? 0 : (1 - u) * (1 - u);
+          }
+
+          const out = lp * peakGain * env;
+          const dst = startIdx + i;
+          dryBuf[dst] += out;
+          if (revScale > 0.01) revInBuf[dst] += out * revScale;
+        }
+      };
+
+      // 8-bit / 旧版合成器对照离线合成
+      const mixSynthNote = (stem, midi, vel, durSec, startSec, isChip) => {
+        const startIdx = Math.floor(startSec * sampleRate);
+        if (startIdx >= totalSamples) return;
+        const freq = midiToFreq(midi);
+        const lenN = Math.min(totalSamples - startIdx, Math.floor((clamp(durSec, 0.06, 2.4) + 0.16) * sampleRate));
+        if (lenN <= 0) return;
+        const attN = Math.max(8, Math.floor((isChip ? 0.005 : 0.012) * sampleRate));
+        const gain = clamp(vel * (stem === 'chord' ? 0.14 : (stem === 'bass' ? 0.24 : 0.22)), 0.02, 0.28);
+        const dPhi = (2 * Math.PI * freq) / sampleRate;
+        let phi = 0;
+        for (let i = 0; i < lenN; i++) {
+          phi += dPhi;
+          const s = isChip
+            ? (((phi % (2 * Math.PI)) < Math.PI * 0.5 ? 1 : -1) * 0.65 + Math.sin(phi) * 0.35)
+            : (Math.sin(phi) * 0.72 + Math.sin(phi * 2) * 0.20 + Math.sin(phi * 3) * 0.08);
+          let env = i < attN ? (i / attN) : Math.exp(-((i - attN) / (lenN * 0.42)));
+          const v = s * gain * env;
+          dryBuf[startIdx + i] += v;
+          if (stem !== 'bass') revInBuf[startIdx + i] += v * 0.18;
+        }
+      };
+
+      const mixSynthDrum = (midi, vel, startSec) => {
+        const startIdx = Math.floor(startSec * sampleRate);
+        if (startIdx >= totalSamples) return;
+        const isKick = midi === 35 || midi === 36;
+        const isSnare = midi === 37 || midi === 38 || midi === 39 || midi === 40;
+        const lenN = Math.min(totalSamples - startIdx, Math.floor((isKick ? 0.22 : (isSnare ? 0.16 : 0.08)) * sampleRate));
+        let seed = ((startIdx * 1103515245 + 12345) >>> 0) || 1924;
+        let phi = 0;
+        for (let i = 0; i < lenN; i++) {
+          const t = i / sampleRate;
+          let v = 0;
+          if (isKick) {
+            const f = 145 * Math.exp(-t * 28) + 46;
+            phi += (2 * Math.PI * f) / sampleRate;
+            v = Math.sin(phi) * Math.exp(-t * 14) * vel * 0.55;
+          } else {
+            seed = (seed * 1664525 + 1013904223) >>> 0;
+            const wn = (seed / 0xffffffff) * 2 - 1;
+            const body = isSnare ? Math.sin(2 * Math.PI * 190 * t) * Math.exp(-t * 24) * 0.45 : 0;
+            v = (wn * Math.exp(-t * (isSnare ? 22 : 55)) * 0.42 + body) * vel * 0.48;
+          }
+          dryBuf[startIdx + i] += v;
+        }
+      };
+
+      const scheduleOfflineNote = (n, when, weightScale) => {
+        const stem = n.stem;
+        const midi = n.midi;
+        const vel = clamp(n.velocity, 0.08, 1.0);
+        const dur = clamp(n.duration || 0.35, 0.06, 4.5);
+        const timbre = this.stemTimbre[stem];
+        const chip = this.mode === 'midi' ? this.mixRatio : 0.0;
+
+        if (stem === 'drums') {
+          if (chip < 0.65 && timbre !== 'synth') {
+            const resolved = this._resolveInstrumentBank(timbre);
+            if (resolved && resolved.bank.kind === 'drums') {
+              let piece = 'closedhat';
+              let gScale = 0.68;
+              let revAmt = 0.16;
+              if (midi === 35 || midi === 36) { piece = 'kick'; gScale = 0.92; revAmt = 0.08; }
+              else if (midi === 38 || midi === 40) { piece = 'snare'; gScale = 0.80; revAmt = 0.22; }
+              else if (midi === 37) { piece = 'rim'; gScale = 0.68; revAmt = 0.18; }
+              else if (midi === 39) { piece = 'clap'; gScale = 0.70; revAmt = 0.20; }
+              else if (midi === 42 || midi === 44) { piece = 'closedhat'; gScale = 0.50; revAmt = 0.10; }
+              else if (midi === 46) { piece = 'openhat'; gScale = 0.48; revAmt = 0.16; }
+              else if (midi === 49 || midi === 52 || midi === 55 || midi === 57) { piece = 'crash'; gScale = 0.56; revAmt = 0.28; }
+              else if (midi === 51 || midi === 53 || midi === 59) { piece = 'ride'; gScale = 0.52; revAmt = 0.20; }
+              else if (midi === 41 || midi === 43) { piece = 'tom1'; gScale = 0.76; revAmt = 0.18; }
+              else if (midi === 45 || midi === 47) { piece = 'tom2'; gScale = 0.74; revAmt = 0.18; }
+              else if (midi === 48 || midi === 50) { piece = 'tom3'; gScale = 0.74; revAmt = 0.18; }
+              else if (midi === 56 || midi >= 60) { piece = 'cowbell'; gScale = 0.48; revAmt = 0.14; }
+              const dbuf = resolved.bank.buffers.get(piece) || resolved.bank.buffers.get('closedhat');
+              if (dbuf) {
+                const maxDur = piece === 'closedhat' ? 0.18 : (piece === 'openhat' ? 0.45 : dbuf.duration);
+                mixSampleBuffer(dbuf, 1.0, when, maxDur, Math.pow(vel, 1.1) * gScale * weightScale, 0.001, 0.12, 14500, revAmt);
+                return;
+              }
+            }
+          }
+          mixSynthDrum(midi, vel * weightScale, when);
+          return;
+        }
+
+        // 旋律 / 和弦 / 低音声部
+        if (chip < 0.60 && timbre !== 'synth') {
+          const resolved = this._resolveInstrumentBank(timbre);
+          if (resolved && resolved.bank.kind === 'melodic') {
+            const targetMidi = stem === 'bass' ? clamp(midi, 26, 64) : midi;
+            const match = this._findNearestSampleInBank(resolved.bank, targetMidi);
+            if (match && match.buffer) {
+              const meta = resolved.meta;
+              const isChord = stem === 'chord';
+              const isBass = stem === 'bass';
+              const rate = clamp(Math.pow(2, (targetMidi - match.sampleMidi) / 12), 0.25, 4.0);
+              const baseGain = isBass ? (meta.gainBass || 0.78) : (isChord ? (meta.gainChord || 0.44) : (meta.gainLead || 0.82));
+              const peakG = clamp(Math.pow(vel, isChord ? 1.24 : 1.12) * baseGain * weightScale, 0.02, 0.92);
+              const att = meta.attack || 0.004;
+              const pitchFactor = clamp((84 - targetMidi) / 42, 0, 1);
+              const rel = lerp(meta.relHigh || 0.24, meta.relLow || 0.48, pitchFactor);
+              const minCut = isBass ? (meta.brightMin || 900) : (meta.brightMin || 2000);
+              const maxCut = isBass ? (meta.brightMax || 3800) : (isChord ? Math.min(6400, meta.brightMax || 8000) : (meta.brightMax || 13000));
+              const cutHz = lerp(minCut, maxCut, Math.pow(vel, 0.85));
+              const revAmt = meta.reverb != null ? meta.reverb : 0.22;
+              mixSampleBuffer(match.buffer, rate, when, dur + (isChord ? 0.12 : 0.04), peakG, att, rel, cutHz, revAmt);
+              return;
+            }
+          }
+        }
+        mixSynthNote(stem, midi, vel * weightScale, dur, when, chip >= 0.60);
+      };
+
+      if (this.mode === 'audio' && this._audioBuffer) {
+        const dryWeight = Math.cos(this.mixRatio * Math.PI * 0.5);
+        const wetWeight = Math.sin(this.mixRatio * Math.PI * 0.5);
+        if (dryWeight > 0.01) {
+          const src = getMonoData(this._audioBuffer);
+          if (src && src.length > 2) {
+            const srRatio = (this._audioBuffer.sampleRate || 44100) / sampleRate;
+            const startSrc = Math.floor(startOffsetSec * (this._audioBuffer.sampleRate || 44100));
+            const dstStart = Math.floor(headPad * sampleRate);
+            const maxN = Math.min(totalSamples - dstStart, Math.floor((src.length - 2 - startSrc) / srRatio));
+            let pos = Math.max(0, startSrc);
+            for (let i = 0; i < maxN; i++) {
+              const p0 = pos | 0;
+              const frac = pos - p0;
+              dryBuf[dstStart + i] += (src[p0] + (src[p0 + 1] - src[p0]) * frac) * dryWeight;
+              pos += srRatio;
+            }
+          }
+        }
+        if (wetWeight > 0.01 && this._score && Array.isArray(this._score.notes)) {
+          const notes = this._score.notes;
+          for (let i = 0; i < notes.length; i++) {
+            const n = notes[i];
+            if (this.stemMuted[n.stem]) continue;
+            const relT = n.time - startOffsetSec;
+            if (relT < 0 || relT > targetDurationSec - headPad - 0.12) continue;
+            scheduleOfflineNote(n, headPad + relT, wetWeight * 1.1);
+            scheduledNoteCount++;
+          }
+        }
+      } else if (this._score && Array.isArray(this._score.notes)) {
+        const notes = this._score.notes;
+        for (let i = 0; i < notes.length; i++) {
+          const n = notes[i];
+          if (this.stemMuted[n.stem]) continue;
+          const relT = n.time - startOffsetSec;
+          if (relT < 0 || relT > targetDurationSec - headPad - 0.12) continue;
+          scheduleOfflineNote(n, headPad + relT, 1.0);
+          scheduledNoteCount++;
+        }
+      }
+
+      // 极速 4 路木质音乐厅梳状混响（~25ms 完成整盘 142 万点空间空气感）
+      const delays = [1553, 2111, 2857, 3691];
+      const fbs = [0.46, 0.43, 0.39, 0.35];
+      const wetBuf = new Float32Array(totalSamples);
+      for (let d = 0; d < delays.length; d++) {
+        const del = delays[d];
+        const fb = fbs[d];
+        for (let i = del; i < totalSamples; i++) {
+          wetBuf[i] += (revInBuf[i - del] + wetBuf[i - del] * fb * 0.24) * 0.26;
+        }
+      }
+
+      const mono = new Float32Array(totalSamples);
+      let peak = 0;
+      let sumSq = 0;
+      for (let i = 0; i < totalSamples; i++) {
+        const v = dryBuf[i] + wetBuf[i] * 0.28;
+        mono[i] = v;
+        const av = Math.abs(v);
+        if (av > peak) peak = av;
+        sumSq += v * v;
+      }
+
+      // 专业黑胶母带峰值归一化与轻度模拟饱和，头尾平滑淡入淡出
+      const normScale = peak > 0.002 ? Math.min(3.5, 0.88 / peak) : 1.0;
+      const fadeInN = Math.floor(0.05 * sampleRate);
+      const fadeOutN = Math.floor(0.85 * sampleRate);
+      for (let i = 0; i < totalSamples; i++) {
+        let env = 1.0;
+        if (i < fadeInN) env = i / fadeInN;
+        else if (i >= totalSamples - fadeOutN) env = (totalSamples - 1 - i) / fadeOutN;
+        mono[i] = Math.tanh(mono[i] * normScale * 1.05) * env * 0.92;
+      }
+
+      const ens = this.getEnsembleState();
+      const activeNames = STEM_KEYS
+        .filter((s) => ens.stems[s] && !ens.stems[s].muted)
+        .map((s) => ens.stems[s].shortName);
+
+      return {
+        pcm: mono,
+        sampleRate,
+        durationSec: targetDurationSec,
+        peak: Number(peak.toFixed(4)),
+        rms: Number(Math.sqrt(sumSq / Math.max(1, totalSamples)).toFixed(4)),
+        noteCount: scheduledNoteCount,
+        title: this.title || '视乐交响母带',
+        subtitle: this.subtitle || '',
+        bpm: Math.round(this.bpm || 120),
+        ensembleLabel: ens.label || '视乐真乐团',
+        castSummary: activeNames.join(' + ') || '静默母盘',
+        mixRatio: this.mixRatio,
+        mode: this.mode
+      };
+    }
+
     dispose() {
       this._teardownPlayback(true);
       if (this.ctx && typeof this.ctx.close === 'function') {
@@ -9165,7 +9321,6 @@
   SymphonyAudioEngine.computeWaveDFT = computeWaveDFT;
   SymphonyAudioEngine.detectPitchNSDF = detectPitchNSDF;
   SymphonyAudioEngine.transcribeAudioBufferToScore = transcribeAudioBufferToScore;
-  SymphonyAudioEngine.analyzeAndTrimCustomSample = analyzeAndTrimCustomSample;
   SymphonyAudioEngine.INSTRUMENT_CATALOG = INSTRUMENT_CATALOG;
   SymphonyAudioEngine.gmProgramToInstrumentId = gmProgramToInstrumentId;
   SymphonyAudioEngine.inferMidiEnsemble = inferMidiEnsemble;
@@ -9191,7 +9346,7 @@
  * 万物皆表单 2.0 · 原生控件交响厅
  * 破壁演出导演与内置曲谱师模块（3号选手担当）
  *
- * 零外部依赖 · 纯原生 ES2020 · 零 <canvas>
+ * 零外部依赖 · 纯原生 ES2020 · 零 Canvas
  * 浏览器挂载：window.SymphonyDirectorPack
  * Node 兼容：module.exports = SymphonyDirectorPack
  */
@@ -10315,233 +10470,63 @@
   }
 
   // -------------------------------------------------------------------------
-  // 曲目 4：huahai — 《花海 · 副歌纯伴奏》（原调 A 大调，76 BPM，66 拍 / 52.11s）
-  // 严格按权威原调副歌和弦编配：
-  // | Dsus2 E | A | Dsus2 E | A Em7 A7 | Dmaj7 C#7 | F#m7 B7/D# | Bm7 | E7sus4 E7 |
+  // 曲目 4：never_gonna — 《Never Gonna Give You Up》（原版 MIDI 118 BPM · 4,291 音符 · 209.54s）
+  // 源自 Never-Gonna-Give-You-Up-3.mid 裁剪前导留白并四声部精编（开场 9 连电子滚鼓 + 经典 Hook + 主唱 + 80s 和弦 + Funky 贝斯）
   // -------------------------------------------------------------------------
-  function buildHuahaiChorusScore() {
-    const b = createScoreBuilder({
-      id: 'huahai',
-      title: '花海 · 副歌纯伴奏 (A大调)',
-      subtitle: 'A 大调 · 76 BPM · | D E | A | D C#7 | F#m7 B7/D# | Bm7 E | 原调纯伴奏',
-      tag: '副歌伴奏',
-      bpm: 76,
-      totalBeats: 66, // 2 拍标志性 Em7→A7 引入 + 16 小节完整两遍副歌（52.11s）
+  function buildNeverGonnaScore() {
+    const STEM_NAMES = ['lead', 'chord', 'bass', 'drums'];
+    const PACKED = ',s,1c,3b;,6,1e,2r;d,s,1c,3b;,6,1e,2n;p,s,1b,3b;,6,1e,2r;d,s,19,3b;,6,1c,2n;d,s,19,3b;,6,1b,2r;c,s,17,3b;,6,19,2v;d,s,17,3b;,6,19,2v;d,s,15,3b;,6,17,2v;c,s,15,3b;d,1y,21,2c;,1s,1m,1x;,1s,1p,1t;,1s,1t,1x;,c,13,2q;,6,10,2r;,6,16,23;q,c,13,2q;,6,1a,2b;c,c,13,2u;d,6,12,2n;,6,13,27;,6,16,23;d,c,1c,2q;c,1y,23,2c;,36,1k,1x;,36,1o,1t;,36,1r,1x;,c,1a,2u;,6,16,27;d,6,16,27;d,c,18,2u;,6,10,2n;,6,16,27;p,c,18,2u;,6,1a,2b;q,1b,1w,2c;,6,12,2r;,6,13,23;,6,16,23;p,c,15,2u;,6,1a,2f;d,c,18,2q;c,1y,23,28;,1s,1k,1x;,1s,1o,1t;,1s,1r,1t;,c,15,2q;,6,10,2n;,6,16,23;q,c,15,2u;,6,1a,2b;d,c,15,2u;c,6,12,2n;,6,13,2b;,6,16,27;d,c,1c,2q;d,1y,25,2c;,36,1m,1t;,36,1p,1x;,36,1t,1x;,c,1a,2u;,6,1a,2b;p,6,10,2n;,6,16,23;q,c,1a,2u;,6,1a,2f;c,c,1a,2u;d,c,28,2c;,c,1a,2q;,6,12,2r;,6,13,27;,6,16,23;d,c,26,2c;,c,1c,2u;c,c,25,2c;,6,1a,2b;d,2b,21,2c;,c,1a,2u;d,1s,1m,1x;,1s,1p,1x;,1s,1t,1x;,c,13,2u;,6,10,2n;,6,16,23;p,c,13,2u;,6,1a,2b;d,c,13,2u;d,6,12,2r;,6,13,23;,6,16,23;c,c,1c,2u;d,1y,23,2c;,36,1k,1x;,36,1o,1t;,36,1r,1x;,c,1a,2u;,6,16,23;d,6,16,23;d,c,18,2u;,6,10,2r;,6,16,23;p,c,18,2u;,6,1a,2b;p,4s,1w,2c;,6,12,2r;,6,13,27;,6,16,27;q,c,18,2u;,6,1a,2b;d,c,18,2u;c,1s,1k,1x;,1s,1o,1x;,1s,1r,1x;,c,15,2u;,6,10,2r;,6,16,23;q,c,15,2u;,6,1a,2b;c,c,15,2u;d,6,12,2n;,6,13,27;,6,16,23;d,c,1c,2u;d,36,1m,1t;,36,1p,1t;,36,1t,1t;,c,1a,2u;,6,1a,2b;p,6,10,2r;,6,16,23;p,c,18,2u;,6,1a,2b;q,c,28,28;,8,1m,1t;,8,1y,25;,c,18,2u;,6,12,2n;,6,13,27;,6,16,23;d,c,26,2c;,8,1p,1p;,8,21,25;,c,18,2q;c,c,25,28;,8,1m,1p;,8,1y,29;,6,1a,2b;d,2b,21,2c;,8,1p,1t;,8,21,29;,c,1d,2u;d,1f,1m,1x;,1f,1p,1x;,1f,1t,1x;,4j,1w,19;,c,13,2u;,6,10,2n;,6,16,27;p,c,13,2u;,6,1a,2b;d,c,13,2u;c,6,12,2n;,6,13,27;,6,16,27;d,c,1c,2u;d,1y,23,28;,36,1k,1x;,36,1o,1x;,36,1r,1t;,c,1a,2u;,6,16,27;d,6,16,23;c,c,18,2u;,6,10,2n;,6,16,23;q,c,18,2q;,6,1a,2b;p,1b,1w,2c;,6,12,2n;,6,13,27;,6,16,27;d,c,1u,19;d,c,1t,15;,c,15,2u;,6,1a,2f;c,c,1r,19;,c,18,2u;d,1y,23,2c;,1f,1k,1t;,1f,1o,1t;,1f,1r,1x;,46,1t,19;,c,15,2u;,6,10,2r;,6,16,23;p,c,15,2u;,6,1a,2b;d,c,15,2u;d,6,12,2r;,6,13,27;,6,16,27;d,c,1c,2u;c,1y,25,28;,36,1m,1x;,36,1p,1x;,36,1t,1x;,c,1a,2u;,6,1a,2b;q,6,10,2n;,6,16,23;p,c,1a,2u;,6,1a,2b;d,c,1a,2u;d,c,28,2c;,c,1a,2u;,6,12,2r;,6,13,23;,6,16,23;c,c,26,28;,c,1c,2u;d,c,25,2c;,6,1a,2b;d,2b,21,28;,c,1a,2u;c,1f,1m,1t;,1f,1p,1x;,1f,1t,1t;,c,13,2u;,6,10,2n;,6,16,23;q,c,13,2u;,6,1a,2b;d,c,13,2u;c,6,12,2r;,6,13,23;,6,16,23;d,c,1c,2q;d,1y,23,28;,36,1k,1x;,36,1o,1x;,36,1r,1x;,c,1a,2u;,6,16,23;c,6,16,27;d,c,18,2u;,6,10,2r;,6,16,27;q,c,18,2u;,6,1a,2f;p,5u,1w,2c;,6,12,2r;,6,13,27;,6,16,27;p,c,18,2u;,6,1a,2b;d,c,18,2u;d,c,15,2u;,6,10,2r;,6,16,27;p,d,1m,1x;,d,1p,1x;,d,1t,1x;,c,15,2u;,6,1a,2f;d,c,15,2u;d,3w,1m,1x;,3w,1p,1x;,3w,1t,1t;,6,12,2r;,6,13,23;,6,16,27;c,c,1c,2q;d,c,1a,2u;,6,1a,2b;p,6,10,2n;,6,13,23;,6,16,27;,6,19,23;d,6,13,27;,6,19,23;d,8,21,1p;,8,2d,21;,c,18,2u;,6,17,23;,6,1a,2b;d,8,21,1p;,8,2d,21;,6,17,27;c,8,21,1p;,8,2d,1x;,c,18,2u;,6,12,2n;,6,13,23;,6,16,27;,6,19,27;d,8,21,1p;,8,2d,21;,c,18,2u;,6,13,23;,6,19,23;d,6,17,27;,6,1a,2b;c,8,21,1p;,8,2d,21;,c,1d,2u;,6,17,23;d,4y,1i,1x;,4y,1m,1x;,4y,1p,1t;,4y,1t,1x;,c,1a,2u;,6,10,2r;,6,16,27;q,c,21,38;,c,1a,2q;,6,1a,2b;c,c,1a,2u;d,n,21,38;,6,12,2n;,6,13,27;,6,16,23;d,c,1d,2u;c,n,1y,38;,c,1c,2u;,6,16,27;d,6,16,23;d,n,21,34;,p,18,2u;,6,10,2r;,6,16,27;p,z,23,34;,c,1a,2u;,6,1a,2b;q,6,12,2n;,6,13,23;,6,16,27;p,c,15,2u;,6,1a,2b;d,c,18,2u;d,4y,1k,1t;,4y,1o,1x;,4y,1r,1x;,c,1a,2q;,6,10,2n;,6,16,27;p,n,20,38;,c,18,2u;,6,1a,2b;d,c,1a,2q;c,n,1y,34;,6,12,2r;,6,13,23;,6,16,27;d,c,1d,2u;d,z,20,34;,c,1c,2u;,6,1a,2b;p,6,10,2r;,6,16,23;d,c,1y,34;d,z,1w,38;,6,1a,2f;p,6,12,2r;,6,13,27;,6,16,27;q,c,15,2u;,6,1a,2f;c,c,18,2u;d,4y,1i,1x;,4y,1m,1x;,4y,1p,1x;,4y,1t,1x;,c,1a,2u;,6,10,2n;,6,16,27;p,c,1y,34;,c,1a,2u;,6,1a,2b;d,c,1a,2u;d,n,1y,38;,6,12,2r;,6,13,27;,6,16,23;d,c,1d,2u;c,n,20,38;,c,1c,2u;,6,16,23;d,6,16,27;d,n,21,34;,p,18,2u;,6,10,2r;,6,16,27;p,n,1y,38;,c,1a,2u;,6,1a,2b;p,6,12,2r;,6,13,2b;,6,16,27;q,n,1w,38;,c,1a,2u;,6,1a,2f;d,c,1a,2u;c,z,28,34;,1s,1m,1x;,1s,1p,1t;,1s,1t,1t;,1s,1w,1t;,c,13,2u;,6,10,2n;,6,16,23;q,c,13,2q;,6,1a,2b;c,c,13,2u;d,n,28,38;,6,12,2n;,6,13,23;,6,16,23;d,c,13,2u;d,20,23,34;,2u,1k,1t;,2u,1o,1x;,2u,1r,1t;,c,18,2u;,6,1a,2b;p,6,10,2n;,6,16,27;p,c,18,2u;,6,1a,2b;d,c,18,2q;d,c,18,2u;,6,12,2r;,6,13,27;,6,16,27;p,c,15,2q;,6,1a,2b;d,c,18,2u;d,4y,1i,1x;,4y,1m,1t;,4y,1p,1x;,4y,1t,1t;,c,1a,2u;,6,10,2r;,6,16,27;p,c,1y,38;,c,1a,2u;,6,1a,2b;d,c,1a,2q;d,n,1y,38;,6,12,2r;,6,13,27;,6,16,23;c,c,1d,2u;d,n,20,34;,c,1c,2u;,6,16,27;d,6,16,27;c,n,21,34;,p,18,2u;,6,10,2r;,6,16,23;q,n,1y,38;,c,1a,2u;,6,1a,2b;p,n,21,38;,6,12,2n;,6,13,27;,6,16,23;q,n,23,34;,c,15,2u;,6,1a,2b;c,c,18,2u;d,4y,1k,1t;,4y,1o,1x;,4y,1r,1t;,c,1a,2q;,6,10,2n;,6,16,27;q,n,20,34;,c,18,2u;,6,1a,2b;c,c,1a,2u;d,n,1y,34;,6,12,2n;,6,13,27;,6,16,27;d,c,1d,2u;c,z,20,38;,c,1c,2u;,6,1a,2b;q,6,10,2r;,6,16,23;d,c,1y,38;c,z,1w,38;,6,1a,2b;q,6,12,2r;,6,13,27;,6,16,27;p,c,15,2u;,6,1a,2b;d,c,18,2u;c,5b,1i,1t;,5b,1m,1x;,5b,1p,1x;,5b,1t,1t;,5n,1w,1d;,5n,28,1p;,c,1a,2u;,6,10,2r;,6,16,27;q,c,1y,34;,c,1a,2u;,6,1a,2b;d,c,1a,2u;c,n,1y,38;,6,12,2n;,6,13,27;,6,16,27;d,c,1d,2q;d,n,20,34;,c,1c,2u;,6,16,23;c,6,16,23;d,n,21,38;,p,18,2u;,6,10,2r;,6,16,27;q,n,1y,38;,c,1a,2u;,6,1a,2b;p,n,1w,34;,6,12,2n;,6,13,23;,6,16,23;p,c,1a,2u;,6,1a,2b;d,c,1a,2u;d,c,23,38;,1s,1i,1x;,1s,1m,1x;,1s,1p,1x;,1s,1t,1x;,c,13,2u;,6,10,2n;,6,16,27;p,c,23,34;,p,1t,1d;,p,25,1l;,c,13,2q;,6,1a,2b;d,c,13,2u;d,n,23,38;,6,12,2n;,6,13,27;,6,16,23;c,c,13,2u;d,n,25,38;,36,1k,1t;,36,1o,1x;,36,1r,1x;,p,23,1p;,c,18,2u;,6,1a,2b;q,2d,23,34;,6,10,2n;,6,16,23;c,6,19,23;d,p,1p,1d;,p,21,1l;,c,18,2q;,6,17,2b;,6,1a,2b;d,c,18,2u;,6,17,27;c,c,18,2u;,6,12,2r;,6,13,23;,6,16,27;,6,17,23;q,5n,1m,1h;,5n,1y,1l;,c,15,2q;,6,1a,2b;d,c,18,2u;c,3f,21,38;,5b,1p,1t;,5b,1r,1x;,5b,1u,1x;,5b,1y,1x;,c,1a,2u;,6,10,2n;,6,16,23;q,c,1a,2u;,6,1a,2b;c,c,1a,2u;d,6,12,2r;,6,13,23;,6,16,27;d,c,1d,2q;d,c,1c,2u;,6,16,23;c,6,16,23;d,p,18,2u;,6,10,2r;,6,16,23;p,n,23,34;,c,1a,2u;,6,1a,2b;q,n,25,38;,6,12,2n;,6,13,23;,6,16,23;p,n,21,34;,c,15,2q;,6,1a,2b;d,c,18,2u;d,c,23,34;,5b,1o,1x;,5b,1r,1t;,5b,1t,1x;,5n,1w,1x;,c,1a,2u;,6,10,2r;,6,16,27;p,c,23,34;,c,18,2u;,6,1a,2b;d,c,1a,2q;c,n,23,38;,6,12,2n;,6,13,27;,6,16,27;d,c,1d,2u;d,n,25,34;,c,1c,2u;,6,1a,2b;p,n,23,34;,6,10,2n;,6,16,27;q,n,1w,34;,6,1a,2b;p,1b,1w,38;,6,12,2r;,6,13,23;,6,16,23;q,c,15,2u;,6,1a,2f;c,c,18,2u;d,5b,1p,1t;,5b,1r,1t;,5b,1u,1x;,5b,1y,1t;,c,1a,2u;,6,10,2n;,6,16,23;p,c,1a,2u;,6,1a,2b;d,c,1a,2u;d,6,12,2r;,6,13,2b;,6,16,27;d,c,1d,2q;c,c,1c,2u;,6,16,23;d,6,16,27;d,n,1y,34;,c,18,2u;,6,10,2r;,6,16,27;p,n,20,34;,c,1a,2u;,6,1a,2f;q,n,21,38;,6,12,2r;,6,13,27;,6,16,27;p,n,1y,38;,c,15,2u;,6,1a,2f;d,c,18,2u;c,p,1p,1x;,p,1r,1x;,p,1u,1t;,p,1y,1t;,c,1a,2u;,6,10,2n;,6,16,23;q,n,23,34;,c,18,2u;,6,1a,2b;d,d,1p,1x;,d,1r,1x;,d,1u,1t;,d,1y,1t;,c,1a,2u;c,n,25,34;,6,12,2n;,6,13,23;,6,16,27;d,c,1d,2q;d,1n,23,34;,36,1r,1x;,36,1w,1x;,36,20,1x;,c,1c,2u;,6,19,27;,6,1a,2b;c,6,19,23;d,6,10,2n;,6,13,27;,6,16,27;,6,19,23;d,6,13,27;,6,19,23;d,8,1k,1l;,8,1w,1l;,8,28,21;,6,17,27;,6,1a,2b;c,8,1k,1l;,8,1w,25;,8,28,25;,6,17,27;d,c,1w,34;,6,12,2r;,6,13,27;,6,16,27;,6,19,23;d,c,1y,34;,6,13,27;,6,19,27;c,c,21,34;,c,15,2u;,6,17,23;,6,1a,2b;d,c,1y,38;,c,18,2u;,6,17,27;d,z,25,34;,1s,1m,1x;,1s,1p,1x;,1s,1t,1t;,11,1w,1l;,11,21,1h;,1y,2d,1l;,c,13,2u;,6,10,2r;,6,16,27;p,c,13,2q;,6,1a,2f;d,c,13,2u;d,n,25,34;,o,1t,1l;,o,1w,1h;,o,21,1h;,6,12,2n;,6,13,23;,6,16,23;c,c,1c,2u;d,20,23,34;,36,1k,1x;,36,1o,1x;,36,1r,1x;,o,1w,1h;,o,20,1h;,1y,2f,1h;,c,1a,2u;,6,16,23;d,6,16,27;c,c,18,2u;,6,10,2r;,6,16,23;q,c,18,2u;,6,1a,2b;p,c,1w,38;,1b,28,2c;,6,12,2r;,6,13,27;,6,16,23;d,c,1y,34;d,c,21,34;,c,15,2q;,6,1a,2b;c,c,1y,38;,c,18,2u;d,z,23,38;,1f,1h,1x;,1f,1k,1t;,1f,1o,1x;,11,1r,1l;,11,1w,1l;,11,20,1h;,1y,2f,1h;,c,15,2u;,6,10,2n;,6,16,23;q,c,15,2u;,6,1a,2b;c,c,15,2u;d,n,23,34;,o,1r,1h;,o,1w,1h;,o,20,1l;,6,12,2r;,6,13,23;,6,16,27;d,c,1c,2u;c,z,21,34;,36,1m,1x;,36,1p,1x;,36,1t,1x;,o,1y,1h;,1y,2h,1l;,c,1a,2u;,6,1a,2f;q,6,10,2n;,6,16,23;d,c,20,34;c,n,1y,34;,c,1a,2q;,6,1a,2b;d,c,1a,2u;d,c,1w,34;,c,2k,1h;,c,1a,2u;,6,12,2r;,6,13,27;,6,16,23;c,c,1y,38;,c,2i,1l;,c,1c,2u;d,c,21,38;,c,2h,1h;,6,1a,2b;d,c,1y,38;,2b,2d,1h;,c,1a,2u;d,1b,21,34;,1s,1m,1x;,1s,1p,1x;,1s,1t,1t;,c,13,2u;,6,10,2r;,6,16,23;p,c,13,2u;,6,1a,2b;d,c,13,2u;c,n,23,34;,6,12,2n;,6,13,27;,6,16,23;d,c,1c,2q;d,z,20,34;,2u,1k,1x;,2u,1o,1x;,2u,1r,1x;,1y,2f,1h;,c,1a,2u;,6,16,27;d,6,16,23;c,c,18,2u;,6,10,2r;,6,16,27;d,c,1y,34;d,n,1w,34;,c,18,2q;,6,1a,2b;p,n,1w,34;,4s,28,2c;,6,12,2r;,6,13,23;,6,16,23;q,20,23,38;,c,18,2u;,6,1a,2b;c,c,18,2q;d,1f,1h,1t;,1f,1k,1t;,1f,1o,1x;,11,1r,1l;,11,1w,1l;,11,20,1l;,c,15,2u;,6,10,2n;,6,16,23;p,c,15,2q;,6,1a,2b;d,c,15,2u;d,2p,21,34;,35,1t,1l;,35,1y,1h;,35,21,1h;,6,12,2r;,6,13,23;,6,16,23;d,c,1c,2u;c,36,1m,1x;,36,1p,1t;,36,1t,1x;,c,1a,2u;,6,1a,2b;q,6,10,2r;,6,16,23;p,8,1k,1l;,8,1w,1p;,8,28,25;,c,18,2q;,6,1a,2b;d,8,1k,1l;,8,1w,1l;,8,28,21;c,c,1w,34;,c,2k,1h;,c,18,2u;,6,12,2r;,6,13,23;,6,16,27;d,c,1y,38;,c,2i,1h;,c,18,2u;d,c,21,38;,c,2h,1h;,6,1a,2f;d,c,1y,38;,2b,2d,1l;,c,1d,2u;c,z,25,34;,1s,1m,1t;,1s,1p,1t;,11,1r,1l;,1s,1t,1t;,11,1w,1l;,11,21,1h;,c,13,2u;,6,10,2r;,6,16,23;q,c,13,2q;,6,1a,2b;c,c,13,2u;d,n,25,38;,o,1r,1l;,o,1w,1l;,o,21,1h;,6,12,2r;,6,13,27;,6,16,27;d,c,1c,2u;d,20,23,34;,36,1k,1x;,36,1o,1t;,36,1r,1t;,23,1w,1h;,23,20,1h;,1y,2f,1h;,c,1a,2u;,6,16,27;c,6,16,23;d,c,18,2u;,6,10,2r;,6,16,23;p,c,18,2q;,6,1a,2b;q,c,1w,34;,1b,28,2c;,6,12,2r;,6,13,27;,6,16,27;d,c,1y,38;c,c,21,38;,c,15,2u;,6,1a,2b;d,c,1y,34;,c,18,2u;d,1b,28,34;,1f,1h,1x;,1f,1k,1x;,1f,1o,1t;,11,1w,1l;,11,20,1h;,11,23,1h;,1y,2f,1h;,c,15,2u;,6,10,2r;,6,16,23;p,c,15,2u;,6,1a,2b;d,c,15,2u;d,n,20,38;,o,1w,1l;,o,20,1h;,o,23,1h;,6,12,2n;,6,13,27;,6,16,23;c,c,1c,2u;d,z,21,38;,36,1m,1x;,36,1p,1x;,36,1t,1t;,11,1y,1h;,11,21,1h;,1y,2h,1h;,c,1a,2u;,6,1a,2b;p,6,10,2n;,6,16,27;d,c,20,38;,c,1r,1h;,c,1w,1h;,c,20,1l;d,n,1y,34;,o,1p,1h;,o,1t,1h;,o,1y,1h;,c,1a,2u;,6,1a,2f;d,c,1a,2u;c,c,1w,38;,c,2k,1h;,c,1a,2u;,6,12,2r;,6,13,27;,6,16,27;d,c,1y,38;,c,2i,1h;,c,1c,2u;d,c,21,34;,c,2h,1l;,6,1a,2b;c,c,1y,34;,2b,2d,1l;,c,1a,2u;d,1b,21,34;,1s,1m,1x;,1s,1p,1x;,1s,1t,1x;,c,13,2u;,6,10,2n;,6,16,23;q,c,13,2q;,6,1a,2b;c,c,13,2u;d,n,23,34;,6,12,2r;,6,13,23;,6,16,27;d,c,1c,2u;c,z,20,34;,36,1k,1t;,36,1o,1x;,36,1r,1x;,1y,2f,1l;,c,1a,2u;,6,16,23;d,6,16,27;d,c,18,2u;,6,10,2n;,6,16,23;d,c,1y,38;c,z,1w,34;,c,18,2u;,6,1a,2b;q,5u,28,2c;,6,12,2n;,6,13,23;,6,16,27;p,n,1w,34;,c,18,2u;,6,1a,2b;d,c,18,2u;c,1b,23,38;,d,1k,1x;,d,1o,1x;,d,1r,1t;,11,1w,1l;,11,20,1h;,c,15,2u;,6,10,2n;,6,16,27;q,c,15,2u;,6,1a,2f;d,c,15,2u;c,32,21,38;,3w,1m,1t;,3w,1p,1x;,3w,1t,1x;,2t,1w,1h;,2t,21,1h;,6,12,2r;,6,13,23;,6,16,23;d,c,1c,2u;d,c,1a,2u;,6,1a,2b;p,6,10,2n;,6,13,27;,6,16,23;,6,19,27;d,6,13,2b;,6,19,2b;d,8,21,1l;,8,2d,25;,c,18,2q;,6,17,23;,6,1a,2f;c,8,21,1l;,8,2d,21;,6,17,23;d,8,21,1l;,8,2d,25;,c,18,2u;,6,12,2n;,6,13,2b;,6,16,27;,6,19,27;d,8,21,1p;,8,2d,25;,c,18,2u;,6,13,23;,6,19,27;c,6,17,27;,6,1a,2b;d,8,21,1p;,8,2d,25;,c,1d,2u;,6,17,27;d,4y,1i,1x;,4y,1m,1t;,4y,1p,1t;,4y,1t,1x;,c,1a,2u;,6,10,2r;,6,16,27;p,c,1a,2q;,6,1a,2b;d,c,1a,2u;d,n,1y,34;,6,12,2r;,6,13,23;,6,16,23;c,c,1d,2u;d,n,20,34;,c,1c,2u;,6,16,27;d,6,16,23;d,c,21,34;,p,18,2u;,6,10,2r;,6,16,27;p,n,21,38;,c,1a,2u;,6,1a,2b;p,n,23,34;,6,12,2r;,6,13,27;,6,16,27;q,z,20,34;,c,15,2u;,6,1a,2b;d,c,18,2u;c,4y,1k,1x;,4y,1o,1x;,4y,1r,1x;,c,1a,2u;,6,10,2r;,6,16,23;d,c,1y,34;d,4h,1w,38;,c,18,2u;,6,1a,2f;c,c,1a,2q;d,6,12,2r;,6,13,23;,6,16,23;d,c,1d,2u;d,c,1c,2u;,6,1a,2b;p,6,10,2n;,6,16,23;p,6,1a,2b;q,6,12,2n;,6,13,27;,6,16,27;p,c,15,2u;,6,1a,2b;d,c,18,2q;d,4y,1i,1x;,4y,1m,1x;,4y,1p,1t;,4y,1t,1x;,c,1a,2u;,6,10,2r;,6,16,27;p,c,1y,38;,c,1a,2q;,6,1a,2b;d,c,1a,2u;c,n,1y,34;,6,12,2n;,6,13,27;,6,16,23;d,c,1d,2u;d,n,20,34;,c,1c,2u;,6,16,27;d,6,16,23;c,n,21,34;,p,18,2u;,6,10,2r;,6,16,23;q,n,1y,38;,c,1a,2u;,6,1a,2f;p,6,12,2n;,6,13,2b;,6,16,27;q,n,1w,38;,c,1a,2u;,6,1a,2b;c,c,1a,2u;d,z,28,38;,1s,1m,1x;,1s,1p,1t;,1s,1t,1t;,1s,1w,1x;,c,13,2u;,6,10,2n;,6,16,23;p,c,13,2q;,6,1a,2b;d,c,13,2q;d,n,28,34;,6,12,2r;,6,13,27;,6,16,27;d,c,13,2q;c,1b,23,38;,2u,1k,1t;,2u,1o,1x;,2u,1r,1x;,c,18,2u;,6,1a,2b;q,6,10,2n;,6,16,27;p,n,25,34;,c,18,2u;,6,1a,2f;d,c,18,2q;d,n,23,34;,c,18,2q;,6,12,2n;,6,13,27;,6,16,23;p,n,21,34;,c,15,2u;,6,1a,2b;d,c,18,2q;c,4y,1i,1x;,4y,1m,1t;,4y,1p,1t;,4y,1t,1x;,c,1a,2u;,6,10,2r;,6,16,27;q,c,1y,38;,c,1a,2u;,6,1a,2b;d,c,1a,2u;c,n,1y,38;,6,12,2r;,6,13,23;,6,16,27;d,c,1d,2u;d,n,20,34;,c,1c,2u;,6,16,23;c,6,16,27;d,n,21,34;,p,18,2u;,6,10,2r;,6,16,27;q,n,1y,34;,c,1a,2u;,6,1a,2b;p,n,21,34;,6,12,2n;,6,13,2b;,6,16,23;p,n,23,34;,c,15,2u;,6,1a,2b;d,c,18,2u;d,4y,1k,1t;,4y,1o,1t;,4y,1r,1t;,c,1a,2u;,6,10,2r;,6,16,23;p,n,20,34;,c,18,2u;,6,1a,2b;d,c,1a,2u;d,n,1y,34;,6,12,2n;,6,13,23;,6,16,27;c,c,1d,2u;d,1b,20,34;,c,1c,2u;,6,1a,2f;p,6,10,2r;,6,16,27;d,c,1y,38;d,20,1w,38;,6,1a,2b;p,6,12,2n;,6,13,27;,6,16,27;q,c,15,2u;,6,1a,2b;c,c,18,2q;d,5b,1i,1x;,5b,1m,1x;,5b,1p,1x;,5b,1t,1x;,5n,1w,1d;,5n,28,1l;,c,1a,2u;,6,10,2n;,6,16,27;q,c,1y,34;,c,1a,2u;,6,1a,2b;c,c,1a,2q;d,n,1y,38;,6,12,2n;,6,13,27;,6,16,23;d,c,1d,2u;c,n,20,34;,c,1c,2u;,6,16,23;d,6,16,23;d,n,21,34;,p,18,2u;,6,10,2r;,6,16,27;p,n,1y,38;,c,1a,2u;,6,1a,2b;q,n,1w,34;,6,12,2r;,6,13,23;,6,16,27;p,c,1a,2u;,6,1a,2b;d,c,1a,2u;d,n,23,38;,1s,1i,1t;,1s,1m,1t;,1s,1p,1x;,1s,1t,1x;,c,13,2u;,6,10,2n;,6,16,27;p,c,23,34;,p,1t,1d;,p,25,1p;,c,13,2u;,6,1a,2b;d,c,13,2u;c,n,23,38;,6,12,2r;,6,13,27;,6,16,27;d,c,13,2u;d,n,25,34;,36,1k,1x;,36,1o,1t;,36,1r,1t;,p,23,1l;,c,18,2u;,6,1a,2b;p,2d,23,34;,6,10,2r;,6,16,23;d,6,19,27;d,p,1p,1d;,p,21,1l;,c,18,2u;,6,17,27;,6,1a,2b;c,c,18,2u;,6,17,2b;d,c,18,2u;,6,12,2r;,6,13,23;,6,16,23;,6,17,23;q,5n,1m,1d;,5n,1y,1l;,c,15,2u;,6,1a,2f;c,c,18,2u;d,3f,21,38;,5b,1p,1x;,5b,1r,1t;,5b,1u,1x;,5b,1y,1x;,c,1a,2u;,6,10,2r;,6,16,23;p,c,1a,2u;,6,1a,2b;d,c,1a,2u;d,6,12,2r;,6,13,27;,6,16,23;c,c,1d,2u;d,c,1c,2u;,6,16,23;d,6,16,27;d,p,18,2u;,6,10,2r;,6,16,23;p,n,23,38;,c,1a,2u;,6,1a,2f;p,n,25,38;,6,12,2r;,6,13,2b;,6,16,23;q,n,21,34;,c,15,2u;,6,1a,2b;d,c,18,2u;c,c,23,34;,5b,1o,1x;,5b,1r,1x;,5b,1t,1x;,5b,1w,1x;,c,1a,2u;,6,10,2n;,6,16,27;q,c,23,38;,c,18,2u;,6,1a,2b;c,c,1a,2u;d,n,23,38;,6,12,2n;,6,13,27;,6,16,27;d,c,1d,2u;d,n,25,38;,c,1c,2u;,6,1a,2b;p,n,23,34;,6,10,2r;,6,16,23;p,n,1w,34;,6,1a,2b;q,1b,1w,34;,6,12,2n;,6,13,2b;,6,16,27;p,c,15,2u;,6,1a,2b;d,c,18,2u;d,5b,1p,1x;,5b,1r,1t;,5b,1u,1x;,5b,1y,1x;,c,1a,2u;,6,10,2n;,6,16,23;p,c,1a,2q;,6,1a,2f;d,c,1a,2u;d,6,12,2n;,6,13,27;,6,16,23;c,c,1d,2u;d,c,1c,2u;,6,16,27;d,6,16,27;c,n,1y,34;,c,18,2u;,6,10,2r;,6,16,23;q,n,20,38;,c,1a,2u;,6,1a,2b;p,n,21,34;,6,12,2n;,6,13,23;,6,16,27;q,n,1y,34;,c,15,2u;,6,1a,2b;c,c,18,2u;d,p,1p,1x;,p,1r,1x;,p,1u,1t;,p,1y,1x;,c,1a,2u;,6,10,2n;,6,16,27;q,n,23,38;,c,18,2u;,6,1a,2b;c,d,1p,1t;,d,1r,1x;,d,1u,1t;,d,1y,1x;,c,1a,2q;d,n,25,38;,6,12,2r;,6,13,23;,6,16,27;d,c,1d,2u;c,1n,23,38;,36,1r,1x;,36,1w,1x;,36,20,1t;,c,1c,2u;,6,19,23;,6,1a,2b;d,6,19,23;d,6,10,2r;,6,13,27;,6,16,27;,6,19,27;c,6,13,23;,6,19,2b;d,8,1k,1l;,8,1w,1l;,8,28,21;,6,17,2b;,6,1a,2b;d,8,1k,1p;,8,1w,25;,8,28,21;,6,17,27;d,c,1w,38;,6,12,2n;,6,13,27;,6,16,27;,6,19,2b;c,c,1y,38;,6,13,27;,6,19,23;d,c,21,34;,c,15,2u;,6,17,27;,6,1a,2b;d,c,1y,38;,c,18,2q;,6,17,27;c,z,25,38;,1s,1m,1x;,1s,1p,1x;,1s,1t,1x;,11,1w,1h;,11,21,1h;,1y,2d,1h;,c,13,2u;,6,10,2n;,6,16,27;q,c,13,2u;,6,1a,2b;d,c,13,2u;c,n,25,34;,o,1t,1h;,o,1w,1l;,o,21,1l;,6,12,2r;,6,13,23;,6,16,27;d,c,1c,2u;d,20,23,34;,36,1k,1x;,36,1o,1x;,36,1r,1x;,o,1w,1h;,o,20,1h;,1y,2f,1l;,c,1a,2u;,6,16,27;c,6,16,27;d,c,18,2u;,6,10,2r;,6,16,23;q,c,18,2q;,6,1a,2b;p,c,1w,34;,1b,28,2c;,6,12,2r;,6,13,23;,6,16,27;d,c,1y,38;c,c,21,34;,c,15,2u;,6,1a,2b;d,c,1y,38;,c,18,2u;d,z,23,38;,1s,1h,1x;,1s,1k,1t;,1s,1o,1x;,11,1r,1l;,11,1w,1h;,11,20,1h;,1y,2f,1l;,c,15,2u;,6,10,2n;,6,16,27;p,c,15,2q;,6,1a,2b;d,c,15,2u;d,n,23,38;,o,1r,1l;,o,1w,1h;,o,20,1l;,6,12,2n;,6,13,27;,6,16,27;c,c,1c,2u;d,z,21,38;,36,1m,1t;,36,1p,1x;,36,1t,1x;,o,1y,1h;,1y,2h,1h;,c,1a,2u;,6,1a,2b;q,6,10,2n;,6,16,23;c,c,20,34;d,n,1y,38;,c,1a,2u;,6,1a,2b;d,c,1a,2q;c,c,1w,38;,c,2k,1h;,c,1a,2u;,6,12,2n;,6,13,23;,6,16,23;d,c,1y,38;,c,2i,1h;,c,1c,2u;d,c,21,34;,c,2h,1h;,6,1a,2f;d,c,1y,38;,2b,2d,1h;,c,1a,2u;c,1b,21,38;,1s,1m,1x;,1s,1p,1t;,1s,1t,1t;,c,13,2u;,6,10,2r;,6,16,27;q,c,13,2u;,6,1a,2b;c,c,13,2q;d,n,23,34;,6,12,2r;,6,13,23;,6,16,27;d,c,1c,2q;d,z,20,38;,36,1k,1x;,36,1o,1x;,36,1r,1x;,1y,2f,1h;,c,1a,2u;,6,16,23;c,6,16,27;d,c,18,2u;,6,10,2r;,6,16,27;d,c,1y,34;c,n,1w,34;,c,18,2u;,6,1a,2b;q,n,1w,38;,4s,28,2c;,6,12,2r;,6,13,27;,6,16,27;p,20,23,34;,c,18,2u;,6,1a,2b;d,c,18,2u;d,1s,1h,1x;,1s,1k,1x;,1s,1o,1x;,11,1r,1l;,11,1w,1h;,11,20,1h;,c,15,2u;,6,10,2r;,6,16,27;p,c,15,2u;,6,1a,2b;d,c,15,2u;c,2p,21,38;,35,1t,1h;,35,1y,1h;,35,21,1h;,6,12,2n;,6,13,23;,6,16,23;d,c,1c,2u;d,36,1m,1x;,36,1p,1x;,36,1t,1t;,c,1a,2u;,6,1a,2b;p,6,10,2r;,6,16,27;q,8,1k,1l;,8,1w,1l;,8,28,21;,c,18,2u;,6,1a,2f;c,8,1k,1l;,8,1w,1l;,8,28,25;d,c,1w,38;,c,2k,1h;,c,18,2u;,6,12,2n;,6,13,23;,6,16,23;d,c,1y,34;,c,2i,1h;,c,18,2u;d,c,21,38;,c,2h,1h;,6,1a,2b;c,c,1y,34;,2b,2d,1h;,c,1d,2u;d,z,25,34;,1s,1m,1x;,1s,1p,1t;,11,1r,1h;,1s,1t,1x;,11,1w,1h;,11,21,1h;,c,13,2q;,6,10,2n;,6,16,27;p,c,13,2u;,6,1a,2f;d,c,13,2u;d,n,25,38;,o,1r,1l;,o,1w,1l;,o,21,1h;,6,12,2r;,6,13,27;,6,16,23;d,c,1c,2u;c,20,23,38;,36,1k,1t;,36,1o,1t;,36,1r,1x;,23,1w,1h;,23,20,1l;,1y,2f,1h;,c,1a,2q;,6,16,23;d,6,16,27;d,c,18,2q;,6,10,2r;,6,16,23;p,c,18,2u;,6,1a,2b;q,c,1w,38;,1b,28,28;,6,12,2r;,6,13,27;,6,16,27;c,c,1y,34;d,c,21,34;,c,15,2u;,6,1a,2b;d,c,1y,34;,c,18,2q;c,1b,28,34;,1s,1h,1t;,1s,1k,1t;,1s,1o,1t;,11,1w,1h;,11,20,1l;,11,23,1l;,1y,2f,1h;,c,15,2q;,6,10,2r;,6,16,27;q,c,15,2u;,6,1a,2b;d,c,15,2u;c,n,20,34;,o,1w,1h;,o,20,1h;,o,23,1l;,6,12,2n;,6,13,27;,6,16,27;d,c,1c,2q;d,z,21,38;,36,1m,1t;,36,1p,1x;,36,1t,1x;,11,1y,1l;,11,21,1h;,1y,2h,1h;,c,1a,2u;,6,1a,2b;p,6,10,2n;,6,16,23;d,c,20,34;,c,1r,1h;,c,1w,1l;,c,20,1h;d,n,1y,38;,o,1p,1h;,o,1t,1h;,o,1y,1h;,c,1a,2u;,6,1a,2b;c,c,1a,2u;d,c,1w,34;,c,2k,1h;,c,1a,2q;,6,12,2n;,6,13,27;,6,16,27;d,c,1y,38;,c,2i,1h;,c,1c,2u;c,c,21,34;,c,2h,1h;,6,1a,2b;d,c,1y,38;,2b,2d,1h;,c,1a,2q;d,1b,21,38;,1s,1m,1x;,1s,1p,1x;,1s,1t,1x;,c,13,2u;,6,10,2n;,6,16,27;p,c,13,2u;,6,1a,2b;d,c,13,2q;d,n,23,38;,6,12,2r;,6,13,27;,6,16,23;c,c,1c,2u;d,z,20,38;,36,1k,1x;,36,1o,1t;,36,1r,1t;,1y,2f,1h;,c,1a,2u;,6,16,23;d,6,16,27;c,c,18,2u;,6,10,2n;,6,16,23;d,c,1y,38;d,z,1w,34;,c,18,2u;,6,1a,2f;p,5u,28,2c;,6,12,2r;,6,13,27;,6,16,23;q,n,1w,34;,c,18,2u;,6,1a,2b;c,c,18,2u;d,1b,23,34;,p,1k,1x;,p,1o,1x;,p,1r,1t;,11,1w,1l;,11,20,1l;,c,15,2u;,6,10,2r;,6,16,27;q,c,15,2u;,6,1a,2b;c,c,15,2u;d,32,21,38;,3w,1m,1t;,3w,1p,1x;,3w,1t,1x;,2t,1w,1l;,2t,21,1h;,6,12,2r;,6,13,27;,6,16,23;d,c,1c,2u;c,c,1a,2u;,6,1a,2b;q,6,10,2r;,6,16,23;,6,19,27;d,6,19,2b;c,8,21,1p;,8,2d,21;,c,18,2u;,6,17,2b;,6,1a,2b;d,8,21,1l;,8,2d,25;,6,17,27;d,c,1w,38;,8,21,1l;,8,2d,25;,c,18,2u;,6,12,2r;,6,13,27;,6,16,27;,6,19,27;c,c,1y,38;,8,21,1l;,8,2d,21;,c,18,2u;,6,19,27;d,c,21,34;,6,17,2b;,6,1a,2f;d,c,1y,34;,8,21,1l;,8,2d,21;,c,1d,2u;,6,17,2b;d,z,25,34;,1s,1m,1x;,1s,1p,1x;,1s,1t,1x;,11,1w,1h;,11,21,1h;,1y,2d,1h;,c,13,2u;,6,10,2n;,6,16,23;p,c,13,2q;,6,1a,2b;d,c,13,2u;c,n,25,38;,o,1t,1h;,o,1w,1h;,o,21,1h;,6,12,2r;,6,13,23;,6,16,27;d,c,1c,2u;d,20,23,34;,36,1k,1t;,36,1o,1t;,36,1r,1t;,o,1w,1h;,o,20,1l;,1y,2f,1h;,c,1a,2u;,6,16,27;d,6,16,23;c,c,18,2u;,6,10,2n;,6,16,23;q,c,18,2q;,6,1a,2b;p,c,1w,34;,1b,28,28;,6,12,2r;,6,13,27;,6,16,23;d,c,1y,34;d,c,21,34;,c,15,2u;,6,1a,2b;c,c,1y,38;,c,18,2u;d,z,23,38;,1s,1k,1t;,1s,1o,1t;,1s,1r,1x;,11,1w,1h;,11,20,1l;,1y,2f,1h;,c,15,2u;,6,10,2r;,6,16,23;p,c,15,2u;,6,1a,2f;d,c,15,2u;d,n,23,34;,o,1r,1l;,o,1w,1h;,o,20,1h;,6,12,2n;,6,13,2b;,6,16,27;c,c,1c,2u;d,z,21,38;,36,1m,1x;,36,1p,1x;,36,1t,1t;,o,1y,1l;,1y,2h,1h;,c,1a,2u;,6,1a,2b;q,6,10,2r;,6,16,27;c,c,20,38;d,n,1y,34;,c,1a,2u;,6,1a,2b;d,c,1a,2u;c,c,1w,34;,c,2k,1h;,c,1a,2u;,6,12,2n;,6,13,23;,6,16,23;d,c,1y,38;,c,2i,1h;,c,1c,2q;d,c,21,38;,c,2h,1h;,6,1a,2f;d,c,1y,34;,2b,2d,1h;,c,1a,2q;c,1b,21,34;,1s,1m,1t;,1s,1p,1x;,1s,1t,1x;,c,13,2u;,6,10,2n;,6,16,27;q,c,13,2u;,6,1a,2b;c,c,13,2u;d,n,23,38;,6,12,2r;,6,13,27;,6,16,27;d,c,1c,2q;d,z,20,34;,36,1k,1x;,36,1o,1t;,36,1r,1x;,1y,2f,1h;,c,1a,2u;,6,16,23;c,6,16,27;d,c,18,2u;,6,10,2n;,6,16,23;d,c,1y,38;c,c,1w,38;,c,18,2u;,6,1a,2b;q,n,1w,38;,4s,28,2c;,6,12,2r;,6,13,2b;,6,16,23;p,20,23,34;,c,18,2u;,6,1a,2f;d,c,18,2q;d,1s,1k,1x;,1s,1o,1x;,1s,1r,1t;,11,1w,1l;,11,20,1h;,c,15,2u;,6,10,2r;,6,16,23;p,c,15,2u;,6,1a,2b;d,c,15,2u;d,2d,21,38;,35,1t,1h;,35,1y,1h;,35,21,1h;,6,12,2r;,6,13,23;,6,16,27;c,c,1c,2u;d,36,1m,1t;,36,1p,1x;,36,1t,1x;,c,1a,2u;,6,1a,2b;p,6,10,2n;,6,16,23;q,8,1k,1l;,8,1w,1l;,8,28,21;,c,18,2u;,6,1a,2b;d,8,1k,1l;,8,1w,1l;,8,28,21;c,c,1w,38;,c,2k,1l;,c,18,2q;,6,12,2n;,6,13,23;,6,16,23;d,c,1y,34;,c,2i,1h;,c,18,2u;d,c,21,38;,c,2h,1h;,6,1a,2b;c,c,1y,34;,2b,2d,1h;,c,1d,2u;d,z,25,34;,1s,1m,1x;,1s,1p,1t;,11,1r,1h;,1s,1t,1x;,11,1w,1l;,11,21,1h;,c,13,2u;,6,10,2n;,6,16,23;q,c,13,2u;,6,1a,2f;c,c,13,2q;d,n,25,34;,o,1r,1h;,o,1w,1h;,o,21,1h;,6,12,2r;,6,13,23;,6,16,23;d,c,1c,2u;c,20,23,34;,36,1k,1t;,36,1o,1x;,36,1r,1t;,23,1w,1l;,23,20,1h;,1y,2f,1h;,c,1a,2q;,6,16,23;d,6,16,27;d,c,18,2u;,6,10,2r;,6,16,27;p,c,18,2u;,6,1a,2b;q,c,1w,34;,1b,28,28;,6,12,2n;,6,13,2b;,6,16,27;c,c,1y,38;d,c,21,34;,c,15,2u;,6,1a,2b;d,c,1y,34;,c,18,2u;c,1b,28,34;,1s,1k,1x;,1s,1o,1t;,1s,1r,1x;,11,1w,1l;,11,20,1h;,11,23,1l;,1y,2f,1h;,c,15,2u;,6,10,2n;,6,16,27;q,c,15,2u;,6,1a,2b;d,c,15,2q;c,n,20,38;,o,1w,1l;,o,20,1h;,o,23,1h;,6,12,2n;,6,13,2b;,6,16,23;d,c,1c,2u;d,z,21,38;,36,1m,1x;,36,1p,1x;,36,1t,1x;,11,1y,1l;,11,21,1h;,1y,2h,1h;,c,1a,2u;,6,1a,2b;p,6,10,2r;,6,16,27;d,c,20,38;,c,1r,1h;,c,1w,1h;,c,20,1h;d,n,1y,38;,o,1p,1l;,o,1t,1h;,o,1y,1l;,c,1a,2u;,6,1a,2b;c,c,1a,2u;d,c,1w,38;,c,2k,1h;,c,1a,2q;,6,12,2r;,6,13,27;,6,16,23;d,c,1y,34;,c,2i,1h;,c,1c,2u;c,c,21,34;,c,2h,1l;,6,1a,2b;d,c,1y,38;,2b,2d,1h;,c,1a,2q;d,1b,21,34;,1s,1m,1t;,1s,1p,1x;,1s,1t,1x;,c,13,2u;,6,10,2n;,6,16,23;p,c,13,2u;,6,1a,2b;d,c,13,2u;d,n,23,34;,6,12,2r;,6,13,27;,6,16,27;c,c,1c,2u;d,z,20,34;,36,1k,1x;,36,1o,1t;,36,1r,1x;,1y,2f,1h;,c,1a,2u;,6,16,27;d,6,16,27;d,c,18,2u;,6,10,2n;,6,16,27;c,c,1y,38;d,z,1w,38;,c,18,2u;,6,1a,2b;p,5u,28,2c;,6,12,2n;,6,13,27;,6,16,27;q,n,1w,34;,c,18,2u;,6,1a,2b;d,c,18,2u;c,n,23,38;,p,1k,1x;,p,1o,1x;,p,1r,1x;,11,1w,1h;,11,20,1h;,c,15,2u;,6,10,2r;,6,16,27;q,c,21,34;,c,15,2u;,6,19,27;,6,1a,2f;c,c,15,2q;d,32,21,34;,49,1m,1x;,49,1p,1x;,49,1t,1x;,2t,1w,1h;,2t,21,1h;,6,12,2n;,6,13,27;,6,16,23;d,c,1c,2u;d,c,1a,2u;,6,1a,2b;p,6,10,2r;,6,13,23;,6,16,23;d,6,13,23;c,8,21,1l;,8,2d,25;,c,18,2u;,6,1a,2f;d,8,21,1l;,8,2d,25;d,8,21,1p;,8,2d,21;,c,18,2q;,6,12,2r;,6,13,27;,6,16,27;c,8,21,1l;,8,2d,25;,c,18,2u;,6,13,27;d,6,19,27;,6,1a,2b;d,8,21,1l;,8,2d,21;,c,1d,2q;,6,19,23;d,m,1m,1d;,m,1p,1d;,m,1t,1d;,4k,1w,1l;,c,1f,2u;,6,10,2n;,6,16,23;p,c,1d,2q;,6,1a,2b;d,6,1m,1d;,6,1p,19;,6,1t,19;,c,1f,2q;c,6,12,2r;,6,13,23;,6,16,23;d,c,1i,2u;d,6,1m,19;,6,1p,1d;,6,1t,1d;,c,1h,2q;,6,16,27;d,6,16,23;c,m,1m,1d;,m,1p,19;,m,1t,1d;,p,1d,2q;,6,10,2r;,6,16,23;d,6,15,1q;d,6,15,1q;,c,1f,2u;,6,1a,2b;c,6,1m,1d;,6,1p,19;,6,1t,1d;,6,15,1q;d,6,18,1q;,6,12,2r;,6,13,27;,6,16,23;d,c,1u,1l;,6,1a,1q;d,6,1m,19;,6,1p,19;,c,1t,1l;,c,15,2u;,6,1a,2b;c,c,1r,1l;,c,18,2u;,6,1a,1q;d,o,1t,1l;,10,1w,19;,10,21,19;,c,1a,2u;,6,10,2r;,6,16,27;p,6,1m,19;,6,1p,1d;,6,1t,1d;,c,18,2q;,6,1a,2b;d,6,1m,1d;,6,1p,1d;,6,1t,1d;,10,1w,19;,10,21,15;,c,1a,2u;d,m,1m,1d;,m,1p,1d;,m,1t,1d;,6,12,2n;,6,13,27;,6,16,27;d,c,1d,2u;c,6,1k,1d;,6,1o,1d;,6,1r,19;,10,1w,19;,10,20,19;,c,1c,2q;,6,1a,2b;q,6,10,2r;,6,16,23;c,6,1a,1q;d,6,1a,1q;,6,1a,2b;d,6,1a,1u;d,6,1d,1q;,6,12,2r;,6,13,27;,6,16,23;c,6,1f,1q;d,c,1a,2u;,6,1a,2b;d,c,1d,2q;,6,1f,1q;c,m,1m,1d;,m,1p,1d;,m,1t,1d;,4k,1w,1h;,c,1f,2u;,6,10,2n;,6,16,27;q,c,1d,2u;,6,1a,2b;d,6,1m,1d;,6,1p,1d;,6,1t,1d;,c,1f,2u;c,6,12,2n;,6,13,27;,6,16,27;d,c,1i,2u;d,6,1m,1d;,6,1p,1d;,6,1t,1d;,c,1h,2u;,6,16,27;c,6,16,27;d,m,1m,1d;,m,1p,1d;,m,1t,1d;,p,1d,2u;,6,10,2n;,6,16,23;d,6,15,1q;d,6,15,1q;,c,1f,2u;,6,1a,2f;c,6,1m,19;,6,1p,1d;,6,1t,1d;,6,15,1q;d,6,18,1u;,6,12,2r;,6,13,23;,6,16,27;d,c,1u,1h;,6,1a,1q;c,6,1m,1d;,6,1p,1d;,c,1t,1h;,c,15,2u;,6,1a,2b;d,c,1r,1h;,c,18,2u;,6,1a,1q;d,o,1t,1l;,10,1w,19;,10,21,15;,c,1a,2u;,6,10,2n;,6,16,27;p,6,1m,19;,6,1p,1d;,6,1t,1d;,c,18,2u;,6,1a,2b;d,6,1m,1d;,6,1p,1d;,6,1t,1d;,10,1w,19;,10,21,19;,c,1a,2u;d,m,1m,19;,m,1p,1d;,m,1t,1d;,6,12,2r;,6,13,23;,6,16,27;c,c,1d,2u;d,6,1k,1d;,6,1o,1d;,6,1r,1d;,10,1w,19;,10,20,19;,c,1c,2u;,6,1a,2f;p,6,10,2r;,6,16,27;d,6,1a,1q;d,6,1a,1q;,6,1a,2b;d,6,1a,1q;c,6,1d,1u;,6,12,2n;,6,13,27;,6,16,27;d,6,1f,1q;d,c,1a,2u;,6,1a,2b;c,c,1d,2u;,6,1f,1q;d,m,1m,19;,m,1p,1d;,m,1t,1d;,4k,1w,1h;,c,1f,2u;,6,10,2r;,6,16,23;q,c,1w,38;,c,1d,2u;,6,1a,2f;c,c,1y,34;,6,1m,1d;,6,1p,1d;,6,1t,19;,c,1f,2u;d,c,21,38;,6,12,2n;,6,13,23;,6,16,23;d,c,1y,38;,c,1i,2u;c,c,25,34;,6,1m,1d;,6,1p,1d;,6,1t,1d;,c,1h,2u;,6,16,27;d,6,16,27;d,c,1w,34;,m,1m,1d;,m,1p,1d;,m,1t,1d;,p,1d,2u;,6,10,2n;,6,16,27;d,c,1y,34;,6,15,1q;c,c,21,38;,6,15,1q;,c,1f,2u;,6,1a,2b;d,c,1y,34;,6,1m,19;,6,1p,1d;,6,1t,1d;,6,15,1q;d,n,25,34;,6,18,1q;,6,12,2r;,6,13,27;,6,16,23;c,c,1u,1h;,6,1a,1q;d,6,1m,1d;,6,1p,1d;,c,1t,1h;,c,15,2u;,6,1a,2f;d,c,1r,1l;,c,18,2u;,6,1a,1q;d,o,1t,1h;,10,1w,19;,10,21,19;,c,1a,2u;,6,10,2n;,6,16,27;p,6,1m,1d;,6,1p,1d;,6,1t,1d;,c,18,2u;,6,1a,2b;d,6,1m,1d;,6,1p,1d;,6,1t,1d;,10,1w,19;,10,21,19;,c,1a,2u;c,m,1m,1d;,m,1p,1d;,m,1t,1d;,6,12,2r;,6,13,23;,6,16,27;d,c,1d,2u;d,6,1k,19;,6,1o,19;,6,1r,1d;,10,1w,19;,10,20,19;,c,1c,2q;,6,1a,2b;p,6,10,2n;,6,16,27;d,6,1a,1u;d,6,1a,1q;,6,1a,2b;c,6,1a,1q;d,6,1d,1u;,6,12,2n;,6,13,27;,6,16,23;d,6,1f,1u;c,c,1a,2u;,6,1a,2b;d,c,1d,2u;,6,1f,1q;d,m,1m,1d;,m,1p,1d;,m,1t,1d;,4k,1w,1l;,c,1f,2u;,6,10,2n;,6,16,23;p,c,1w,38;,c,1d,2q;,6,1a,2b;d,c,1y,38;,6,1m,1d;,6,1p,1d;,6,1t,1d;,c,1f,2u;d,c,21,38;,6,12,2n;,6,13,23;,6,16,23;c,c,1y,38;,c,1i,2u;d,c,25,38;,6,1m,1d;,6,1p,1d;,6,1t,19;,c,1h,2u;,6,16,27;d,6,16,27;d,c,1w,34;,m,1m,1d;,m,1p,1d;,m,1t,1d;,p,1d,2q;,6,10,2n;,6,16,27;c,c,1y,34;,6,15,1q;d,c,21,34;,6,15,1u;,c,1f,2u;,6,1a,2f;d,c,1y,38;,6,1m,1d;,6,1p,1d;,6,1t,1d;,6,15,1u;c,n,25,38;,6,18,1q;,6,12,2r;,6,13,27;,6,16,27;d,c,1u,1h;,6,1a,1q;d,6,1m,1d;,6,1p,1d;,c,1t,1l;,c,15,2u;,6,1a,2b;d,c,1r,1h;,c,18,2u;,6,1a,1q;c,o,1t,1h;,10,1w,19;,10,21,19;,c,1a,2u;,6,10,2r;,6,16,23;d,6,19,2b;d,6,1m,19;,6,1p,1d;,6,1t,1d;,c,18,2u;,6,1a,2f;c,6,1m,1d;,6,1p,1d;,6,1t,1d;,10,1w,19;,10,21,19;,c,1a,2u;d,m,1m,1d;,m,1p,1d;,m,1t,1d;,6,12,2n;,6,13,23;,6,16,27;,6,19,23;d,c,1d,2u;d,6,1k,1d;,6,1o,1d;,6,1r,1d;,10,1w,19;,10,20,19;,c,1c,2u;,6,1a,2b;p,6,10,2n;,6,13,27;,6,16,23;,6,19,27;d,6,1a,1u;,6,13,23;,6,19,23;c,6,1a,1q;,6,13,23;,6,17,23;,6,1a,2b;d,6,1a,1u;,6,13,27;,6,17,27;d,6,1d,1u;,6,12,2r;,6,13,23;,6,16,27;,6,19,23;d,6,1f,1q;,6,19,23;c,c,1a,2u;,6,17,27;,6,1a,2b;d,c,1d,2q;,6,17,27;d,6,10,2r;,6,16,23;p,n,21,38;,6,1a,2b;q,n,21,38;,6,12,2n;,6,13,23;,6,16,23;p,n,1y,34;,6,16,27;d,6,16,27;c,n,21,38;,6,10,2r;,6,16,23;q,1b,23,38;,6,1a,2b;p,6,12,2n;,6,13,27;,6,16,23;q,6,1a,2b;p,6,10,2r;,6,16,23;p,n,20,38;,6,1a,2b;q,n,1y,38;,6,12,2r;,6,13,23;,6,16,27;p,z,20,38;,6,1a,2b;q,6,10,2r;,6,16,27;c,c,1y,38;d,1n,1w,38;,6,1a,2b;q,6,12,2r;,6,13,27;,6,16,27;p,6,1a,2b;p,6,10,2r;,6,16,23;q,c,1y,34;,6,1a,2b;p,n,1y,34;,6,12,2r;,6,13,27;,6,16,27;q,n,20,38;,6,16,23;c,6,16,27;d,n,21,34;,6,10,2r;,6,16,27;q,n,1y,34;,6,1a,2b;p,1b,1w,38;,6,12,2n;,6,13,27;,6,16,27;p,6,1a,2b;q,1s,1i,x;,1s,1m,x;,1s,1p,x;,1s,1t,x;,6,10,2r;,6,16,23;p,c,28,38;,6,1a,2b;q,n,28,38;,6,12,2n;,6,13,23;,6,16,23;p,1b,23,38;,3j,1h,x;,3j,1k,x;,3j,1o,x;,3j,1r,x;,6,1a,2b;q,6,10,2r;,6,16,23;p,n,25,38;,6,1a,2b;p,n,23,34;,6,12,2r;,6,13,2b;,6,16,27;q,n,21,38;,6,1a,2b;p,6,10,2n;,6,16,27;q,n,21,34;,6,1a,2b;p,n,21,38;,6,12,2n;,6,13,23;,6,16,23;p,n,1y,34;,6,16,27;d,6,16,27;d,n,21,38;,6,10,2r;,6,16,27;p,n,1y,34;,6,1a,2b;q,n,21,38;,6,12,2n;,6,13,27;,6,16,27;p,n,23,34;,6,1a,2f;q,6,10,2n;,6,16,27;p,n,20,34;,6,1a,2b;p,n,1y,38;,6,12,2r;,6,13,2b;,6,16,27;q,z,20,38;,6,1a,2b;p,6,10,2r;,6,16,27;d,c,1y,38;d,1n,1w,38;,6,1a,2b;p,6,12,2r;,6,13,2b;,6,16,27;q,6,1a,2b;p,6,10,2n;,6,16,23;p,n,1y,38;,6,1a,2b;q,n,1y,38;,6,12,2r;,6,13,27;,6,16,27;p,n,20,34;,6,16,27;d,6,16,27;d,n,21,38;,6,10,2n;,6,16,27;p,n,1y,34;,6,1a,2b;q,1b,1w,38;,6,12,2n;,6,13,23;,6,16,27;p,6,1a,2b;p,1s,1i,x;,1s,1m,x;,1s,1p,x;,1s,1t,x;,6,10,2r;,6,16,27;q,n,23,34;,6,1a,2f;p,n,25,34;,6,12,2r;,6,13,23;,6,16,23;q,1b,25,34;,36,1h,x;,36,1k,x;,36,1o,x;,36,1r,x;,6,1a,2b;p,6,10,2r;,6,16,23;,6,19,23;d,6,19,27;c,1b,23,38;,6,17,2b;,6,1a,2b;d,6,17,27;d,6,12,2n;,6,13,27;,6,16,23;,6,19,27;d,6,19,27;c,6,17,27;,6,1a,2b;d,6,17,23;d,32,21,34;,5b,1p,1t;,5b,1r,1x;,5b,1u,1x;,5b,1y,1x;,5h,2a,1h;,c,1a,2u;,6,10,2r;,6,16,27;p,c,1a,2u;,6,1a,2b;d,c,1a,2u;d,6,12,2r;,6,13,23;,6,16,23;c,c,1d,2u;d,c,1c,2u;,6,16,23;d,6,16,27;c,p,18,2q;,6,10,2r;,6,16,23;q,n,23,38;,c,1a,2u;,6,1a,2f;p,n,25,38;,6,12,2r;,6,13,23;,6,16,23;q,n,21,38;,c,15,2q;,6,1a,2b;c,c,18,2u;d,n,23,38;,5b,1o,1x;,5b,1r,1x;,5b,1t,1x;,5b,1w,1x;,2n,2f,1h;,c,1a,2u;,6,10,2n;,6,16,27;q,m,23,38;,c,18,2u;,6,1a,2b;c,c,1a,2q;d,n,23,34;,6,12,2n;,6,13,27;,6,16,23;d,c,1d,2u;c,n,25,38;,c,1c,2u;,6,1a,2b;q,n,23,34;,2n,2h,1h;,6,10,2n;,6,16,23;p,n,1w,38;,6,1a,2b;q,2p,1w,38;,6,12,2n;,6,13,27;,6,16,27;p,c,15,2q;,6,1a,2b;d,c,18,2u;d,5b,1p,1x;,5b,1r,1x;,5b,1u,1x;,5b,1y,1t;,5h,2a,1h;,c,1a,2u;,6,10,2r;,6,16,27;p,c,1a,2q;,6,1a,2f;d,c,1a,2u;c,6,12,2n;,6,13,23;,6,16,27;d,c,1d,2u;d,c,1c,2u;,6,16,27;d,6,16,23;c,n,1y,38;,c,18,2u;,6,10,2n;,6,16,23;q,n,20,38;,c,1a,2u;,6,1a,2b;p,n,21,38;,6,12,2n;,6,13,27;,6,16,23;p,n,1y,38;,c,15,2u;,6,1a,2b;d,c,18,2u;d,d,1p,1x;,d,1r,1x;,d,1u,1x;,d,1y,1t;,c,1a,2u;,6,10,2n;,6,16,27;p,n,23,34;,c,18,2u;,6,1a,2f;d,d,1p,1x;,d,1r,1x;,d,1u,1t;,d,1y,1t;,c,1a,2q;d,n,25,38;,6,12,2n;,6,13,27;,6,16,27;c,c,1d,2u;,6,19,27;d,20,23,34;,36,1r,1x;,36,1w,1t;,36,20,1t;,c,1c,2u;,6,19,23;,6,1a,2b;q,6,10,2n;,6,13,2b;,6,16,27;c,6,13,27;,6,19,23;d,8,1k,1l;,8,1w,25;,8,28,25;,6,19,23;,6,1a,2b;d,8,1k,1l;,8,1w,1l;,8,28,25;c,c,1w,34;,6,12,2r;,6,13,27;,6,16,23;,6,19,23;d,c,1y,34;,6,13,23;,6,19,2b;d,c,21,34;,c,15,2u;,6,17,27;,6,1a,2b;d,c,1y,34;,c,18,2u;,6,17,27;c,z,25,34;,1s,1m,1t;,1s,1p,1x;,1s,1t,1t;,11,1w,1l;,11,21,1h;,1y,2d,1l;,c,13,2u;,6,10,2n;,6,16,23;q,c,13,2u;,6,1a,2b;c,c,13,2u;d,n,25,34;,o,1t,1l;,o,1w,1l;,o,21,1l;,6,12,2r;,6,13,27;,6,16,23;d,c,1c,2u;d,20,23,34;,36,1k,1t;,36,1o,1x;,36,1r,1x;,o,1w,1h;,o,20,1l;,1y,2f,1h;,c,1a,2u;,6,16,23;c,6,16,27;d,c,18,2u;,6,10,2n;,6,16,27;p,c,18,2u;,6,1a,2b;q,c,1w,34;,1b,28,28;,6,12,2n;,6,13,27;,6,16,27;d,c,1y,38;c,c,21,38;,c,15,2u;,6,1a,2b;d,c,1y,34;,c,18,2q;d,z,23,34;,1f,1h,1x;,1f,1k,1x;,1f,1o,1t;,11,1r,1h;,11,1w,1h;,11,20,1h;,1y,2f,1h;,c,15,2u;,6,10,2n;,6,16,23;p,c,15,2u;,6,1a,2b;d,c,15,2u;d,n,23,34;,o,1r,1h;,o,1w,1h;,o,20,1l;,6,12,2r;,6,13,23;,6,16,23;c,c,1c,2u;d,z,21,34;,36,1m,1t;,36,1p,1t;,36,1t,1t;,o,1y,1h;,1y,2h,1h;,c,1a,2u;,6,1a,2b;p,6,10,2n;,6,16,27;d,c,20,38;d,n,1y,34;,c,1a,2u;,6,1a,2b;d,c,1a,2u;c,c,1w,34;,c,2k,1h;,c,1a,2u;,6,12,2r;,6,13,2b;,6,16,23;d,c,1y,38;,c,2i,1h;,c,1c,2u;d,c,21,38;,c,2h,1l;,6,1a,2b;c,c,1y,38;,2b,2d,1h;,c,1a,2u;d,1b,21,38;,1s,1m,1t;,1s,1p,1t;,1s,1t,1x;,c,13,2u;,6,10,2n;,6,16,23;p,c,13,2u;,6,1a,2b;d,c,13,2u;d,n,23,34;,6,12,2r;,6,13,23;,6,16,27;d,c,1c,2u;c,z,20,34;,2u,1k,1t;,2u,1o,1x;,2u,1r,1t;,1y,2f,1h;,c,1a,2u;,6,16,23;d,6,16,27;d,c,18,2u;,6,10,2n;,6,16,23;c,c,1y,38;d,n,1w,34;,c,18,2u;,6,1a,2b;q,n,1w,34;,4s,28,2c;,6,12,2n;,6,13,27;,6,16,27;p,20,23,38;,c,18,2u;,6,1a,2b;d,c,18,2u;c,1f,1h,1x;,1f,1k,1x;,1f,1o,1x;,11,1r,1l;,11,1w,1l;,11,20,1h;,c,15,2u;,6,10,2n;,6,16,23;q,c,15,2u;,6,1a,2f;d,c,15,2u;c,2p,21,38;,35,1t,1l;,35,1y,1h;,35,21,1l;,6,12,2r;,6,13,27;,6,16,27;d,c,1c,2u;d,36,1m,1x;,36,1p,1x;,36,1t,1t;,c,1a,2q;,6,1a,2b;p,6,10,2n;,6,16,23;q,8,1k,1l;,8,1w,1l;,8,28,21;,c,18,2q;,6,1a,2b;c,8,1k,1l;,8,1w,1l;,8,28,25;d,c,1w,34;,c,2k,1h;,c,18,2q;,6,12,2n;,6,13,27;,6,16,27;d,c,1y,34;,c,2i,1l;,c,18,2u;c,c,21,34;,c,2h,1h;,6,1a,2b;d,c,1y,34;,2b,2d,1h;,c,1d,2u;d,z,25,38;,1s,1m,1x;,1s,1p,1x;,11,1r,1h;,1s,1t,1x;,11,1w,1h;,11,21,1l;,c,13,2u;,6,10,2r;,6,16,27;p,c,13,2u;,6,1a,2b;d,c,13,2u;d,n,25,38;,o,1r,1h;,o,1w,1l;,o,21,1h;,6,12,2n;,6,13,27;,6,16,27;c,c,1c,2u;d,20,23,38;,36,1k,1t;,36,1o,1t;,36,1r,1x;,23,1w,1l;,23,20,1l;,1y,2f,1l;,c,1a,2u;,6,16,23;d,6,16,23;d,c,18,2u;,6,10,2r;,6,16,27;p,c,18,2u;,6,1a,2b;p,c,1w,38;,1b,28,2c;,6,12,2n;,6,13,23;,6,16,27;d,c,1y,38;d,c,21,38;,c,15,2u;,6,1a,2b;d,c,1y,38;,c,18,2u;c,1b,28,38;,1f,1h,1t;,1f,1k,1x;,1f,1o,1x;,11,1w,1l;,11,20,1h;,11,23,1h;,1y,2f,1h;,c,15,2u;,6,10,2n;,6,16,23;q,c,15,2q;,6,1a,2b;c,c,15,2u;d,n,20,38;,o,1w,1h;,o,20,1h;,o,23,1h;,6,12,2r;,6,13,27;,6,16,27;d,c,1c,2u;c,z,21,34;,36,1m,1x;,36,1p,1t;,36,1t,1x;,11,1y,1h;,11,21,1h;,1y,2h,1h;,c,1a,2q;,6,1a,2b;q,6,10,2r;,6,16,23;d,c,20,34;,c,1r,1l;,c,1w,1h;,c,20,1h;c,n,1y,38;,o,1p,1l;,o,1t,1h;,o,1y,1h;,c,1a,2u;,6,1a,2b;d,c,1a,2u;d,c,1w,34;,c,2k,1l;,c,1a,2u;,6,12,2r;,6,13,27;,6,16,27;c,c,1y,34;,c,2i,1h;,c,1c,2u;d,c,21,38;,c,2h,1h;,6,1a,2b;d,c,1y,34;,2b,2d,1h;,c,1a,2u;d,1b,21,38;,1s,1m,1t;,1s,1p,1x;,1s,1t,1x;,c,13,2u;,6,10,2n;,6,16,27;p,c,13,2u;,6,1a,2b;d,c,13,2u;c,n,23,34;,6,12,2r;,6,13,27;,6,16,23;d,c,1c,2q;d,z,20,34;,36,1k,1x;,36,1o,1x;,36,1r,1x;,1y,2f,1h;,c,1a,2q;,6,16,23;d,6,16,27;c,c,18,2q;,6,10,2r;,6,16,23;d,c,1y,34;d,z,1w,38;,c,18,2u;,6,1a,2b;p,5u,28,2c;,6,12,2r;,6,13,27;,6,16,27;q,n,1w,34;,c,18,2u;,6,1a,2b;c,c,18,2u;d,1b,23,34;,d,1k,1t;,d,1o,1t;,d,1r,1t;,11,1w,1h;,11,20,1l;,c,15,2q;,6,10,2r;,6,16,23;p,c,15,2u;,6,1a,2b;d,c,15,2u;d,32,21,38;,3w,1m,1x;,3w,1p,1x;,3w,1t,1x;,2t,1w,1h;,2t,21,1h;,6,12,2n;,6,13,2b;,6,16,27;d,c,1c,2u;c,c,1a,2u;,6,1a,2b;q,6,10,2n;,6,16,27;,6,19,27;c,6,19,27;d,8,21,1l;,8,2d,21;,c,18,2u;,6,17,27;,6,1a,2b;d,8,21,1l;,8,2d,25;,6,17,27;d,c,1w,38;,8,21,1l;,8,2d,25;,c,18,2u;,6,12,2r;,6,13,27;,6,16,27;,6,19,27;c,c,1y,38;,8,21,1l;,8,2d,21;,c,18,2u;,6,19,27;d,c,21,34;,6,17,23;,6,1a,2f;d,c,1y,34;,8,21,1l;,8,2d,25;,c,1d,2u;,6,17,23;c,z,25,38;,1s,1m,1x;,1s,1p,1x;,1s,1t,1x;,11,1w,1h;,11,21,1l;,1y,2d,1h;,c,13,2u;,6,10,2r;,6,16,23;q,c,13,2u;,6,1a,2f;d,c,13,2u;c,n,25,34;,o,1t,1l;,o,1w,1h;,o,21,1h;,6,12,2n;,6,13,27;,6,16,27;d,c,1c,2u;d,20,23,38;,36,1k,1x;,36,1o,1t;,36,1r,1x;,o,1w,1h;,o,20,1h;,1y,2f,1h;,c,1a,2u;,6,16,27;c,6,16,27;d,c,18,2u;,6,10,2n;,6,16,27;p,c,18,2u;,6,1a,2b;q,c,1w,34;,1b,28,2c;,6,12,2n;,6,13,27;,6,16,27;d,c,1y,34;c,c,21,38;,c,15,2u;,6,1a,2f;d,c,1y,38;,c,18,2q;d,z,23,34;,1s,1k,1t;,1s,1o,1x;,1s,1r,1t;,11,1w,1l;,11,20,1h;,1y,2f,1h;,c,15,2u;,6,10,2r;,6,16,23;p,c,15,2u;,6,1a,2b;d,c,15,2u;d,n,23,34;,o,1r,1l;,o,1w,1l;,o,20,1h;,6,12,2n;,6,13,27;,6,16,23;c,c,1c,2u;d,z,21,34;,36,1m,1x;,36,1p,1x;,36,1t,1t;,o,1y,1l;,1y,2h,1l;,c,1a,2u;,6,1a,2b;p,6,10,2n;,6,16,23;d,c,20,38;d,n,1y,34;,c,1a,2u;,6,1a,2b;d,c,1a,2u;c,c,1w,34;,c,2k,1l;,c,1a,2u;,6,12,2r;,6,13,27;,6,16,23;d,c,1y,34;,c,2i,1h;,c,1c,2u;d,c,21,34;,c,2h,1h;,6,1a,2b;c,c,1y,38;,2b,2d,1l;,c,1a,2u;d,1b,21,38;,1s,1m,1x;,1s,1p,1x;,1s,1t,1x;,c,13,2u;,6,10,2n;,6,16,27;q,c,13,2u;,6,1a,2b;c,c,13,2u;d,n,23,34;,6,12,2n;,6,13,27;,6,16,27;d,c,1c,2u;c,z,20,38;,36,1k,1x;,36,1o,1x;,36,1r,1x;,1y,2f,1h;,c,1a,2u;,6,16,23;d,6,16,23;d,c,18,2u;,6,10,2r;,6,16,23;d,c,1y,34;c,c,1w,38;,c,18,2q;,6,1a,2f;q,n,1w,38;,4s,28,2c;,6,12,2n;,6,13,2b;,6,16,23;p,20,23,34;,c,18,2q;,6,1a,2b;d,c,18,2u;d,1s,1k,1x;,1s,1o,1t;,1s,1r,1x;,11,1w,1h;,11,20,1h;,c,15,2q;,6,10,2n;,6,16,23;p,c,15,2q;,6,1a,2b;d,c,15,2u;c,2d,21,38;,35,1t,1l;,35,1y,1l;,35,21,1h;,6,12,2r;,6,13,27;,6,16,23;d,c,1c,2u;d,36,1m,1t;,36,1p,1t;,36,1t,1x;,c,1a,2q;,6,1a,2f;p,6,10,2n;,6,16,23;q,8,1k,1l;,8,1w,1p;,8,28,21;,c,18,2u;,6,1a,2b;c,8,1k,1l;,8,1w,1l;,8,28,21;d,c,1w,34;,c,2k,1l;,c,18,2u;,6,12,2n;,6,13,23;,6,16,23;d,c,1y,38;,c,2i,1l;,c,18,2u;c,c,21,34;,c,2h,1h;,6,1a,2b;d,c,1y,34;,2b,2d,1h;,c,1d,2u;d,z,25,34;,1s,1m,1x;,1s,1p,1t;,11,1r,1h;,1s,1t,1x;,11,1w,1h;,11,21,1l;,c,13,2u;,6,10,2r;,6,16,27;p,c,13,2u;,6,1a,2b;d,c,13,2u;d,n,25,34;,o,1r,1l;,o,1w,1l;,o,21,1l;,6,12,2r;,6,13,23;,6,16,27;c,c,1c,2u;d,20,23,38;,36,1k,1x;,36,1o,1x;,36,1r,1x;,23,1w,1h;,23,20,1h;,1y,2f,1h;,c,1a,2u;,6,16,27;d,6,16,23;d,c,18,2u;,6,10,2n;,6,16,27;p,c,18,2u;,6,1a,2b;p,c,1w,38;,1b,28,2c;,6,12,2n;,6,13,23;,6,16,27;d,c,1y,38;d,c,21,38;,c,15,2u;,6,1a,2f;d,c,1y,38;,c,18,2u;c,1b,28,34;,1s,1k,1x;,1s,1o,1x;,1s,1r,1x;,11,1w,1l;,11,20,1h;,11,23,1h;,1y,2f,1h;,c,15,2u;,6,10,2n;,6,16,27;q,c,15,2u;,6,1a,2b;c,c,15,2u;d,n,20,34;,o,1w,1h;,o,20,1l;,o,23,1h;,6,12,2n;,6,13,27;,6,16,27;d,c,1c,2u;d,z,21,38;,36,1m,1t;,36,1p,1x;,36,1t,1x;,11,1y,1h;,11,21,1h;,1y,2h,1h;,c,1a,2q;,6,1a,2b;p,6,10,2n;,6,16,23;d,c,20,34;,c,1r,1h;,c,1w,1l;,c,20,1l;c,n,1y,38;,o,1p,1h;,o,1t,1h;,o,1y,1l;,c,1a,2u;,6,1a,2b;d,c,1a,2u;d,c,1w,34;,c,2k,1h;,c,1a,2u;,6,12,2n;,6,13,2b;,6,16,27;d,c,1y,38;,c,2i,1l;,c,1c,2u;c,c,21,38;,c,2h,1l;,6,1a,2b;d,c,1y,38;,2b,2d,1h;,c,1a,2u;d,1b,21,38;,1s,1m,1x;,1s,1p,1x;,1s,1t,1t;,c,13,2u;,6,10,2r;,6,16,23;p,c,13,2u;,6,1a,2b;d,c,13,2u;d,n,23,34;,6,12,2n;,6,13,23;,6,16,27;c,c,1c,2u;d,z,20,38;,36,1k,1x;,36,1o,1t;,36,1r,1x;,1y,2f,1h;,c,1a,2u;,6,16,27;d,6,16,23;c,c,18,2u;,6,10,2n;,6,16,27;d,c,1y,38;d,z,1w,34;,c,18,2u;,6,1a,2f;p,5u,28,2c;,6,12,2r;,6,13,27;,6,16,27;q,n,1w,34;,c,18,2u;,6,1a,2b;c,c,18,2u;d,n,23,38;,p,1k,1t;,p,1o,1t;,p,1r,1x;,11,1w,1l;,11,20,1l;,c,15,2q;,6,10,2n;,6,16,23;p,c,21,38;,c,15,2u;,6,1a,2b;d,c,15,2u;d,32,21,38;,3w,1m,1x;,3w,1p,1x;,3w,1t,1x;,2t,1w,1h;,2t,21,1l;,6,12,2r;,6,13,23;,6,16,27;d,c,1c,2u;c,c,1a,2u;,6,1a,2b;q,6,10,2r;,6,13,23;,6,16,23;c,6,13,27;d,8,21,1l;,8,2d,25;,c,18,2u;,6,1a,2b;d,8,21,1l;,8,2d,21;d,c,1w,38;,8,21,1l;,8,2d,25;,c,18,2u;,6,12,2n;,6,13,27;,6,16,27;,6,19,27;c,c,1y,38;,8,21,1l;,8,2d,21;,c,18,2u;,6,13,23;,6,19,27;d,c,21,38;,6,1a,2b;d,c,1y,34;,8,21,1l;,8,2d,21;,c,1d,2u;c,z,25,34;,1s,1m,1x;,1s,1p,1x;,1s,1t,1t;,11,1w,1l;,11,21,1h;,1y,2d,1l;,c,13,2u;,6,10,2r;,6,16,23;q,c,13,2u;,6,1a,2b;d,c,13,2u;c,n,25,34;,o,1t,1h;,o,1w,1h;,o,21,1h;,6,12,2n;,6,13,2b;,6,16,23;d,c,1c,2u;d,20,23,34;,36,1k,1x;,36,1o,1t;,36,1r,1x;,o,1w,1l;,o,20,1h;,1y,2f,1h;,c,1a,2u;,6,16,23;c,6,16,27;d,c,18,2u;,6,10,2r;,6,16,23;q,c,18,2u;,6,1a,2b;p,c,1w,34;,1b,28,2c;,6,12,2r;,6,13,2b;,6,16,23;d,c,1y,38;c,c,21,38;,c,15,2u;,6,1a,2b;d,c,1y,34;,c,18,2u;d,z,23,38;,1s,1k,1t;,1s,1o,1x;,1s,1r,1x;,11,1w,1h;,11,20,1h;,1y,2f,1h;,c,15,2u;,6,10,2r;,6,16,23;p,c,15,2u;,6,1a,2f;d,c,15,2u;d,n,23,34;,o,1r,1h;,o,1w,1l;,o,20,1h;,6,12,2n;,6,13,2b;,6,16,27;c,c,1c,2q;d,z,21,34;,36,1m,1t;,36,1p,1t;,36,1t,1t;,o,1y,1h;,1y,2h,1l;,c,1a,2u;,6,1a,2b;q,6,10,2n;,6,16,23;c,c,20,38;d,n,1y,34;,c,1a,2u;,6,1a,2b;d,c,1a,2u;c,c,1w,38;,c,2k,1h;,c,1a,2u;,6,12,2n;,6,13,23;,6,16,23;d,c,1y,34;,c,2i,1h;,c,1c,2u;d,c,21,38;,c,2h,1h;,6,1a,2b;c,c,1y,38;,2b,2d,1h;,c,1a,2u;d,1b,21,34;,1s,1m,1t;,1s,1p,1x;,1s,1t,1t;,c,13,2u;,6,10,2r;,6,16,27;q,c,13,2u;,6,1a,2b;c,c,13,2u;d,n,23,38;,6,12,2r;,6,13,27;,6,16,23;d,c,1c,2u;c,z,20,34;,36,1k,1x;,36,1o,1x;,36,1r,1x;,1y,2f,1h;,c,1a,2q;,6,16,27;d,6,16,27;d,c,18,2u;,6,10,2r;,6,16,27;d,c,1y,38;c,c,1w,38;,c,18,2u;,6,1a,2b;q,n,1w,38;,4s,28,28;,6,12,2n;,6,13,27;,6,16,27;p,20,23,38;,c,18,2q;,6,1a,2b;d,c,18,2u;d,1s,1k,1x;,1s,1o,1x;,1s,1r,1x;,11,1w,1h;,11,20,1h;,c,15,2q;,6,10,2r;,6,16,27;p,c,15,2q;,6,1a,2b;d,c,15,2q;c,2d,21,38;,35,1t,1l;,35,1y,1l;,35,21,1l;,6,12,2r;,6,13,27;,6,16,23;d,c,1c,2u;d,36,1m,1t;,36,1p,1x;,36,1t,1x;,c,1a,2q;,6,1a,2f;p,6,10,2n;,6,16,27;q,8,1k,1l;,8,1w,1l;,8,28,21;,c,18,2u;,6,1a,2b;c,8,1k,1l;,8,1w,1l;,8,28,25;d,c,1w,34;,c,2k,1l;,c,18,2u;,6,12,2r;,6,13,27;,6,16,27;d,c,1y,34;,c,2i,1h;,c,18,2q;d,c,21,34;,c,2h,1h;,6,1a,2b;c,c,1y,34;,2c,2d,1h;,c,1d,2q;d,z,25,34;,1s,1m,1x;,1s,1p,1x;,11,1r,1h;,1s,1t,1x;,11,1w,1l;,11,21,1h;,c,13,2u;,6,10,2n;,6,16,23;p,c,13,2u;,6,1a,2b;d,c,13,2u;d,n,25,34;,o,1r,1h;,o,1w,1h;,o,21,1h;,6,12,2r;,6,13,27;,6,16,27;d,c,1c,2u;c,20,23,38;,36,1k,1x;,36,1o,1t;,36,1r,1t;,23,1w,1h;,23,20,1h;,1y,2f,1h;,c,1a,2u;,6,16,23;d,6,16,23;d,c,18,2u;,6,10,2r;,6,16,23;p,c,18,2u;,6,1a,2b;q,c,1w,38;,1b,28,28;,6,12,2n;,6,13,27;,6,16,27;c,c,1y,38;d,c,21,38;,c,15,2u;,6,1a,2b;d,c,1y,34;,c,18,2u;c,1b,28,34;,1s,1k,1x;,1s,1o,1x;,1s,1r,1x;,11,1w,1l;,11,20,1h;,11,23,1l;,1y,2f,1h;,c,15,2q;,6,10,2n;,6,16,23;q,c,15,2u;,6,1a,2b;c,c,15,2u;d,n,20,38;,o,1w,1h;,o,20,1h;,o,23,1l;,6,12,2n;,6,13,2b;,6,16,23;d,c,1c,2u;d,z,21,38;,36,1m,1t;,36,1p,1x;,36,1t,1t;,11,1y,1h;,11,21,1h;,1y,2h,1h;,c,1a,2u;,6,1a,2b;p,6,10,2n;,6,16,27;d,c,20,38;,c,1r,1h;,c,1w,1h;,c,20,1h;c,n,1y,34;,o,1p,1h;,o,1t,1l;,o,1y,1l;,c,1a,2u;,6,1a,2b;d,c,1a,2u;d,c,1w,38;,c,2k,1h;,c,1a,2u;,6,12,2r;,6,13,23;,6,16,23;d,c,1y,38;,c,2i,1h;,c,1c,2u;c,c,21,38;,c,2h,1l;,6,1a,2b;d,c,1y,38;,2b,2d,1h;,c,1a,2u;d,1b,21,34;,1s,1m,1x;,1s,1p,1x;,1s,1t,1x;,c,13,2u;,6,10,2r;,6,16,23;p,c,13,2u;,6,1a,2b;d,c,13,2u;d,n,23,38;,6,12,2n;,6,13,27;,6,16,27;c,c,1c,2u;d,z,20,38;,36,1k,1x;,36,1o,1x;,36,1r,1t;,1y,2f,1h;,c,1a,2u;,6,16,23;d,6,16,27;c,c,18,2q;,6,10,2r;,6,16,23;d,c,1y,34;d,z,1w,38;,c,18,2u;,6,1a,2b;p,5u,28,28;,6,12,2n;,6,13,27;,6,16,27;q,n,1w,34;,c,18,2u;,6,1a,2b;c,c,18,2u;d,n,23,34;,d,1k,1t;,d,1o,1t;,d,1r,1t;,11,1w,1h;,11,20,1h;,c,15,2u;,6,10,2n;,6,16,27;q,c,21,34;,c,15,2u;,6,1a,2b;c,c,15,2q;d,32,21,38;,3w,1m,1x;,3w,1p,1t;,3w,1t,1t;,2t,1w,1h;,2t,21,1h;,6,12,2n;,6,13,27;,6,16,23;d,c,1c,2u;c,c,1a,2q;,6,1a,2b;q,6,10,2r;,6,16,27;,6,19,27;d,6,19,27;c,c,18,2u;,6,17,23;,6,1a,2b;d,6,17,27;d,d,1w,1x;,c,18,2u;,6,12,2n;,6,13,23;,6,16,23;,6,19,27;c,d,1y,1x;,c,18,2q;,6,19,23;d,d,21,1x;,6,17,27;,6,1a,2b;d,d,1y,1x;,c,1d,2u;,6,17,2b;d,13,1y,1t;,13,21,1t;,13,25,1x;,10,2h,1h;,c,13,2i;,6,10,2n;,6,1a,2f;q,c,13,2q;d,p,2h,2c;,d,1y,1x;,d,21,1x;,d,25,1x;,c,13,2m;,6,10,2r;,6,16,27;d,6,12,2n;s,25,2f,28;,1y,1w,1t;,1y,20,1t;,1y,23,1x;,1k,18,2y;,6,10,2n;,6,1a,2b;2c,1h,2k,2c;,17,20,1x;,17,23,1t;,17,28,1x;,17,18,2u;,6,19,27;e,6,19,23;f,6,17,23;e,6,17,27;e,73,2k,2c;,7f,1t,1t;,7f,1w,1x;,7f,20,1x;,7f,23,1x;,6,10,2n;,6,19,1j;,6,1a,2b;,6,1f,2b;6,61,11,2q';
+    const parts = PACKED.split(';');
+    const notes = new Array(parts.length);
+    let curCs = 0;
+    let maxEnd = 0;
+    for (let i = 0; i < parts.length; i += 1) {
+      const seg = parts[i].split(',');
+      if (seg[0]) curCs += parseInt(seg[0], 36);
+      const durSec = round4(parseInt(seg[1], 36) / 100);
+      const midi = parseInt(seg[2], 36);
+      const vs = parseInt(seg[3], 36);
+      const vel = round4(Math.max(0.12, Math.min(1, (vs >> 2) / 31)));
+      const stem = STEM_NAMES[vs & 3];
+      const timeSec = round4(curCs / 100);
+      if (timeSec + durSec > maxEnd) maxEnd = timeSec + durSec;
+      notes[i] = { time: timeSec, duration: durSec, midi, velocity: vel, stem };
+    }
+    const duration = round2(Math.max(209.54, maxEnd));
+    return {
+      id: 'never_gonna',
+      title: 'Never Gonna Give You Up',
+      subtitle: 'Db 大调 · 118 BPM · 80s 复古合成流行经典（原版 MIDI 四声部精编）',
+      tag: '80s 经典',
+      bpm: 118,
+      duration,
       ensemble: {
-        label: '英伦抒情摇滚乐队',
-        reason: '《花海》副歌专属编配：原声钢弦木吉他 + 大三角钢琴 + 指弹电贝斯 + 真实录音室架子鼓',
+        label: '80s 复古流行真乐队',
+        reason: '《Never Gonna Give You Up》专属编配：大三角钢琴 + Rhodes 电钢 + 指弹电贝斯 + 录音室架子鼓',
         source: 'score',
         stems: {
-          lead:  { instrument: 'guitar_steel',   active: true },
-          chord: { instrument: 'piano',          active: true },
+          lead:  { instrument: 'piano',          active: true },
+          chord: { instrument: 'epiano',         active: true },
           bass:  { instrument: 'bass_finger',    active: true },
           drums: { instrument: 'drums_acoustic', active: true }
         }
-      }
-    });
-
-    // 严格对照《花海》原调 A 大调权威和弦库（含原味 Dsus2 / Em7-A7 / C#7 / B7/D#）
-    const C = {
-      Dsus2:  { bass: 50, chord: [57, 62, 64, 69], top: 74, fill: [69, 74, 76, 74] }, // D A D E A
-      Dmaj7:  { bass: 50, chord: [57, 61, 62, 66], top: 73, fill: [69, 73, 74, 78] }, // D A C# D F#
-      E:      { bass: 40, chord: [56, 59, 64, 68], top: 76, fill: [68, 71, 76, 71] }, // E G# B E G#
-      E7sus4: { bass: 40, chord: [57, 59, 62, 64], top: 76, fill: [69, 71, 74, 76] }, // E A B D E
-      E7:     { bass: 40, chord: [56, 59, 62, 64], top: 76, fill: [68, 71, 74, 76] }, // E G# B D E
-      A:      { bass: 45, chord: [57, 61, 64, 69], top: 73, fill: [69, 71, 73, 76] }, // A A C# E A
-      Aadd9:  { bass: 45, chord: [57, 59, 61, 64], top: 73, fill: [69, 71, 73, 76] }, // A A B C# E
-      Em7:    { bass: 52, chord: [55, 59, 62, 64], top: 74, fill: [71, 74] },         // E G B D E（离调过渡）
-      A7:     { bass: 45, chord: [55, 61, 64, 69], top: 73, fill: [73, 76] },         // A G C# E A（导去 D）
-      Csh7:   { bass: 49, chord: [56, 59, 61, 65], top: 77, fill: [73, 77, 73, 71] }, // C# G# B C# E#
-      Fshm7:  { bass: 42, chord: [57, 61, 64, 66], top: 76, fill: [73, 76, 78, 76] }, // F# A C# E F#
-      B7Dsh:  { bass: 51, chord: [57, 59, 63, 66], top: 75, fill: [71, 75, 78, 75] }, // D# A B D# F#（原曲 #Fm/bE 灵魂声部）
-      Bm7:    { bass: 47, chord: [57, 59, 62, 66], top: 74, fill: [71, 74, 78, 74] }, // B A B D F#
+      },
+      sections: [
+        { start: 0,     end: 1.27,     label: '开场 · 经典 9 连电子滚鼓',          mood: 'intro',   cue: '0.00s 瞬间炸出 9 声下行通鼓过门，拉开 80s 复古狂欢！' },
+        { start: 1.27,  end: 17.80,    label: '前奏 · 经典 Hook 旋律进场',       mood: 'groove',  cue: '标志性 C#5-D#5-G#4 前奏响起，Rhodes 电钢与电贝斯齐步律动' },
+        { start: 17.80, end: 41.95,    label: '主歌 I · We\'re no strangers',     mood: 'lift',    cue: '大三角钢琴明亮唱出主歌旋律，鼓组与贝斯稳稳推拍' },
+        { start: 41.95, end: 60.00,    label: '副歌 I · Never Gonna Give You Up!', mood: 'peak',    cue: '全员火力全开！经典副歌旋律与 80s 合成和声交织爆发' },
+        { start: 60.00, end: 81.50,    label: '主歌 II · Inside we both know',   mood: 'groove',  cue: '律动收束蓄势，电贝斯走线与和弦切分默契呼应' },
+        { start: 81.50, end: 118.00,   label: '副歌 II · 双倍高潮连击',          mood: 'peak',    cue: '连续两轮副歌高能输出，按 A–K 随时锁调加入即兴华彩' },
+        { start: 118.00, end: 155.00,  label: '间奏与主歌 III · 经典律动回归',   mood: 'lift',    cue: '间奏 Funky 贝斯领衔推进，主旋律再度蓄力抬升' },
+        { start: 155.00, end: duration, label: '终章 · 终极副歌狂欢收束',        mood: 'resolve', cue: '终极副歌反复回响，渐慢收束于温暖 80s 和声' }
+      ],
+      notes
     };
-
-    // 原版慢板英伦摇滚钢琴 + 木吉他切分伴奏织体（1 拍重、1.75 拍切分、2.5 拍推力）
-    function playAccompSegment(startBeat, beatsLen, ch, vel, intensity) {
-      // 1) 钢琴柱式伴奏（按 2 拍/4 拍走原版经典切分扫弦呼吸）
-      if (beatsLen === 1) {
-        b.addChord(startBeat, 0.55, ch.chord, vel * 0.92, { strum: 0.018, gate: 0.94 });
-        b.addChord(startBeat + 0.5, 0.48, ch.chord, vel * 0.78, { strum: 0.015, gate: 0.92 });
-      } else if (beatsLen === 2) {
-        b.addChord(startBeat, 0.72, ch.chord, vel * 1.00, { strum: 0.022, gate: 0.95 });
-        b.addChord(startBeat + 0.75, 0.72, ch.chord, vel * 0.80, { strum: 0.016, gate: 0.94 });
-        b.addChord(startBeat + 1.5, 0.48, ch.chord, vel * 0.86, { strum: 0.018, gate: 0.92 });
-        if (intensity >= 0.75) {
-          b.addChord(startBeat + 0.5, 0.24, ch.chord.slice(1), vel * 0.52, { gate: 0.85 });
-          b.addChord(startBeat + 1.25, 0.24, ch.chord.slice(1), vel * 0.54, { gate: 0.85 });
-        }
-      } else {
-        // 4 拍完整小节（如“距离隔不开”A 和弦 / “手中的风筝放太快”Bm7）
-        b.addChord(startBeat, 0.74, ch.chord, vel * 1.00, { strum: 0.024, gate: 0.96 });
-        b.addChord(startBeat + 0.75, 0.72, ch.chord, vel * 0.78, { strum: 0.016, gate: 0.94 });
-        b.addChord(startBeat + 1.5, 0.50, ch.chord, vel * 0.84, { strum: 0.018, gate: 0.92 });
-        b.addChord(startBeat + 2.0, 0.74, ch.chord, vel * 0.90, { strum: 0.020, gate: 0.95 });
-        b.addChord(startBeat + 2.75, 0.72, ch.chord, vel * 0.76, { strum: 0.016, gate: 0.94 });
-        b.addChord(startBeat + 3.5, 0.48, ch.chord, vel * 0.84, { strum: 0.018, gate: 0.92 });
-      }
-
-      // 2) 原版贝斯低音线（稳沉托底 + 标志性切分推拍）
-      if (beatsLen === 1) {
-        b.addNote(startBeat, 0.92, ch.bass, vel * 1.05, 'bass', { gate: 0.92 });
-      } else if (beatsLen === 2) {
-        b.addNote(startBeat, 1.38, ch.bass, vel * 1.08, 'bass', { gate: 0.93 });
-        b.addNote(startBeat + 1.5, 0.46, ch.bass, vel * 0.86, 'bass', { gate: 0.86 });
-      } else {
-        b.addNote(startBeat, 1.38, ch.bass, vel * 1.08, 'bass', { gate: 0.94 });
-        b.addNote(startBeat + 1.5, 0.46, ch.bass, vel * 0.82, 'bass', { gate: 0.86 });
-        b.addNote(startBeat + 2.0, 1.38, ch.bass, vel * 0.98, 'bass', { gate: 0.93 });
-        b.addNote(startBeat + 3.5, 0.46, ch.bass + 12, vel * 0.76, 'bass', { gate: 0.82 });
-      }
-
-      // 3) Lead 轨担当纯伴奏高音弦乐长音 + 极克制的清音吉他分解点缀（不乱写假人声旋律，留出清唱空间）
-      b.addNote(startBeat, Math.max(0.85, beatsLen - 0.12), ch.top, vel * (0.44 + intensity * 0.16), 'lead', { gate: 0.96 });
-      if (beatsLen >= 2 && ch.fill && ch.fill.length >= 2) {
-        // 仅在后半拍空隙轻轻拨出清音吉他和弦泛音点缀
-        const fillStart = beatsLen === 4 ? startBeat + 2.5 : startBeat + 1.0;
-        const count = Math.min(beatsLen === 4 ? 3 : 2, ch.fill.length);
-        for (let k = 0; k < count; k += 1) {
-          b.addNote(fillStart + k * 0.5, 0.46, ch.fill[k], vel * (0.36 + intensity * 0.12), 'lead', { gate: 0.90 });
-        }
-      }
-    }
-
-    // 76 BPM 慢板英伦摇滚鼓组（稳健底鼓 + 厚实反拍军鼓 + 切分踢鼓 + 换段吊镲）
-    function playChorusDrums(barStart, energyLevel, hasCrash, hasFill) {
-      const kVel = 0.76 + energyLevel * 0.18;
-      const sVel = 0.72 + energyLevel * 0.18;
-      const hVel = 0.36 + energyLevel * 0.18;
-
-      if (hasCrash) {
-        b.addDrum(barStart, DRUM_MIDI.CRASH, 0.74 + energyLevel * 0.16, 1.3);
-      }
-
-      // 底鼓：0, 1.75, 2.5（地道慢板抒情摇滚律动）
-      b.addDrum(barStart + 0.0, DRUM_MIDI.KICK, kVel, 0.36);
-      b.addDrum(barStart + 1.75, DRUM_MIDI.KICK, kVel * 0.72, 0.24);
-      b.addDrum(barStart + 2.5, DRUM_MIDI.KICK, kVel * 0.86, 0.32);
-
-      // 军鼓：第 2 拍 & 第 4 拍厚实反拍
-      b.addDrum(barStart + 1.0, DRUM_MIDI.SNARE, sVel, 0.30);
-      b.addDrum(barStart + 3.0, DRUM_MIDI.SNARE, sVel * 1.04, 0.32);
-
-      // 踩镲：第一遍八分呼吸，第二遍高潮十六分推进
-      const step = energyLevel >= 0.75 ? 0.25 : 0.5;
-      const endT = hasFill ? 3.25 : 4.0;
-      for (let t = 0; t < endT - 0.01; t += step) {
-        if (hasCrash && t === 0) continue;
-        const onBeat = Math.abs(t - Math.round(t)) < 0.02;
-        const isOpen = energyLevel >= 0.75 && Math.abs(t - 3.75) < 0.02;
-        b.addDrum(
-          barStart + t,
-          isOpen ? DRUM_MIDI.OPEN_HAT : DRUM_MIDI.CLOSED_HAT,
-          hVel * (onBeat ? 1.0 : 0.65),
-          isOpen ? 0.28 : 0.14
-        );
-      }
-
-      if (hasFill) {
-        b.addDrum(barStart + 3.25, DRUM_MIDI.SNARE, 0.56, 0.18);
-        b.addDrum(barStart + 3.5, DRUM_MIDI.SNARE, 0.68, 0.18);
-        b.addDrum(barStart + 3.75, DRUM_MIDI.SNARE, 0.84, 0.22);
-        b.addDrum(barStart + 3.75, DRUM_MIDI.KICK, 0.74, 0.22);
-      }
-    }
-
-    // =========================================================================
-    // 引子（拍 0–2）：标志性 2 拍 Em7 -> A7 离调铺垫 + 军鼓轻引，立刻进“不要你离开”
-    // =========================================================================
-    playAccompSegment(0, 1, C.Em7, 0.56, 0.3);
-    playAccompSegment(1, 1, C.A7,  0.66, 0.45);
-    b.addDrum(0.0, DRUM_MIDI.CLOSED_HAT, 0.44, 0.16);
-    b.addDrum(0.5, DRUM_MIDI.CLOSED_HAT, 0.36, 0.16);
-    b.addDrum(1.0, DRUM_MIDI.SNARE, 0.52, 0.22);
-    b.addDrum(1.5, DRUM_MIDI.SNARE, 0.66, 0.22);
-    b.addDrum(1.75, DRUM_MIDI.KICK, 0.70, 0.22);
-
-    // =========================================================================
-    // 副歌第一遍（拍 2–34，8 小节）：不要你离开 → 距离隔不开 → 思念变成海 → 在窗外进不来
-    //                               原谅说太快 → 爱成了阻碍 → 手中的风筝放太快回不来
-    // =========================================================================
-    const chorusA = [
-      { start: 2,  len: 2, ch: C.Dsus2  }, // Bar 1: 不要你离开 (D)
-      { start: 4,  len: 2, ch: C.E      }, //        (E)
-      { start: 6,  len: 4, ch: C.A      }, // Bar 2: 距离隔不开 (A)
-      { start: 10, len: 2, ch: C.Dsus2  }, // Bar 3: 思念变成海 (D)
-      { start: 12, len: 2, ch: C.E      }, //        (E)
-      { start: 14, len: 2, ch: C.A      }, // Bar 4: 在窗外进不来 (A)
-      { start: 16, len: 1, ch: C.Em7    }, //        (Em7)
-      { start: 17, len: 1, ch: C.A7     }, //        (A7 -> D)
-      { start: 18, len: 2, ch: C.Dmaj7  }, // Bar 5: 原谅说太快 (D)
-      { start: 20, len: 2, ch: C.Csh7   }, //        (C#7)
-      { start: 22, len: 2, ch: C.Fshm7  }, // Bar 6: 爱成了阻碍 (F#m7)
-      { start: 24, len: 2, ch: C.B7Dsh  }, //        (B7/D# 即 #Fm/bE 原味低音)
-      { start: 26, len: 4, ch: C.Bm7    }, // Bar 7: 手中的风筝放太快 (Bm7)
-      { start: 30, len: 2, ch: C.E7sus4 }, // Bar 8: 回不来 (E7sus4)
-      { start: 32, len: 2, ch: C.E7     }, //        (E7 推入第二遍)
-    ];
-    for (let i = 0; i < chorusA.length; i += 1) {
-      playAccompSegment(chorusA[i].start, chorusA[i].len, chorusA[i].ch, 0.72, 0.55);
-    }
-    playChorusDrums(2,  0.48, true,  false);
-    playChorusDrums(6,  0.45, false, false);
-    playChorusDrums(10, 0.52, true,  false);
-    playChorusDrums(14, 0.50, false, false);
-    playChorusDrums(18, 0.60, true,  false);
-    playChorusDrums(22, 0.58, false, false);
-    playChorusDrums(26, 0.62, false, false);
-    playChorusDrums(30, 0.72, false, true);
-
-    // =========================================================================
-    // 副歌第二遍高潮（拍 34–66，8 小节）：不要你离开 → 回忆划不开 → 欠你的宠爱 → 我在等待重来
-    //                                   天空仍灿烂 → 它爱着大海 → 情歌被打败 → 爱已不存在
-    // =========================================================================
-    const chorusB = [
-      { start: 34, len: 2, ch: C.Dsus2 }, // Bar 9:  不要你离开 (D)
-      { start: 36, len: 2, ch: C.E     }, //         (E)
-      { start: 38, len: 4, ch: C.A     }, // Bar 10: 回忆划不开 (A)
-      { start: 42, len: 2, ch: C.Dsus2 }, // Bar 11: 欠你的宠爱 (D)
-      { start: 44, len: 2, ch: C.E     }, //         (E)
-      { start: 46, len: 2, ch: C.A     }, // Bar 12: 我在等待重来 (A)
-      { start: 48, len: 1, ch: C.Em7   }, //         (Em7)
-      { start: 49, len: 1, ch: C.A7    }, //         (A7)
-      { start: 50, len: 2, ch: C.Dmaj7 }, // Bar 13: 天空仍灿烂 (D)
-      { start: 52, len: 2, ch: C.Csh7  }, //         (C#7)
-      { start: 54, len: 2, ch: C.Fshm7 }, // Bar 14: 它爱着大海 (F#m7)
-      { start: 56, len: 2, ch: C.B7Dsh }, //         (B7/D#)
-      { start: 58, len: 2, ch: C.Bm7   }, // Bar 15: 情歌被打败 (Bm7)
-      { start: 60, len: 2, ch: C.E7    }, //         (E7)
-    ];
-    for (let i = 0; i < chorusB.length; i += 1) {
-      playAccompSegment(chorusB[i].start, chorusB[i].len, chorusB[i].ch, 0.80, 0.90);
-    }
-    playChorusDrums(34, 0.82, true,  false);
-    playChorusDrums(38, 0.80, false, false);
-    playChorusDrums(42, 0.86, true,  false);
-    playChorusDrums(46, 0.84, false, false);
-    playChorusDrums(50, 0.92, true,  false);
-    playChorusDrums(54, 0.90, false, false);
-    playChorusDrums(58, 0.96, true,  true);
-
-    // Bar 16（拍 62–66）：爱已不存在——温暖主和弦 Aadd9 宽广收束
-    b.addDrum(62, DRUM_MIDI.CRASH, 0.84, 1.5);
-    b.addDrum(62, DRUM_MIDI.KICK, 0.86, 0.42);
-    b.addNote(62, 3.8, C.Aadd9.bass, 0.80, 'bass', { gate: 0.96 });
-    b.addChord(62, 3.8, C.Aadd9.chord, 0.68, { strum: 0.045, gate: 0.96 });
-    b.addNote(62, 3.6, C.Aadd9.top, 0.56, 'lead', { gate: 0.96 });
-    b.addPhrase(63.5, [[71, 0.5, 0.72], [73, 0.5, 0.76], [76, 1.2, 0.70]], 'lead', 0.52, { gate: 0.94 });
-
-    return b.build([
-      { startBeat: 0,  endBeat: 2,  label: '引入 · Em7→A7 进副歌',           mood: 'intro',   cue: '两拍离调引入，立刻接《花海》副歌第一拍' },
-      { startBeat: 2,  endBeat: 18, label: '副歌 I · D→E→A (不要你离开)',    mood: 'groove',  cue: 'Dsus2→E→A · Dsus2→E→A→Em7→A7 原调伴奏' },
-      { startBeat: 18, endBeat: 34, label: '副歌转折 · D→C#7→F#m7→B7/D#',    mood: 'lift',    cue: '原谅说太快 / 爱成了阻碍 / 风筝放太快回不来' },
-      { startBeat: 34, endBeat: 50, label: '副歌 II · 浪涌高潮 (回忆划不开)', mood: 'peak',    cue: '十六分摇滚踩镲全开，第二遍副歌情感爆发' },
-      { startBeat: 50, endBeat: 66, label: '终章 · 天空仍灿烂 → Aadd9 解决',  mood: 'resolve', cue: 'D→C#7→F#m7→B7/D#→Bm7→E7→Aadd9 收束' },
-    ]);
   }
 
   const SCORES = Object.freeze([
-    buildHuahaiChorusScore(),
+    buildNeverGonnaScore(),
     buildCanonScore(),
     buildNeonJazzScore(),
     buildOrigamiFinaleScore(),
@@ -10732,7 +10717,7 @@
 
   function formatTabTitle(frame, rawMode, defaultTitle) {
     const nf = normalizeFrame(frame, rawMode);
-    const fallback = defaultTitle || '万物皆表单 2.0 · 原生控件交响厅';
+    const fallback = defaultTitle || '视乐 · 原生表单交响与黑胶压盘工坊';
     if (!nf.isPlaying) {
       return fallback;
     }
@@ -10749,7 +10734,7 @@
     if (nf.rawMode) {
       return `[素颜] ${bars} 《${shortTitle}》 · 原生表单暴走中`;
     }
-    return `♪ ${bars} 《${shortTitle}》 · 万物皆表单`;
+    return `♪ ${bars} 《${shortTitle}》 · 视乐`;
   }
 
   function buildFaviconSvg(frame, rawMode) {
@@ -11142,7 +11127,7 @@
   class SymphonyDirector {
     constructor(options) {
       const opts = options || {};
-      this.defaultTitle = opts.defaultTitle || '万物皆表单 2.0 · 原生控件交响厅';
+      this.defaultTitle = opts.defaultTitle || '视乐 · 原生表单交响与黑胶压盘工坊';
       this.eventHoldMs = Number.isFinite(opts.eventHoldMs) ? opts.eventHoldMs : 2800;
       this.sectionCooldownMs = Number.isFinite(opts.sectionCooldownMs) ? opts.sectionCooldownMs : 2600;
       this.ambientCooldownMs = Number.isFinite(opts.ambientCooldownMs) ? opts.ambientCooldownMs : 6800;
@@ -11877,6 +11862,17 @@
         { id: 'domino_det', name: '多米诺折叠', hint: '亲手点击任意一个小三角触发连锁多米诺波' },
         { id: 'manual', name: '手动拆解', hint: '逐层手点 12 层套娃 · 按 <strong>X</strong> 切换素颜透视' }
       ]
+    },
+    vinyl: {
+      title: '黑胶压盘',
+      tag: '18圈物理黑胶工坊',
+      count: 18,
+      actionText: '重新压盘',
+      p1: '音量',
+      p2: '律动',
+      presets: [
+        { id: 'lathe', name: '黑胶母盘工坊', hint: '在《视乐》编排好曲目与乐器后可随时重新压制实体黑胶，并支持搓盘、划痕、烤弯、直刻汉字声纹与导出 WAV' }
+      ]
     }
   };
 
@@ -11908,7 +11904,7 @@
   };
 
   /* =====================================================================
-   * 2. 纯 Web Audio 声学引擎（供原 5 大独奏引擎使用：支持 18 套真实乐器 + Flow + 1.0 原味）
+   * 2. 纯 Web Audio 声学引擎（供原 5 大独奏引擎使用：支持 18 套真实乐器 + 1.0 原味）
    * ===================================================================== */
   const AudioEngine = (() => {
     let ctx = null;
@@ -11936,7 +11932,7 @@
       sym.setMuted(!state.soundEnabled);
       sym.setMasterVolume(state.orchVol / 100);
       const id = instId || getActiveInst();
-      if (id && id !== 'synth' && id !== 'custom') {
+      if (id && id !== 'synth') {
         sym.ensureInstrumentLoaded(id);
         const cat = window.SymphonyAudioEngine && window.SymphonyAudioEngine.INSTRUMENT_CATALOG;
         const meta = cat && cat[id];
@@ -11978,10 +11974,7 @@
       if (!instId || instId === 'synth') return false;
       const sym = ensureSymphonyReadyForSolo(instId);
       if (!sym || typeof sym.playSoloNote !== 'function') return false;
-      return sym.playSoloNote(instId, freq, {
-        ...opts,
-        customKey: state.engine
-      });
+      return sym.playSoloNote(instId, freq, opts);
     }
 
     function playPluck(freq, vol = 0.28, bright = 0.5, drumSlot = null) {
@@ -12194,21 +12187,14 @@
       }
       const sym = ensureSymphonyReadyForSolo(instId);
       if (!sym) return;
-      if (instId !== 'custom') {
-        await sym.ensureSoloInstrumentReady(instId, 520);
-      }
-      sym.previewSoloInstrument(instId, key);
+      await sym.ensureSoloInstrumentReady(instId, 520);
+      sym.previewSoloInstrument(instId);
     }
 
     function getSoloInstShortName(engineId) {
       const key = engineId || state.engine;
       const instId = getActiveInst(key);
       if (instId === 'synth') return '原味合成器';
-      if (instId === 'custom') {
-        const sym = getSymphony();
-        const info = sym && sym.getSoloCustomSampleInfo ? sym.getSoloCustomSampleInfo(key) : null;
-        return info ? `Flow·${info.name.slice(0, 8)}` : 'Flow 音色';
-      }
       const cat = window.SymphonyAudioEngine && window.SymphonyAudioEngine.INSTRUMENT_CATALOG;
       return (cat && cat[instId] && cat[instId].shortName) || instId;
     }
@@ -12253,7 +12239,7 @@
         history.push(idx);
         const waveStr = history.map(i => BARS[i]).join('');
         const tagShort = state.rawMode ? '素颜' : '表单';
-        document.title = `${waveStr} 万物皆${tagShort}`;
+        document.title = `${waveStr} 视乐 · ${tagShort}`;
       }
 
       if (nowMs - lastFavMs > 620 && favLink) {
@@ -12290,7 +12276,7 @@
     const symphonyAudio = new window.SymphonyAudioEngine();
     const directorPack = window.SymphonyDirectorPack;
     const director = directorPack.createDirector({
-      defaultTitle: '万物皆表单 2.0 · 原生控件交响音乐厅'
+      defaultTitle: '视乐 · 原生表单交响与黑胶压盘工坊'
     });
 
     // DOM 引用
@@ -12305,6 +12291,7 @@
     const modePill = document.getElementById('orch-mode-pill');
     const trackTitle = document.getElementById('orch-track-title');
     const ensemblePill = document.getElementById('orch-ensemble-pill');
+    const btnDefaultInst = document.getElementById('orch-btn-default-inst');
     const progressEl = document.getElementById('orch-progress');
     const timeEl = document.getElementById('orch-time');
     const bpmEl = document.getElementById('orch-bpm');
@@ -12376,20 +12363,6 @@
       drums: document.getElementById('stem-timbre-drums')
     };
 
-    const stemFlowInputs = {
-      lead: document.getElementById('stem-flow-input-lead'),
-      chord: document.getElementById('stem-flow-input-chord'),
-      bass: document.getElementById('stem-flow-input-bass'),
-      drums: document.getElementById('stem-flow-input-drums')
-    };
-
-    const stemFlowBtns = {
-      lead: document.getElementById('stem-flow-btn-lead'),
-      chord: document.getElementById('stem-flow-btn-chord'),
-      bass: document.getElementById('stem-flow-btn-bass'),
-      drums: document.getElementById('stem-flow-btn-drums')
-    };
-
     const pulseL0 = document.getElementById('orch-pulse-l0');
     const pulseL1 = document.getElementById('orch-pulse-l1');
     const pulseL2 = document.getElementById('orch-pulse-l2');
@@ -12449,7 +12422,16 @@
     let currentScoreObj = null;
     let currentScoreId = 'canon';
     let sourceOrigin = 'builtin';
-    let programmaticStemToggle = false;
+    const programmaticStemPending = { lead: 0, chord: 0, bass: 0, drums: 0 };
+    function setGateOpenProgrammatic(stem, shouldOpen) {
+      const det = stemGates[stem];
+      if (!det || det.open === shouldOpen) return;
+      programmaticStemPending[stem]++;
+      det.open = shouldOpen;
+      setTimeout(() => {
+        if (programmaticStemPending[stem] > 0) programmaticStemPending[stem]--;
+      }, 60);
+    }
     let wasPlayingBeforeLeave = false;
     let loadingFile = false;
 
@@ -12594,17 +12576,11 @@
         }
 
         const grpExtra = document.createElement('optgroup');
-        grpExtra.label = '对比与 Flow 自定义';
+        grpExtra.label = '经典合成对比';
         const optSynth = document.createElement('option');
         optSynth.value = 'synth';
         optSynth.textContent = '旧版合成器 (对比)';
         grpExtra.appendChild(optSynth);
-
-        const optCustom = document.createElement('option');
-        optCustom.value = 'custom';
-        optCustom.disabled = true;
-        optCustom.textContent = 'Flow 音色 (未导入)';
-        grpExtra.appendChild(optCustom);
         sel.appendChild(grpExtra);
       }
     }
@@ -12614,13 +12590,18 @@
       const ens = ensState || symphonyAudio.getEnsembleState();
       if (!ens || !ens.stems) return;
 
-      let customized = false;
+      let customized = Boolean(ens.isCustomized);
+      const STEM_ROLE_CN = { lead: '主旋律', chord: '和弦', bass: '贝斯', drums: '鼓组' };
+      const defaultSummaryParts = [];
       for (const s of STEMS) {
         const info = ens.stems[s];
         if (!info) continue;
-        if (info.recommended && info.instrument !== info.recommended) {
+        const recActive = info.recommendedActive !== false;
+        if ((info.recommended && info.instrument !== info.recommended) || info.muted !== !recActive) {
           customized = true;
         }
+        const recName = info.recommendedShortName || info.shortName || info.instrument;
+        defaultSummaryParts.push(`${STEM_ROLE_CN[s]}：${recActive ? recName : `${recName}(休止)`}`);
         const label = info.shortName || info.instrument;
         if (stemNameEls[s]) {
           stemNameEls[s].textContent = info.active ? label : `${label}·休`;
@@ -12635,12 +12616,8 @@
           sel.value = info.instrument;
         }
         if (syncGates) {
-          programmaticStemToggle = true;
-          const det = stemGates[s];
           const shouldOpen = !info.muted;
-          if (det && det.open !== shouldOpen) {
-            det.open = shouldOpen;
-          }
+          setGateOpenProgrammatic(s, shouldOpen);
           if (stemStatus[s]) {
             if (!info.active && !shouldOpen) {
               stemStatus[s].textContent = '休止';
@@ -12654,17 +12631,21 @@
         }
       }
 
-      if (syncGates) {
-        setTimeout(() => { programmaticStemToggle = false; }, 30);
-      }
-
+      const defaultComboText = defaultSummaryParts.join(' · ');
       if (ensemblePill) {
         const activeList = STEMS
           .filter((s) => ens.stems[s] && !ens.stems[s].muted)
           .map((s) => ens.stems[s].shortName);
         ensemblePill.textContent = customized ? `${ens.label} · 已改配` : ens.label;
         ensemblePill.classList.toggle('is-custom', customized);
-        ensemblePill.title = `${ens.reason || ens.label}\n当前登台：${activeList.join(' + ') || '全休止'}\n点击可一键还原当前曲目的原曲识别编制`;
+        ensemblePill.title = `${ens.reason || ens.label}\n当前登台：${activeList.join(' + ') || '全休止'}\n本曲默认：${defaultComboText}\n点击可一键恢复本曲默认乐器组合`;
+      }
+      if (btnDefaultInst) {
+        btnDefaultInst.classList.toggle('is-dirty', customized);
+        btnDefaultInst.setAttribute('aria-pressed', customized ? 'false' : 'true');
+        btnDefaultInst.title = customized
+          ? `检测到已改配乐器或声部开关，点击一键还原默认组合：\n${defaultComboText}`
+          : `当前已是本曲默认乐器组合：\n${defaultComboText}`;
       }
       syncMixUI();
     }
@@ -12805,18 +12786,16 @@
     }
 
     function setStemOpenProgrammatic(stemMap) {
-      programmaticStemToggle = true;
       for (const stem of STEMS) {
         const shouldOpen = Boolean(stemMap[stem]);
-        const det = stemGates[stem];
-        if (det && det.open !== shouldOpen) {
-          det.open = shouldOpen;
-        }
+        setGateOpenProgrammatic(stem, shouldOpen);
         symphonyAudio.setStemMute(stem, !shouldOpen);
-        if (stemStatus[stem]) stemStatus[stem].textContent = shouldOpen ? 'ON' : '静音';
+        if (stemStatus[stem]) {
+          stemStatus[stem].classList.remove('is-rest');
+          stemStatus[stem].textContent = shouldOpen ? 'ON' : '静音';
+        }
         if (quadEls[stem]) quadEls[stem].classList.toggle('stem-muted', !shouldOpen);
       }
-      setTimeout(() => { programmaticStemToggle = false; }, 30);
     }
 
     function updateMeterLength() {
@@ -13036,7 +13015,7 @@
       progressEl.addEventListener('pointercancel', finishSeek);
 
       // -----------------------------------------------------------------
-      // 动态乐团编配 & 全 4 声部 18 种真实乐器自由切换 + Flow 炼音槽
+      // 动态乐团编配 & 全 4 声部 18 种真实乐器自由切换
       // -----------------------------------------------------------------
       populateAllInstrumentSelects();
 
@@ -13065,27 +13044,41 @@
         }
       });
 
+      function restoreTrackDefaultEnsemble() {
+        symphonyAudio.ensureContext();
+        const before = symphonyAudio.getEnsembleState();
+        const wasDirty = Boolean(before && before.isCustomized);
+        const ens = symphonyAudio.resetToTrackEnsemble();
+        syncEnsembleStageUI(ens, true);
+        symphonyAudio.ensureEnsembleReady(420);
+        const comboStr = STEMS
+          .filter((s) => ens.stems[s] && !ens.stems[s].muted)
+          .map((s) => ens.stems[s].shortName)
+          .join(' + ') || '全休止';
+        emitDirectorEvent({
+          type: 'custom',
+          text: wasDirty
+            ? `已一键恢复《${symphonyAudio.title || '当前曲目'}》默认乐器组合【${comboStr}】！`
+            : `当前已是《${symphonyAudio.title || '当前曲目'}》默认乐器组合【${comboStr}】。`,
+          tag: '默认编制',
+          tone: wasDirty ? 'special' : 'info',
+          force: true
+        });
+      }
+
       if (ensemblePill) {
-        ensemblePill.addEventListener('click', () => {
-          symphonyAudio.ensureContext();
-          const ens = symphonyAudio.resetToTrackEnsemble();
-          syncEnsembleStageUI(ens, true);
-          symphonyAudio.ensureEnsembleReady(420);
-          emitDirectorEvent({
-            type: 'custom',
-            text: `已按当前曲目一键复原原曲真实编制【${ens.label}】— ${ens.reason}`,
-            tag: '复原原曲编制',
-            tone: 'special',
-            force: true
-          });
+        ensemblePill.addEventListener('click', restoreTrackDefaultEnsemble);
+      }
+      if (btnDefaultInst) {
+        btnDefaultInst.addEventListener('click', () => {
+          restoreTrackDefaultEnsemble();
+          btnDefaultInst.blur();
         });
       }
 
       const STEM_CN = { lead: '主旋律席', chord: '和弦伴奏席', bass: '低音声部席', drums: '打击乐席' };
       for (const stem of STEMS) {
         const sel = stemTimbreSelects[stem];
-        const fInput = stemFlowInputs[stem];
-        const fBtn = stemFlowBtns[stem];
 
         if (sel) {
           sel.addEventListener('change', () => {
@@ -13093,6 +13086,7 @@
             symphonyAudio.setMuted(!state.soundEnabled);
             symphonyAudio.setMasterVolume(state.orchVol / 100);
             const chosen = sel.value;
+            sel.blur();
             symphonyAudio.setStemTimbre(stem, chosen);
 
             // 若用户主动给原本休止的声部换了乐器，自动打开闸门请该乐手登台
@@ -13104,87 +13098,22 @@
 
             const catalog = window.SymphonyAudioEngine.INSTRUMENT_CATALOG || {};
             const meta = catalog[chosen];
-            const chosenLabel = chosen === 'custom'
-              ? `Flow 自定义音色（${(symphonyAudio.getCustomSampleInfo(stem) || {}).name || '已导入'}）`
-              : (meta ? meta.name : chosen);
+            const chosenLabel = meta ? meta.name : chosen;
 
             emitDirectorEvent({
               type: 'custom',
               text: `${STEM_CN[stem]}已热切换为【${chosenLabel}】！`,
-              tag: chosen === 'synth' ? '旧合成对比' : (chosen === 'custom' ? 'Flow 音色' : (meta ? meta.shortName : '真乐器')),
+              tag: chosen === 'synth' ? '旧合成对比' : (meta ? meta.shortName : '真乐器'),
               tone: chosen === 'synth' ? 'info' : 'special',
               force: true
             });
 
             if (!symphonyAudio.playing) {
-              if (chosen !== 'synth' && chosen !== 'custom') {
+              if (chosen !== 'synth') {
                 symphonyAudio.ensureEnsembleReady(480).then(() => symphonyAudio.previewStemTimbre(stem));
               } else {
                 symphonyAudio.previewStemTimbre(stem);
               }
-            }
-          });
-        }
-
-        if (fInput) {
-          fInput.addEventListener('change', async () => {
-            const file = fInput.files && fInput.files[0];
-            fInput.value = '';
-            if (!file) return;
-            symphonyAudio.ensureContext();
-            symphonyAudio.setMuted(!state.soundEnabled);
-            symphonyAudio.setMasterVolume(state.orchVol / 100);
-
-            emitDirectorEvent({
-              type: 'custom',
-              text: `正在炼制「${file.name}」：自动切除开头静音并校准 A4=440Hz 音准…`,
-              tag: 'Flow 炼音中',
-              tone: 'info',
-              force: true
-            });
-
-            try {
-              const info = await symphonyAudio.loadCustomSampleFile(stem, file);
-              if (sel) {
-                const customOpt = sel.querySelector('option[value="custom"]');
-                if (customOpt) {
-                  customOpt.disabled = false;
-                  const shortName = info.name.length > 8 ? info.name.slice(0, 8) + '…' : info.name;
-                  customOpt.textContent = `Flow: ${shortName} (${info.noteName})`;
-                }
-                sel.value = 'custom';
-              }
-              if (fBtn) {
-                fBtn.classList.add('has-custom');
-                fBtn.title = `已加载 ${info.name}（基频 ${info.noteName} ${info.detectedHz}Hz，校音 ${info.detuneCents >= 0 ? '+' : ''}${info.detuneCents}c，切除前导静音 ${info.trimmedMs}ms）`;
-              }
-              if (stemGates[stem] && !stemGates[stem].open) {
-                symphonyAudio.stemActive[stem] = true;
-                symphonyAudio.setStemMute(stem, false);
-              }
-              syncEnsembleStageUI(symphonyAudio.getEnsembleState(), true);
-
-              const pitchNote = info.pitchDetected
-                ? `测得 ${info.noteName} (${info.detectedHz}Hz) · 校音 ${info.detuneCents >= 0 ? '-' : '+'}${Math.abs(info.detuneCents)}c`
-                : '按 C4 默认映射';
-              emitDirectorEvent({
-                type: 'custom',
-                text: `${STEM_CN[stem]} Flow 炼音完成【${info.name} · ${pitchNote} · 切除静音 ${info.trimmedMs}ms】！`,
-                tag: 'Flow 音色就绪',
-                tone: 'peak',
-                force: true
-              });
-
-              if (!symphonyAudio.playing) {
-                symphonyAudio.previewStemTimbre(stem);
-              }
-            } catch (err) {
-              emitDirectorEvent({
-                type: 'drop_reject',
-                fileName: file.name,
-                reason: `Flow 音色导入失败：${err && err.message ? err.message : '音频解码失败'}`,
-                force: true
-              });
             }
           });
         }
@@ -13196,7 +13125,10 @@
       for (const stem of STEMS) {
         const det = stemGates[stem];
         det.addEventListener('toggle', () => {
-          if (programmaticStemToggle) return;
+          if (programmaticStemPending[stem] > 0) {
+            programmaticStemPending[stem]--;
+            return;
+          }
           const isOpen = det.open;
           const muted = !isOpen;
           symphonyAudio.setStemMute(stem, muted);
@@ -13206,6 +13138,7 @@
           }
           if (quadEls[stem]) quadEls[stem].classList.toggle('stem-muted', muted);
           state.domOpsThisSec++;
+          syncEnsembleStageUI(symphonyAudio.getEnsembleState(), false);
 
           symphonyAudio.ensureContext();
           emitDirectorEvent({
@@ -13453,8 +13386,8 @@
         }
       });
 
-      // 默认预加载《花海 · 副歌英伦伴奏》（静默待命，点击即开演）
-      loadBuiltinScore('huahai', false);
+      // 默认预加载《Never Gonna Give You Up》（静默待命，点击即开演）
+      loadBuiltinScore('never_gonna', false);
       if (metaCtrlsEl) metaCtrlsEl.textContent = String(countLiveControls());
       requestAnimationFrame(updateMeterLength);
     }
@@ -13488,7 +13421,7 @@
 
       const needsReal = STEMS.some((s) => {
         const id = symphonyAudio.getStemTimbre(s);
-        return id && id !== 'synth' && id !== 'custom';
+        return id && id !== 'synth';
       });
 
       if (needsReal) {
@@ -13558,6 +13491,7 @@
           force: true
         });
       }
+      syncEnsembleStageUI(symphonyAudio.getEnsembleState(), false);
     }
 
     function triggerNote(noteIdx) {
@@ -13943,6 +13877,13 @@
       return Math.min(1, frame.energy * 0.8 + frame.beatPulse * 0.25);
     }
 
+    function pausePlayback() {
+      if (symphonyAudio.playing) {
+        symphonyAudio.pause();
+        syncPlayButtons();
+      }
+    }
+
     return {
       build,
       update,
@@ -13950,6 +13891,7 @@
       triggerPulse,
       onPresetEnter,
       togglePlay,
+      pausePlayback,
       toggleMixQuick,
       setMasterVolume,
       syncMuted,
@@ -15668,6 +15610,185 @@
   })();
 
   /* =====================================================================
+   * 10b. 第 7 舞台：物理黑胶压盘工坊（与 2 号《声纹凿刻仪》双向 postMessage 桥接）
+   *      严格隔离在独立 iframe，确保前 6 个原生表单舞台与主文档保持 0 Canvas
+   * ===================================================================== */
+  const VinylWorkshopEngine = (() => {
+    const container = document.getElementById('scene-vinyl');
+    const overlay = document.getElementById('vinyl-press-overlay');
+    const overlayTitle = document.getElementById('vinyl-press-title');
+    const overlaySub = document.getElementById('vinyl-press-sub');
+    const pressBtn = document.getElementById('orch-btn-press-vinyl');
+
+    let iframeEl = null;
+    let frameReady = false;
+    let readyResolvers = [];
+    let pressing = false;
+    let hasPressedOnce = false;
+    let lastPressedMeta = null;
+
+    function resolveReadyWaiters() {
+      frameReady = true;
+      const list = readyResolvers.splice(0);
+      list.forEach((fn) => { try { fn(); } catch (_) {} });
+    }
+
+    function ensureFrameMounted() {
+      if (!iframeEl && container) {
+        iframeEl = document.createElement('iframe');
+        iframeEl.id = 'vinyl-frame';
+        iframeEl.className = 'vinyl-frame';
+        iframeEl.title = '视乐 · 黑胶压盘与物理声学工坊';
+        iframeEl.src = '../contestant-2/index.html?embed=shiyue';
+        iframeEl.addEventListener('load', () => {
+          setTimeout(() => {
+            if (!frameReady) resolveReadyWaiters();
+          }, 350);
+        });
+        container.appendChild(iframeEl);
+      }
+      if (frameReady) return Promise.resolve();
+      return new Promise((resolve) => {
+        readyResolvers.push(resolve);
+        setTimeout(() => {
+          if (!frameReady) resolveReadyWaiters();
+        }, 3200);
+      });
+    }
+
+    function postToFrame(msg, transferList) {
+      if (!iframeEl || !iframeEl.contentWindow) return;
+      try {
+        if (transferList && transferList.length > 0) {
+          iframeEl.contentWindow.postMessage(msg, '*', transferList);
+        } else {
+          iframeEl.contentWindow.postMessage(msg, '*');
+        }
+      } catch (_) {}
+    }
+
+    function setOverlay(show, title, sub) {
+      if (!overlay) return;
+      overlay.classList.toggle('show', Boolean(show));
+      if (title && overlayTitle) overlayTitle.textContent = title;
+      if (sub && overlaySub) overlaySub.textContent = sub;
+    }
+
+    async function pressFromOrchestra(options = {}) {
+      if (pressing) return null;
+      pressing = true;
+      if (pressBtn) {
+        pressBtn.classList.add('is-busy');
+        pressBtn.innerHTML = '<span class="vinyl-dot"></span>压制中…';
+      }
+
+      const sym = OrchestraEngine.getAudioEngine();
+      OrchestraEngine.pausePlayback();
+
+      if (state.engine !== 'vinyl') {
+        selectEngine('vinyl');
+      }
+
+      const title = (sym && sym.title) ? sym.title : '视乐母带';
+      setOverlay(true, `正在将《${title}》离线压制成 18 圈黑胶…`, '离线合成真实乐器多点采样、声部编排与音乐厅混响');
+
+      try {
+        const readyPromise = ensureFrameMounted();
+        const master = await sym.renderVinylMasterPCM({
+          durationSec: 32.4,
+          sampleRate: 44100,
+          startOffsetSec: 0
+        });
+        await readyPromise;
+
+        setOverlay(true, `正在将 ${master.noteCount || '实时'} 组声纹刻入黑胶沟槽…`, `${master.ensembleLabel} · ${master.castSummary}`);
+        const pcmBuf = master.pcm.buffer;
+        postToFrame({
+          type: 'shiyue:press_vinyl',
+          title: master.title,
+          ensembleLabel: master.ensembleLabel,
+          castSummary: master.castSummary,
+          bpm: master.bpm,
+          sampleRate: master.sampleRate,
+          autoPlay: options.autoPlay !== false,
+          pcmBuffer: pcmBuf
+        }, [pcmBuf]);
+        postToFrame({ type: 'shiyue:sync_mute', muted: !state.soundEnabled });
+
+        hasPressedOnce = true;
+        lastPressedMeta = {
+          title: master.title,
+          ensembleLabel: master.ensembleLabel,
+          castSummary: master.castSummary,
+          bpm: master.bpm,
+          peak: master.peak,
+          rms: master.rms,
+          noteCount: master.noteCount
+        };
+        setTimeout(() => setOverlay(false), 320);
+        return lastPressedMeta;
+      } catch (err) {
+        setOverlay(false);
+        console.error('Vinyl press error:', err);
+        return null;
+      } finally {
+        pressing = false;
+        if (pressBtn) {
+          pressBtn.classList.remove('is-busy');
+          pressBtn.innerHTML = '<span class="vinyl-dot"></span>压制黑胶';
+        }
+      }
+    }
+
+    function onEnter() {
+      ensureFrameMounted().then(() => {
+        postToFrame({ type: 'shiyue:sync_mute', muted: !state.soundEnabled });
+      });
+    }
+
+    function onLeave() {
+      postToFrame({ type: 'shiyue:pause' });
+      setOverlay(false);
+    }
+
+    function syncMuted(isMuted) {
+      postToFrame({ type: 'shiyue:sync_mute', muted: Boolean(isMuted) });
+    }
+
+    window.addEventListener('message', async (ev) => {
+      const data = ev && ev.data;
+      if (!data || typeof data !== 'object' || typeof data.type !== 'string') return;
+      if (data.type === 'shiyue:vinyl_ready') {
+        resolveReadyWaiters();
+        postToFrame({ type: 'shiyue:sync_mute', muted: !state.soundEnabled });
+      } else if (data.type === 'shiyue:vinyl_pressed') {
+        setOverlay(false);
+      } else if (data.type === 'shiyue:request_press') {
+        pressFromOrchestra({ autoPlay: true });
+      }
+    });
+
+    if (pressBtn) {
+      pressBtn.addEventListener('click', () => {
+        pressFromOrchestra({ autoPlay: true });
+      });
+    }
+
+    return {
+      build() {},
+      update() { return 0.1; },
+      triggerNote() {},
+      triggerPulse() { pressFromOrchestra({ autoPlay: true }); },
+      onEnter,
+      onLeave,
+      syncMuted,
+      pressFromOrchestra,
+      getLastPressedMeta: () => lastPressedMeta,
+      hasPressed: () => hasPressedOnce
+    };
+  })();
+
+  /* =====================================================================
    * 11. 主控制器、UI 绑定与统一驱动循环
    * ===================================================================== */
   const engines = {
@@ -15676,7 +15797,8 @@
     radio: RadioEngine,
     checkbox: CheckboxEngine,
     meter: MeterEngine,
-    details: DetailsEngine
+    details: DetailsEngine,
+    vinyl: VinylWorkshopEngine
   };
 
   const stageLegend = document.getElementById('stage-legend');
@@ -15702,8 +15824,6 @@
   const soloInstDot = document.getElementById('solo-inst-dot');
   const soloInstSelect = document.getElementById('solo-inst-select');
   const soloPreviewBtn = document.getElementById('solo-preview-btn');
-  const soloFlowBtn = document.getElementById('solo-flow-btn');
-  const soloFlowInput = document.getElementById('solo-flow-input');
 
   const SOLO_ALL_INSTRUMENTS = [
     // 本地离线真乐器（9 套，断网秒载）
@@ -15749,18 +15869,12 @@
     }
 
     const grpExtra = document.createElement('optgroup');
-    grpExtra.label = '原味经典与 Flow 自定义';
+    grpExtra.label = '经典原味对照';
 
     const optSynth = document.createElement('option');
     optSynth.value = 'synth';
     optSynth.textContent = '1.0 原味波形/物理声效';
     grpExtra.appendChild(optSynth);
-
-    const optCustom = document.createElement('option');
-    optCustom.value = 'custom';
-    optCustom.disabled = true;
-    optCustom.textContent = 'Flow 音色 (未导入)';
-    grpExtra.appendChild(optCustom);
 
     soloInstSelect.appendChild(grpExtra);
   }
@@ -15775,41 +15889,18 @@
 
     const eng = state.engine;
     const curInst = AudioEngine.getActiveInst(eng);
-    const sym = OrchestraEngine.getAudioEngine();
-    const customInfo = sym && sym.getSoloCustomSampleInfo ? sym.getSoloCustomSampleInfo(eng) : null;
 
     if (soloInstSelect) {
-      const customOpt = soloInstSelect.querySelector('option[value="custom"]');
-      if (customOpt) {
-        if (customInfo) {
-          customOpt.disabled = false;
-          const shortName = customInfo.name.length > 8 ? customInfo.name.slice(0, 8) + '…' : customInfo.name;
-          customOpt.textContent = `Flow: ${shortName} (${customInfo.noteName})`;
-        } else {
-          customOpt.disabled = true;
-          customOpt.textContent = 'Flow 音色 (未导入)';
-        }
-      }
       if (soloInstSelect.querySelector(`option[value="${curInst}"]`)) {
         soloInstSelect.value = curInst;
       }
     }
 
-    if (soloFlowBtn) {
-      soloFlowBtn.classList.toggle('has-custom', Boolean(customInfo));
-      soloFlowBtn.title = customInfo
-        ? `已加载 ${customInfo.name}（基频 ${customInfo.noteName} ${customInfo.detectedHz}Hz，校音 ${customInfo.detuneCents >= 0 ? '+' : ''}${customInfo.detuneCents}c，切除静音 ${customInfo.trimmedMs}ms）`
-        : '为当前独奏舞台导入 Flow Music 或本地音频单音，自动切除静音并校平至 A4=440Hz';
-    }
-
     if (soloInstDot) {
-      soloInstDot.classList.remove('is-loading', 'is-flow', 'is-synth');
+      soloInstDot.classList.remove('is-loading', 'is-synth');
       if (curInst === 'synth') {
         soloInstDot.classList.add('is-synth');
         soloInstDot.title = '1.0 原味原生声学合成器';
-      } else if (curInst === 'custom') {
-        soloInstDot.classList.add('is-flow');
-        soloInstDot.title = customInfo ? `Flow 自定义音色：${customInfo.name}` : 'Flow 自定义音色';
       } else if (soloInstLoadState[curInst] === 'loading') {
         soloInstDot.classList.add('is-loading');
         soloInstDot.title = '正在解码/加载真实乐器采样…';
@@ -15897,12 +15988,15 @@
     const prevEngine = state.engine;
     if (prevEngine === 'orchestra' && engineId !== 'orchestra') {
       OrchestraEngine.onLeave();
+    } else if (prevEngine === 'vinyl' && engineId !== 'vinyl') {
+      VinylWorkshopEngine.onLeave();
     }
     DetailsEngine.clearDomino();
     state.engine = engineId;
     state.lastHoverEl = null;
 
     document.body.classList.toggle('engine-orchestra', engineId === 'orchestra');
+    document.body.classList.toggle('engine-vinyl', engineId === 'vinyl');
 
     document.querySelectorAll('.engine-tab').forEach((tab) => {
       tab.classList.toggle('active', tab.dataset.engine === engineId);
@@ -15939,9 +16033,11 @@
 
     if (engineId === 'orchestra') {
       OrchestraEngine.onEnter();
+    } else if (engineId === 'vinyl') {
+      VinylWorkshopEngine.onEnter();
     } else {
       const chosen = AudioEngine.getActiveInst(engineId);
-      if (state.soundEnabled && chosen !== 'synth' && chosen !== 'custom') {
+      if (state.soundEnabled && chosen !== 'synth') {
         const sym = AudioEngine.ensureSymphonyReadyForSolo(chosen);
         if (sym && prevEngine !== engineId) {
           sym.ensureSoloInstrumentReady(chosen, 360).then(() => {
@@ -15990,7 +16086,8 @@
     btnSound.classList.toggle('active', state.soundEnabled);
     soundText.textContent = state.soundEnabled ? '声音' : '已静音';
     OrchestraEngine.syncMuted(!state.soundEnabled);
-    if (state.soundEnabled && state.engine !== 'orchestra') {
+    VinylWorkshopEngine.syncMuted(!state.soundEnabled);
+    if (state.soundEnabled && state.engine !== 'orchestra' && state.engine !== 'vinyl') {
       AudioEngine.ensure();
       AudioEngine.playPluck(440, 0.18, 0.4);
     }
@@ -16019,7 +16116,7 @@
   // 事件绑定
   document.querySelectorAll('.engine-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
-      if (tab.dataset.engine !== 'orchestra') AudioEngine.ensure();
+      if (tab.dataset.engine !== 'orchestra' && tab.dataset.engine !== 'vinyl') AudioEngine.ensure();
       selectEngine(tab.dataset.engine);
     });
   });
@@ -16087,38 +16184,6 @@
       if (state.engine === 'orchestra') return;
       AudioEngine.ensure();
       AudioEngine.previewSolo(state.engine);
-    });
-  }
-
-  if (soloFlowInput) {
-    soloFlowInput.addEventListener('change', async () => {
-      const file = soloFlowInput.files && soloFlowInput.files[0];
-      soloFlowInput.value = '';
-      if (!file || state.engine === 'orchestra') return;
-      const eng = state.engine;
-      const sym = OrchestraEngine.getAudioEngine();
-      if (!sym) return;
-      sym.ensureContext();
-      sym.setMuted(!state.soundEnabled);
-      sym.setMasterVolume(state.orchVol / 100);
-      if (soloInstDot) {
-        soloInstDot.classList.remove('is-flow', 'is-synth');
-        soloInstDot.classList.add('is-loading');
-      }
-      try {
-        await sym.loadSoloCustomSampleFile(eng, file);
-        state.soloInst[eng] = 'custom';
-        syncSoloInstrumentUI();
-        updateLegend();
-        if (state.soundEnabled) {
-          AudioEngine.previewSolo(eng);
-        }
-      } catch (err) {
-        syncSoloInstrumentUI();
-        if (stageHint) {
-          stageHint.innerHTML = `Flow 音色导入失败：<strong>${err && err.message ? err.message : '音频解码失败'}</strong>`;
-        }
-      }
     });
   }
 
@@ -16199,18 +16264,23 @@
     if (guideBackdrop && guideBackdrop.classList.contains('open')) return;
 
     const k = e.key.toLowerCase();
+    if (k === '1') { selectEngine('orchestra'); return; }
+    else if (k === '2') { selectEngine('range'); return; }
+    else if (k === '3') { selectEngine('radio'); return; }
+    else if (k === '4') { selectEngine('checkbox'); return; }
+    else if (k === '5') { selectEngine('meter'); return; }
+    else if (k === '6') { selectEngine('details'); return; }
+    else if (k === '7') { selectEngine('vinyl'); return; }
+
+    // 第 7 舞台黑胶工坊内把 A-K 与 Space 留给黑胶台自身的黄铜直刻琴键与交互
+    if (state.engine === 'vinyl') return;
+
     if (k in KEY_TO_IDX) {
       e.preventDefault();
       hitKey(KEY_TO_IDX[k]);
       return;
     }
-    if (k === '1') selectEngine('orchestra');
-    else if (k === '2') selectEngine('range');
-    else if (k === '3') selectEngine('radio');
-    else if (k === '4') selectEngine('checkbox');
-    else if (k === '5') selectEngine('meter');
-    else if (k === '6') selectEngine('details');
-    else if (k === 'x') toggleRawMode();
+    if (k === 'x') toggleRawMode();
     else if (k === 'v') toggleIsoMode();
     else if (k === 'm' && state.engine === 'orchestra') {
       e.preventDefault();
@@ -16230,13 +16300,6 @@
   MeterEngine.build();
   DetailsEngine.build();
   selectEngine('orchestra');
-
-  // 零 <canvas> 运行时徽章校验
-  const canvasCount = document.querySelectorAll('canvas').length;
-  const zeroBadge = document.getElementById('zero-canvas-badge');
-  if (zeroBadge) {
-    zeroBadge.textContent = `${canvasCount} CANVAS`;
-  }
 
   // 主动画驱动循环
   let lastFrameMs = performance.now();
@@ -16262,7 +16325,7 @@
       secStartMs = nowMs;
     }
 
-    if (state.engine !== 'orchestra') {
+    if (state.engine !== 'orchestra' && state.engine !== 'vinyl') {
       BrowserMeta.update(nowMs, state.activityLevel);
     }
     Inspector.render();

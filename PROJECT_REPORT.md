@@ -14,12 +14,14 @@ flowchart TD
     Hub -->|"独立新标签满血打开"| C2["contestant-2/index.html<br/>2号选手：声纹凿刻仪 1924<br/>（零素材物理沟槽声学仿真台）"]
     Hub -->|"独立新标签满血打开"| C3["contestant-3/index.html<br/>3号选手：本页正在越狱<br/>（六幕破壁元网页机关剧场）"]
 
-    subgraph Engine1["1号选手核心引擎（零 Canvas）"]
-        E1A["1,326 个原生 DOM 控件<br/>range / radio / checkbox / meter / 12层 details"]
-        E1B["离散傅里叶波表合成<br/>Web Audio PeriodicWave"]
-        E1C["纯素颜透视 / 3D 浮雕 / 动态 Title 波形"]
-        E1A --> E1B
-        E1A --> E1C
+    subgraph Engine1["1号选手 2.0 联合交响架构（零 Canvas）"]
+        E1O["首屏 表单交响厅 orchestra<br/>318 活体原生控件同屏分声部合奏"]
+        E1DSP["2号协力：SymphonyAudioEngine<br/>音频解码 / SMF MIDI / 4路分频静音 / 纯表单重演"]
+        E1DIR["3号协力：SymphonyDirectorPack<br/>3首四声部演示曲 / 全局拖放幕 / 实况导演"]
+        E1A["保留原 5 大独奏引擎（1,326 控件）<br/>纯素颜 X / 3D 浮雕 V / DOM 探针"]
+        E1DSP --> E1O
+        E1DIR --> E1O
+        E1O --> E1A
     end
 
     subgraph Engine2["2号选手核心引擎（零外链素材）"]
@@ -51,7 +53,7 @@ flowchart TD
 | 目录 / 文件路径 | 大小 / 行数 | 核心职责 |
 | --- | --- | --- |
 | `html-arena/index.html` | 27,437 B / 854 行 | **赛事裁判打分总台**：展示三强参赛卡片与必玩指引、支持独立新标签满血启动作品、内置 6 维度加权打分器、实时排行榜、纯原生 SVG 六维雷达图、本地 `localStorage` 持久化与评委报告一键复制。 |
-| `html-arena/contestant-1/index.html` | 115,075 B / 3,532 行 | **1号选手《万物皆表单 · 原生 HTML 控件炼金仪》**：在严格 0 `<canvas>` / 0 WebGL 约束下，由 1,326 个真实原生 HTML 表单/仪表/折叠元素驱动磁流滑块、单选框实时 DFT 傅里叶合成琴、三态复选框 3D 土星光影、原生三色 `<meter>` 海啸与 12 层嵌套 `<details>` 折纸虹膜。 |
+| `html-arena/contestant-1/index.html` | 405,733 B / 11,570 行 | **1号选手《万物皆表单 2.0 · 原生控件交响音乐厅》**（1号+2号+3号三方协作升级）：严格 0 `<canvas>` / 0 外链，完整保留原 5 大独奏引擎，新增首屏「表单交响厅」支持上传任意音频（MP3/WAV/OGG/M4A/FLAC）与 MIDI 乐谱、四路硬件分频真静音、原曲↔纯表单重演交叉混音、3 首内置演示交响曲及反向交互控音。 |
 | `html-arena/contestant-2/index.html` | 158,071 B / 4,313 行 | **2号选手《声纹凿刻仪 · PHONO-LATHE 1924》**：纯内存实时构建 18 圈连续螺旋物理沟槽、划痕脉冲、极坐标热翘曲与针尖积灰场，搭配 40× 暗场显微目镜、搓盘/划痕/烤弯/落尘工具、1924 号角/1972 动磁/1989 激光干涉三唱头、逆向密文盘与文字笔画直刻 `.wav` 导出。 |
 | `html-arena/contestant-3/index.html` | 144,543 B / 4,495 行 | **3号选手《本页正在越狱》**：开场伪装为静态交付验收单并 2 秒内触发按钮叛变，串联文字选中显影、剪贴板跨墙走私、真实窗口缩放挤压、活体 `<style>` 手术台、光标拷锁与右键蒸发秩序官、切屏量子偷渡以及终章真实 DOM 物理拆解沙盒。 |
 | `html-arena/PROJECT_REPORT.md` | 本文档 | **项目中文汇报文档**：记录架构、文件职责、调用链、实机验收测试结果、运行日志排查说明及变更历史。 |
@@ -71,13 +73,18 @@ flowchart TD
   -> 点击「一键复制评分结果」 -> buildExportText() -> navigator.clipboard.writeText()（失败降级 textarea copy）
 ```
 
-### 3.2 1号选手（零 Canvas 原生控件）核心调用链
+### 3.2 1号选手 2.0（上传曲子 · 多控件交响合奏）核心调用链
 ```text
-页面加载 -> 初始化 5 套原生控件阵列（176 range / 480 radio / 448 checkbox / 192 meter / 28 嵌套 details）
-  -> requestAnimationFrame 主循环按当前物理法则计算离散场值
-  -> 写回原生 DOM 属性（value / checked / indeterminate / open / transform）
-  -> 单选琴模式下执行 32 点离散傅里叶变换（DFT） -> 构造 Web Audio PeriodicWave
-  -> 键盘 A-K / 鼠标拨弦触发实时声学发声，并同步刷新 document.title Unicode 波形与内联 SVG Favicon
+用户拖入/上传 MP3/WAV/MIDI 文件 或 选播 3 首内置示范曲
+  -> SymphonyAudioEngine.loadAudioFile() 自动识别音频(decodeAudioData) 或 MIDI(SMF 二进制解析)
+  -> 音频经 4 路相位对齐硬件分频(bass/chord/lead/drums) + 前置 sourceAnalyser 实时提取 24段频谱 / 12半音 Chroma / NSDF 主频 / 鼓点瞬态
+  -> requestAnimationFrame 读取统一 60fps 帧数据 -> 脏值跳过(Dirty-Check) 同步驱动 318 个原生控件：
+     - 168 × <radio> 示波琴（手划改曲线 -> 24点 DFT 实时更新 PeriodicWave 音色）
+     - 72 × <checkbox> 三态灯阵（点击/划过 -> 自动锁调五声音阶即兴加花）
+     - 36 × <range> 贝斯磁场（按住拖拽 -> masterDjFilter 共振扫频 + StereoPanner 声像）
+     - 24 × <meter> 原生三色峡谷（悬停单柱 -> peaking 滤波 +7dB 频段聚焦）
+     - 4 × <details> 声部闸门（手动合上 -> setStemMute 真静音对应分频/乐器总线）
+  -> 交叉推子 setMixRatio(0..1) 支持原曲平滑过渡至 100% 纯表单实时重演；SymphonyDirector 同步驱动实况播报与浏览器标签栏频谱
 ```
 
 ### 3.3 2号选手（物理黑胶沟槽仿真）核心调用链
@@ -118,6 +125,8 @@ node "C:\Users\smart\.gemini\antigravity\brain\c2b33a88-7cda-4e41-8e35-6768836cb
 | `TC-04` | 1号选手零 Canvas 硬约束运行时验证（活体 DOM `canvas` 数与控件总数） | `canvasCountLive = 0`，原生控件 `1,326` 个，标题实时跳动 `▃▂▅▆▃▄ 万物皆表单` | 通过 |
 | `TC-05` | `file://` 协议真机无头 Chrome 渲染零异常校验（`Runtime.exceptionThrown` + `console.error`） | 4 个页面未捕获异常 `0`、控制台错误 `0` | 通过 |
 | `TC-06` | `1440×900` 桌面视口布局与溢流校验及人工视觉截图复审 | 3 份参赛作品均精准 `1440×900` 零横纵溢出；裁判总台无横向溢出（`1425/1425`），视觉排布清晰 | 通过 |
+| `TC-07` | 1号 2.0 端到端真机验收：内置曲目播放 + `<details>` 声部静音 + `X` 纯素颜 + `V` 3D 浮雕 | 314+ 活体原生控件、`canvasCountLive = 0`、标题实时跳动、25/28 `<meter>` 活跃、`bass` 闸门闭合生效、0 异常 | 通过 |
+| `TC-08` | 1号 2.0 真实文件上传验收：通过 CDP 喂入合成 `.wav` 音频（并拉满 100% 纯表单重演）与标准 `.mid` MIDI 文件 | WAV 自动解码播放且进度推进、纯表单重演无异常；MIDI 自动解析演奏；`1280×720` 与 `1440×900` 均零溢出、0 控制台报错 | 通过 |
 
 ---
 
@@ -137,6 +146,8 @@ node "C:\Users\smart\.gemini\antigravity\brain\c2b33a88-7cda-4e41-8e35-6768836cb
 
 | 日期 | 变更内容 | 涉及文件 | 变更原因 |
 | --- | --- | --- | --- |
+| 2026-12-13 | 三方联合升级 1号《万物皆表单 2.0 · 原生控件交响音乐厅》（新增音频/MIDI 上传拆轨合奏、四路分频真静音、纯表单重演、3 首演示曲与破壁导演）并提交 PR #4 | `html-arena/contestant-1/index.html`, `html-arena/PROJECT_REPORT.md` | 响应评委对冠军作品“上传曲子多组件联袂演奏”的进化期望，基于 `v1.0-arena` 标签独立分支交付以支持随时一键回滚 |
+| 2026-12-13 | 合并 PR #1–#3 至 `main` 并推送 `v1.0-arena` 正式回滚基线标签 | Git 远端仓库 `phhde2006/html-arena` | 锁定三强初始赛果基线，保障后续 2.0 迭代可随时安全回滚 |
 | 2026-12-13 | 归档评委最终打分榜单与冠军裁定（1号 91.0 分夺冠、3号 90.8 分亚军、2号 89.8 分季军） | `html-arena/PROJECT_REPORT.md` | 完成本次擂台赛正式评奖闭环与赛后演进方向记录 |
 | 2026-12-13 | 编写赛事项目中文汇报文档，归档架构、调用链与实机验收数据 | `html-arena/PROJECT_REPORT.md` | 遵循项目交付文档规范，完整沉淀本次三方创意擂台赛工程信息 |
 | 2026-12-13 | 开发交互式裁判打分总台（6 维加权评分、SVG 雷达图、排名与结果复制） | `html-arena/index.html` | 方便评委一站式满血启动三份作品并实时完成打分决胜 |

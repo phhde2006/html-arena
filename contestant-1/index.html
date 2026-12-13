@@ -2234,7 +2234,8 @@
                   <input type="file" id="orch-file-input" accept="audio/*,.mid,.midi,.mp3,.wav,.ogg,.m4a,.flac" data-orch-role="曲目上传入口 <input type=file>">
                 </label>
                 <div class="orch-score-group" id="orch-score-group" aria-label="内置示范曲选择">
-                  <button type="button" class="orch-score-btn active" data-score="canon">表单卡农</button>
+                  <button type="button" class="orch-score-btn active" data-score="huahai">花海伴奏</button>
+                  <button type="button" class="orch-score-btn" data-score="canon">表单卡农</button>
                   <button type="button" class="orch-score-btn" data-score="neon_jazz">芯片爵士</button>
                   <button type="button" class="orch-score-btn" data-score="origami_finale">星际折纸</button>
                 </div>
@@ -7645,7 +7646,219 @@
     ]);
   }
 
+  // -------------------------------------------------------------------------
+  // 曲目 4：huahai — 《花海 · 副歌英伦伴奏》（A 大调，74 BPM，12 小节 / 38.92s）
+  // 致敬经典慢板英伦摇滚钢琴柱式伴奏 + 顺阶下行贝斯 + 高音水晶海浪琶音
+  // -------------------------------------------------------------------------
+  function buildHuahaiChorusScore() {
+    const b = createScoreBuilder({
+      id: 'huahai',
+      title: '花海 · 副歌英伦伴奏',
+      subtitle: 'A 大调 · 74 BPM · 钢琴柱式与顺阶下行贝斯四声部伴奏',
+      tag: '抒情伴奏',
+      bpm: 74,
+      totalBeats: 48, // 12 小节 × 4 拍 = 38.92 秒（前奏铺垫 → 两遍递进副歌 → 尾声回响）
+    });
+
+    // 精编 A 大调声部连接和弦库（零生硬跳跃，含点睛离调 C#7 与挂留 E7sus4）
+    const C = {
+      A:      { bass: 45, chord: [57, 61, 64],     hi: [69, 73, 76, 81], arp: [76, 73, 71, 69, 71, 73, 76, 81] },
+      Aadd9:  { bass: 45, chord: [57, 59, 61, 64], hi: [71, 73, 76, 81], arp: [73, 76, 81, 83, 81, 76, 73, 71] },
+      EGsh:   { bass: 44, chord: [56, 59, 64],     hi: [68, 71, 76, 80], arp: [76, 71, 68, 71, 76, 80, 76, 71] },
+      Fshm7:  { bass: 42, chord: [57, 61, 64, 66], hi: [69, 73, 76, 78], arp: [78, 76, 73, 69, 73, 76, 78, 81] },
+      E:      { bass: 40, chord: [56, 59, 64],     hi: [68, 71, 76, 80], arp: [76, 71, 68, 71, 76, 71, 76, 80] },
+      E6:     { bass: 40, chord: [56, 59, 61, 64], hi: [68, 73, 76, 80], arp: [76, 73, 71, 68, 71, 73, 76, 80] },
+      Dmaj7:  { bass: 50, chord: [57, 61, 62, 66], hi: [69, 73, 74, 78], arp: [78, 76, 74, 73, 69, 73, 74, 78] },
+      ACsh:   { bass: 49, chord: [57, 61, 64],     hi: [69, 73, 76],     arp: [76, 73, 69, 73] },
+      Csh7:   { bass: 49, chord: [56, 59, 61, 65], hi: [68, 71, 73, 77], arp: [77, 73, 71, 68] },
+      Bm7:    { bass: 47, chord: [57, 59, 62, 66], hi: [69, 71, 74, 78], arp: [74, 73, 71, 69, 71, 74, 78, 76] },
+      DE:     { bass: 40, chord: [57, 62, 66],     hi: [69, 74, 78],     arp: [78, 74, 71, 69] },
+      E7sus4: { bass: 40, chord: [57, 59, 62, 64], hi: [69, 71, 74, 76], arp: [76, 74, 71, 69] },
+      E7:     { bass: 40, chord: [56, 59, 62, 64], hi: [68, 71, 74, 76], arp: [76, 74, 71, 68] },
+    };
+
+    // 辅助：慢板英伦摇滚钢琴柱式伴奏（强-弱-次强-弱，细腻错指扫弦感）
+    function playPianoPulse(startBeat, beatsLen, ch, baseVel, highVoicing) {
+      const steps = Math.round(beatsLen * 2); // 八分音符柱式推进
+      const voicing = highVoicing ? ch.hi : ch.chord;
+      for (let s = 0; s < steps; s += 1) {
+        const beat = startBeat + s * 0.5;
+        const accent = s === 0 ? 1.0 : (s % 2 === 0 ? 0.86 : 0.72);
+        b.addChord(beat, 0.48, voicing, baseVel * accent, { strum: 0.018, gate: 0.94 });
+      }
+    }
+
+    // 辅助：深沉弹性贝斯（带标志性八分切分托底）
+    function playBassSegment(startBeat, beatsLen, bassMidi, vel, activeGroove) {
+      b.addNote(startBeat, Math.min(1.4, beatsLen * 0.72), bassMidi, vel, 'bass', { gate: 0.92 });
+      if (activeGroove && beatsLen >= 2) {
+        b.addNote(startBeat + 1.5, 0.48, bassMidi + 12, vel * 0.72, 'bass', { gate: 0.82 });
+      } else if (beatsLen >= 1.5) {
+        b.addNote(startBeat + 1.0, 0.92, bassMidi, vel * 0.82, 'bass', { gate: 0.88 });
+      }
+    }
+
+    // 辅助：周氏慢板英伦摇滚标志性鼓组（咚—哒—咚咚—哒 + 踩镲呼吸）
+    function playBritpopDrums(barStart, energyLevel, hasCrash, hasFill) {
+      const kVel = 0.78 + energyLevel * 0.16;
+      const sVel = 0.72 + energyLevel * 0.18;
+      const hVel = 0.40 + energyLevel * 0.16;
+
+      if (hasCrash) {
+        b.addDrum(barStart, DRUM_MIDI.CRASH, 0.78 + energyLevel * 0.14, 1.2);
+      }
+
+      // 底鼓：拍 0（重）、拍 1.75（切分）、拍 2.5（回踢）
+      b.addDrum(barStart + 0.0, DRUM_MIDI.KICK, kVel, 0.35);
+      b.addDrum(barStart + 1.75, DRUM_MIDI.KICK, kVel * 0.74, 0.24);
+      b.addDrum(barStart + 2.5, DRUM_MIDI.KICK, kVel * 0.88, 0.30);
+      if (energyLevel >= 0.75) {
+        b.addDrum(barStart + 3.5, DRUM_MIDI.KICK, kVel * 0.68, 0.22);
+      }
+
+      // 军鼓：拍 1 & 拍 3 厚实深情反拍
+      b.addDrum(barStart + 1.0, DRUM_MIDI.SNARE, sVel, 0.30);
+      b.addDrum(barStart + 3.0, DRUM_MIDI.SNARE, sVel * 1.04, 0.32);
+
+      // 踩镲：第一遍副歌八分，第二遍高潮十六分流动
+      const hatStep = energyLevel >= 0.75 ? 0.25 : 0.5;
+      const hatEnd = hasFill ? 3.25 : 4.0;
+      for (let t = 0; t < hatEnd - 0.01; t += hatStep) {
+        if (hasCrash && t === 0) continue;
+        const isMain = Math.abs(t - Math.round(t)) < 0.02;
+        const isOpen = energyLevel >= 0.75 && Math.abs(t - 3.75) < 0.02;
+        b.addDrum(
+          barStart + t,
+          isOpen ? DRUM_MIDI.OPEN_HAT : DRUM_MIDI.CLOSED_HAT,
+          hVel * (isMain ? 1.0 : 0.66),
+          isOpen ? 0.28 : 0.14
+        );
+      }
+
+      // 乐段末经典过门滚鼓
+      if (hasFill) {
+        b.addDrum(barStart + 3.25, DRUM_MIDI.SNARE, 0.56, 0.18);
+        b.addDrum(barStart + 3.5, DRUM_MIDI.SNARE, 0.68, 0.18);
+        b.addDrum(barStart + 3.75, DRUM_MIDI.SNARE, 0.84, 0.22);
+        b.addDrum(barStart + 3.75, DRUM_MIDI.KICK, 0.72, 0.22);
+      }
+    }
+
+    // =========================================================================
+    // 第 1 段（Bar 0–1，拍 0–8）：序幕 · 海浪钢琴轻启，酝酿推入副歌
+    // =========================================================================
+    // Bar 0: Dmaj7 清澈十六分海浪分解
+    b.addNote(0, 3.8, C.Dmaj7.bass, 0.62, 'bass', { gate: 0.94 });
+    b.addChord(0, 1.9, C.Dmaj7.chord, 0.48, { strum: 0.05 });
+    b.addChord(2, 1.9, C.Dmaj7.chord, 0.52, { strum: 0.04 });
+    const introArp0 = [69, 73, 74, 78, 81, 78, 76, 74, 73, 74, 78, 76, 74, 73, 69, 73];
+    for (let i = 0; i < introArp0.length; i += 1) {
+      b.addNote(i * 0.25, 0.34, introArp0[i], 0.44 + (i % 4 === 0 ? 0.12 : 0), 'lead', { gate: 0.92 });
+    }
+    // Bar 1: E7sus4 -> E7 八分柱式渐强 + 推进滚军鼓
+    b.addNote(4, 1.9, C.E7sus4.bass, 0.68, 'bass');
+    b.addNote(6, 1.9, C.E7.bass, 0.78, 'bass');
+    playPianoPulse(4, 2, C.E7sus4, 0.54, false);
+    playPianoPulse(6, 2, C.E7, 0.66, false);
+    b.addPhrase(4, [
+      [76, 0.5, 0.85], [74, 0.5, 0.80], [71, 0.5, 0.78], [74, 0.5, 0.86],
+      [76, 0.5, 0.92], [74, 0.5, 0.88], [76, 0.5, 0.95], [80, 0.5, 1.00],
+    ], 'lead', 0.62, { gate: 0.94 });
+    // 渐强军鼓推入副歌第一拍
+    for (let s = 0; s < 4; s += 1) {
+      b.addDrum(6 + s * 0.5, DRUM_MIDI.SNARE, 0.42 + s * 0.13, 0.24);
+      if (s >= 2) b.addDrum(6 + s * 0.5, DRUM_MIDI.KICK, 0.58 + s * 0.1, 0.24);
+    }
+
+    // =========================================================================
+    // 第 2 段（Bar 2–5，拍 8–24）：副歌 I · 经典顺阶下行伴奏（A→E/G#→F#m7→E→Dmaj7→A/C#→C#7→Bm7→E7）
+    // =========================================================================
+    const chorus1Segments = [
+      { start: 8,  len: 2, ch: C.A,      lead: [[76, 0.5], [73, 0.5], [71, 0.5], [73, 0.5]] },
+      { start: 10, len: 2, ch: C.EGsh,   lead: [[76, 0.5], [80, 0.5], [76, 0.5], [71, 0.5]] },
+      { start: 12, len: 2, ch: C.Fshm7,  lead: [[73, 0.5], [76, 0.5], [78, 0.5], [76, 0.5]] },
+      { start: 14, len: 2, ch: C.E,      lead: [[71, 0.5], [76, 0.5], [74, 0.5], [71, 0.5]] },
+      { start: 16, len: 2, ch: C.Dmaj7,  lead: [[74, 0.5], [78, 0.5], [76, 0.5], [73, 0.5]] },
+      { start: 18, len: 1, ch: C.ACsh,   lead: [[76, 0.5], [73, 0.5]] },
+      { start: 19, len: 1, ch: C.Csh7,   lead: [[77, 0.5], [73, 0.5]] }, // 离调点睛 E#5 -> C#5
+      { start: 20, len: 2, ch: C.Bm7,    lead: [[74, 0.5], [73, 0.5], [71, 0.5], [74, 0.5]] },
+      { start: 22, len: 1, ch: C.E7sus4, lead: [[76, 0.5], [74, 0.5]] },
+      { start: 23, len: 1, ch: C.E7,     lead: [[76, 0.5], [80, 0.5]] },
+    ];
+    for (let i = 0; i < chorus1Segments.length; i += 1) {
+      const seg = chorus1Segments[i];
+      playPianoPulse(seg.start, seg.len, seg.ch, 0.66, false);
+      playBassSegment(seg.start, seg.len, seg.ch.bass, 0.84, true);
+      b.addPhrase(seg.start, seg.lead, 'lead', 0.64, { gate: 0.93 });
+    }
+    playBritpopDrums(8,  0.45, true,  false);
+    playBritpopDrums(12, 0.50, false, false);
+    playBritpopDrums(16, 0.55, true,  false);
+    playBritpopDrums(20, 0.62, false, true);
+
+    // =========================================================================
+    // 第 3 段（Bar 6–9，拍 24–40）：副歌 II · 高八度海浪琶音爆发 + 情感转折 C#7 -> F#m7
+    // =========================================================================
+    const chorus2Segments = [
+      { start: 24, len: 2, ch: C.Aadd9, arp: [76, 81, 83, 81, 76, 73, 76, 81] },
+      { start: 26, len: 2, ch: C.EGsh,  arp: [76, 80, 83, 80, 76, 71, 76, 80] },
+      { start: 28, len: 2, ch: C.Fshm7, arp: [78, 81, 85, 81, 78, 76, 73, 76] },
+      { start: 30, len: 2, ch: C.E6,    arp: [76, 80, 83, 80, 76, 73, 71, 76] },
+      { start: 32, len: 2, ch: C.Dmaj7, arp: [74, 78, 81, 85, 81, 78, 76, 74] },
+      { start: 34, len: 1, ch: C.Csh7,  arp: [73, 77, 80, 83] }, // 爆发点睛离调
+      { start: 35, len: 1, ch: C.Fshm7, arp: [81, 78, 76, 73] }, // 瞬间转小调催泪呼应
+      { start: 36, len: 2, ch: C.Bm7,   arp: [74, 78, 81, 78, 74, 73, 71, 74] },
+      { start: 38, len: 1, ch: C.DE,    arp: [78, 76, 74, 71] },
+      { start: 39, len: 1, ch: C.E7,    arp: [76, 80, 83, 80] },
+    ];
+    for (let i = 0; i < chorus2Segments.length; i += 1) {
+      const seg = chorus2Segments[i];
+      playPianoPulse(seg.start, seg.len, seg.ch, 0.76, false);
+      // 首拍叠加高音弦乐柱式垫音，拉开副歌厚度
+      b.addChord(seg.start, seg.len, seg.ch.hi, 0.56, { strum: 0.025, gate: 0.96 });
+      playBassSegment(seg.start, seg.len, seg.ch.bass, 0.92, true);
+      for (let k = 0; k < seg.arp.length; k += 1) {
+        const vel = k % 4 === 0 ? 0.78 : (k % 2 === 0 ? 0.68 : 0.58);
+        b.addNote(seg.start + k * 0.25, 0.30, seg.arp[k], vel, 'lead', { gate: 0.92 });
+      }
+    }
+    playBritpopDrums(24, 0.85, true,  false);
+    playBritpopDrums(28, 0.88, false, false);
+    playBritpopDrums(32, 0.95, true,  false);
+    playBritpopDrums(36, 1.00, true,  true);
+
+    // =========================================================================
+    // 第 4 段（Bar 10–11，拍 40–48）：尾声 · 回归主调 Aadd9 与水晶海风余韵
+    // =========================================================================
+    b.addDrum(40, DRUM_MIDI.CRASH, 0.76, 1.4);
+    b.addDrum(40, DRUM_MIDI.KICK, 0.80, 0.4);
+    b.addNote(40, 3.8, C.Aadd9.bass, 0.74, 'bass', { gate: 0.96 });
+    b.addChord(40, 3.8, C.Aadd9.chord, 0.62, { strum: 0.055, gate: 0.96 });
+    b.addPhrase(40, [
+      [81, 0.5, 0.86], [76, 0.5, 0.78], [73, 0.5, 0.74], [71, 0.5, 0.70],
+      [73, 0.5, 0.74], [76, 0.5, 0.72], [81, 1.0, 0.76],
+    ], 'lead', 0.66, { gate: 0.95 });
+
+    // Bar 11 轻柔收束回环（Dmaj7 -> E7sus4）
+    b.addNote(44, 1.9, C.Dmaj7.bass, 0.58, 'bass', { gate: 0.92 });
+    b.addNote(46, 1.9, C.E7sus4.bass, 0.54, 'bass', { gate: 0.92 });
+    b.addChord(44, 1.9, C.Dmaj7.chord, 0.48, { strum: 0.05 });
+    b.addChord(46, 1.9, C.E7sus4.chord, 0.45, { strum: 0.05 });
+    b.addPhrase(44, [
+      [78, 0.5, 0.72], [76, 0.5, 0.66], [74, 0.5, 0.62], [73, 0.5, 0.60],
+      [76, 0.75, 0.64], [74, 0.75, 0.58], [73, 0.5, 0.52],
+    ], 'lead', 0.56, { gate: 0.94 });
+
+    return b.build([
+      { startBeat: 0,  endBeat: 8,  label: '序幕 · 海浪钢琴轻启',     mood: 'intro',   cue: 'Dmaj7→E7 钢琴分解与滚鼓推入副歌' },
+      { startBeat: 8,  endBeat: 24, label: '副歌 I · 顺阶下行伴奏',   mood: 'groove',  cue: 'A→E/G#→F#m7→E→D→C#7→Bm7→E 经典伴奏织体' },
+      { startBeat: 24, endBeat: 40, label: '副歌 II · 浪涌高潮弦乐',  mood: 'peak',    cue: '高八度十六分水晶琶音与英伦摇滚鼓组全开' },
+      { startBeat: 40, endBeat: 48, label: '尾声 · 主调海风余韵',     mood: 'resolve', cue: '落回 Aadd9 主和弦与水晶泛音无缝回环' },
+    ]);
+  }
+
   const SCORES = Object.freeze([
+    buildHuahaiChorusScore(),
     buildCanonScore(),
     buildNeonJazzScore(),
     buildOrigamiFinaleScore(),
@@ -10069,8 +10282,8 @@
         }
       });
 
-      // 默认预加载第 1 首《表单卡农》（静默待命，点击即开演）
-      loadBuiltinScore('canon', false);
+      // 默认预加载《花海 · 副歌英伦伴奏》（静默待命，点击即开演）
+      loadBuiltinScore('huahai', false);
       if (metaCtrlsEl) metaCtrlsEl.textContent = String(countLiveControls());
       requestAnimationFrame(updateMeterLength);
     }

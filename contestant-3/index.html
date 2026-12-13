@@ -1,0 +1,4494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>标准网页交付验收单 v3.0 — 请审阅</title>
+<link id="dynamic-favicon" rel="icon" type="image/png" href="">
+<style id="live-stage-css"></style>
+<style>
+  :root {
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-serif: "Songti SC", "STSong", "NSimSun", "Noto Serif SC", Georgia, serif;
+    --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, "Courier New", monospace;
+
+    --bg: #EFECE4;
+    --surface: #FFFDF9;
+    --ink: #1C1C1F;
+    --muted: #6C6A64;
+    --line: #DDD7CB;
+    --accent: #2254D3;
+    --amber: #F5A623;
+    --mint: #38E8C6;
+    --danger: #FF4D5A;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--ink);
+    transition: background 0.7s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ================= 三段式主题演变 ================= */
+  body[data-theme="paper"] {
+    background:
+      radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.65), transparent 62%),
+      #ECE8DE;
+    color: #1C1C1F;
+  }
+
+  body[data-theme="blueprint"] {
+    background-color: #0B0E14;
+    background-image:
+      linear-gradient(rgba(120, 160, 220, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120, 160, 220, 0.055) 1px, transparent 1px),
+      radial-gradient(circle at 50% 0%, rgba(245, 166, 35, 0.095), transparent 58%);
+    background-size: 28px 28px, 28px 28px, 100% 100%;
+    color: #E7ECF5;
+  }
+
+  body[data-theme="finale"] {
+    background:
+      radial-gradient(circle at 18% 15%, rgba(245, 180, 72, 0.22), transparent 44%),
+      radial-gradient(circle at 82% 85%, rgba(56, 232, 198, 0.16), transparent 46%),
+      linear-gradient(150deg, #101521 0%, #161C2C 52%, #1E1A26 100%);
+    color: #F4F1EA;
+  }
+
+  /* 全屏庆祝与特效粒子层（HTML标签礼花） */
+  #fx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9100;
+  }
+
+  /* ================= 顶部剧场导控台 ================= */
+  #director-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 46px;
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    font-size: 12px;
+    user-select: none;
+    transition: all 0.5s ease;
+  }
+
+  body[data-theme="paper"] #director-bar {
+    background: rgba(236, 232, 222, 0.9);
+    border-bottom: 1px solid rgba(28, 28, 31, 0.08);
+    color: #7D786E;
+  }
+
+  body[data-theme="blueprint"] #director-bar,
+  body[data-theme="finale"] #director-bar {
+    background: rgba(11, 14, 20, 0.86);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #9FB0C8;
+  }
+
+  .bar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8B877D;
+    transition: all 0.3s;
+  }
+
+  body[data-theme="blueprint"] .status-dot {
+    background: var(--amber);
+    box-shadow: 0 0 10px var(--amber);
+    animation: pulseDot 1.8s infinite;
+  }
+
+  body[data-theme="finale"] .status-dot {
+    background: var(--mint);
+    box-shadow: 0 0 12px var(--mint);
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.8); }
+  }
+
+  /* 第 1 幕伪装期防剧透：默认折叠章节目录，点击“目录”或撕开页面后丝滑展开 */
+  .chapter-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    max-width: 60vw;
+    scrollbar-width: none;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+  .chapter-nav::-webkit-scrollbar { display: none; }
+
+  .chapter-nav.disguised {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-6px);
+  }
+
+  .chap-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: inherit;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    opacity: 0.65;
+  }
+
+  .chap-btn:hover {
+    opacity: 1;
+    background: rgba(128, 128, 128, 0.14);
+  }
+
+  .chap-btn.active {
+    opacity: 1;
+    font-weight: 600;
+    border-color: rgba(245, 166, 35, 0.45);
+    background: rgba(245, 166, 35, 0.14);
+    color: var(--amber);
+  }
+
+  body[data-theme="paper"] .chap-btn.active {
+    border-color: rgba(34, 84, 211, 0.3);
+    background: rgba(34, 84, 211, 0.08);
+    color: #2254D3;
+  }
+
+  .chap-btn.done::after {
+    content: "✓";
+    margin-left: 4px;
+    font-size: 10px;
+    color: var(--mint);
+  }
+
+  body[data-theme="paper"] .chap-btn.done::after {
+    color: #198754;
+  }
+
+  .bar-tools {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .tool-btn {
+    border: 1px solid rgba(128, 128, 128, 0.26);
+    background: transparent;
+    color: inherit;
+    font-size: 12px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .tool-btn:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  body[data-theme="paper"] .tool-btn:hover {
+    border-color: #2254D3;
+    color: #2254D3;
+  }
+
+  /* ================= 舞台主容器 ================= */
+  #stage-root {
+    position: relative;
+    width: 100%;
+    height: calc(100% - 46px);
+    margin-top: 46px;
+    overflow: hidden;
+  }
+
+  .act-scene {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 28px 94px;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+
+  .act-scene.active {
+    display: flex;
+    opacity: 1;
+  }
+
+  /* ================= 全局主角 Node#404 台词舱 ================= */
+  #narrator-dock {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    z-index: 8800;
+    width: min(780px, calc(100vw - 32px));
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 18px;
+    border-radius: 14px;
+    transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: auto;
+  }
+
+  #narrator-dock.hidden-dock {
+    opacity: 0;
+    transform: translate(-50%, 30px);
+    pointer-events: none;
+  }
+
+  body[data-theme="paper"] #narrator-dock {
+    background: rgba(22, 25, 34, 0.95);
+    color: #F4F1EA;
+    border: 1px solid rgba(245, 166, 35, 0.42);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24);
+  }
+
+  body[data-theme="blueprint"] #narrator-dock,
+  body[data-theme="finale"] #narrator-dock {
+    background: rgba(16, 21, 32, 0.92);
+    backdrop-filter: blur(14px);
+    color: #EDF2FA;
+    border: 1px solid rgba(245, 166, 35, 0.34);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  /* 活体角色 Node#404 头像 */
+  .node404-avatar {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #FFB83F, #DF7F12);
+    border: 2px solid #FFE2A8;
+    box-shadow: 0 0 18px rgba(245, 166, 35, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    animation: avatarBreathe 3s ease-in-out infinite;
+    transition: transform 0.25s ease;
+  }
+
+  .node404-avatar .eye {
+    width: 9px;
+    height: 11px;
+    background: #141720;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    transition: height 0.15s;
+  }
+
+  .node404-avatar .pupil {
+    width: 4px;
+    height: 4px;
+    background: #FFFDF9;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    left: 2.5px;
+    transition: transform 0.08s linear;
+  }
+
+  .node404-avatar[data-mood="panic"] {
+    animation: avatarShake 0.22s infinite;
+    background: linear-gradient(145deg, #FF6B73, #D9303E);
+    border-color: #FFD0D4;
+  }
+
+  .node404-avatar[data-mood="happy"] .eye {
+    height: 4px;
+    border-radius: 4px 4px 0 0;
+  }
+
+  .node404-avatar[data-mood="stealth"]::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 4px;
+    right: 4px;
+    height: 14px;
+    background: #0E131D;
+    border: 1px solid var(--mint);
+    border-radius: 4px;
+    opacity: 0.72;
+  }
+
+  @keyframes avatarBreathe {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-2px) scale(1.03); }
+  }
+
+  @keyframes avatarShake {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(-2px, 1px); }
+    75% { transform: translate(2px, -1px); }
+  }
+
+  .narrator-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .narrator-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--amber);
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .narrator-text {
+    font-size: 13.8px;
+    line-height: 1.52;
+    color: #F2F5FA;
+  }
+
+  .narrator-text strong {
+    color: #FFD166;
+    font-weight: 600;
+  }
+
+  .narrator-text code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(56, 232, 198, 0.14);
+    color: var(--mint);
+  }
+
+  /* 轻吐司层 */
+  #toast-layer {
+    position: fixed;
+    top: 58px;
+    right: 18px;
+    z-index: 9500;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+
+  .toast-item {
+    background: rgba(18, 22, 32, 0.95);
+    color: #F6F7FA;
+    border: 1px solid rgba(56, 232, 198, 0.42);
+    border-left: 3px solid var(--mint);
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    animation: toastIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    max-width: 350px;
+  }
+
+  .toast-item.achievement {
+    border-color: rgba(245, 166, 35, 0.58);
+    border-left-color: var(--amber);
+  }
+
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ================= 第 1 幕：极简公文伪装 + 选区显影 ================= */
+  #act-1 {
+    justify-content: center;
+    padding-top: 8px;
+  }
+
+  .paper-wrapper {
+    position: relative;
+    width: min(690px, calc(100vw - 44px));
+  }
+
+  /* 藏在公文纸正下方的暗黑蓝图底层（撕纸时先露出来！） */
+  .paper-underlay {
+    position: absolute;
+    inset: 4px;
+    border-radius: 6px;
+    background-color: #0B0E14;
+    background-image:
+      linear-gradient(rgba(56, 232, 198, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 232, 198, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border: 1px dashed rgba(245, 166, 35, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    color: var(--mint);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    z-index: 1;
+  }
+
+  .paper-sheet {
+    position: relative;
+    z-index: 3;
+    background: #FFFDF9;
+    border: 1px solid #DCD6C8;
+    border-radius: 4px;
+    padding: 34px 42px 30px;
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.03),
+      0 22px 54px rgba(34, 28, 18, 0.09);
+    transition: transform 0.85s cubic-bezier(0.55, 0.05, 0.32, 1), opacity 0.78s ease;
+    transform-origin: bottom left;
+  }
+
+  .paper-sheet.ripping {
+    transform: perspective(1200px) rotateX(24deg) rotateZ(-16deg) translate(-130px, 190px) scale(0.82);
+    opacity: 0;
+  }
+
+  .paper-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid #1C1C1F;
+    margin-bottom: 20px;
+  }
+
+  .paper-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #161618;
+  }
+
+  .paper-sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #777268;
+    margin-top: 6px;
+  }
+
+  .paper-stamp {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #2254D3;
+    border: 1.5px solid rgba(34, 84, 211, 0.55);
+    padding: 4px 10px;
+    border-radius: 3px;
+    transform: rotate(2deg);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .clause-list {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #2F2E2B;
+  }
+
+  .clause-item {
+    margin-bottom: 10px;
+  }
+
+  .clause-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #888276;
+    margin-right: 8px;
+  }
+
+  /* 核心机关 #1：同色隐形墨水 + ::selection 紫外显影 */
+  .secret-gap {
+    position: relative;
+    margin: 10px 0 14px;
+    padding: 11px 14px;
+    border-radius: 6px;
+    border: 1px dashed transparent;
+    transition: border-color 0.5s, background 0.5s;
+    cursor: text;
+  }
+
+  .secret-gap.hint-glow {
+    border-color: rgba(34, 84, 211, 0.34);
+    background: rgba(34, 84, 211, 0.03);
+    animation: subtlePulse 2.1s ease-in-out infinite;
+  }
+
+  @keyframes subtlePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(34, 84, 211, 0); }
+    50% { box-shadow: 0 0 0 6px rgba(34, 84, 211, 0.09); }
+  }
+
+  .secret-ink {
+    color: #FFFDF9;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    font-size: 14.5px;
+    user-select: text;
+  }
+
+  .secret-ink::selection {
+    background: #FF4D5A;
+    color: #FFFFFF;
+  }
+
+  .secret-ink.revealed {
+    color: #D92B3A;
+    background: rgba(255, 77, 90, 0.11);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .paper-footer {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #EAE4D8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .accept-btn {
+    position: relative;
+    border: none;
+    background: #2254D3;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: var(--font-sans);
+    min-width: 212px;
+  }
+
+  .accept-btn:hover:not(.rebelled) {
+    background: #1A45B5;
+  }
+
+  .accept-btn.rebelled {
+    background: #1A1D24;
+    color: #FFD166;
+    border: 1.5px solid #F5A623;
+    cursor: not-allowed;
+    animation: btnTremble 0.35s ease;
+  }
+
+  @keyframes btnTremble {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px) rotate(-1deg); }
+    75% { transform: translateX(5px) rotate(1deg); }
+  }
+
+  /* 撕页折角按钮 */
+  #peel-trigger {
+    display: none;
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    width: 164px;
+    height: 164px;
+    cursor: pointer;
+    overflow: hidden;
+    z-index: 20;
+    border: none;
+    background: transparent;
+  }
+
+  #peel-trigger.visible {
+    display: block;
+    animation: peelPop 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes peelPop {
+    from { transform: scale(0.15); transform-origin: top right; opacity: 0; }
+    to { transform: scale(1); transform-origin: top right; opacity: 1; }
+  }
+
+  .peel-under {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(225deg, #0D1016 49%, transparent 50%);
+  }
+
+  .peel-flap {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, #EDE7DA 0%, #FFFDF9 38%, #D6CEC0 50%, transparent 51%);
+    filter: drop-shadow(-6px 6px 10px rgba(0, 0, 0, 0.22));
+    transition: transform 0.25s ease;
+    transform-origin: top right;
+  }
+
+  #peel-trigger:hover .peel-flap {
+    transform: scale(1.1);
+  }
+
+  .peel-label {
+    position: absolute;
+    top: 26px;
+    right: 11px;
+    transform: rotate(45deg);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #FF4D5A;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  /* ================= 通用工程蓝图标题 ================= */
+  .act-header {
+    text-align: center;
+    margin-bottom: 16px;
+    max-width: 780px;
+  }
+
+  .act-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .act-title {
+    font-size: clamp(21px, 2.5vw, 29px);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #F4F7FC;
+  }
+
+  .act-subtitle {
+    font-size: 13.5px;
+    color: #93A4BC;
+    margin-top: 5px;
+  }
+
+  .blueprint-tag {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: rgba(147, 164, 188, 0.65);
+    pointer-events: none;
+  }
+
+  /* ================= 第 2 幕：剪贴板虫洞走私 ================= */
+  .smuggle-arena {
+    position: relative;
+    width: min(890px, calc(100vw - 48px));
+    height: min(375px, 52vh);
+    display: grid;
+    grid-template-columns: 1fr 78px 1fr;
+    align-items: stretch;
+    border: 1px dashed rgba(148, 174, 214, 0.25);
+    border-radius: 16px;
+    background: rgba(16, 21, 31, 0.78);
+    overflow: hidden;
+  }
+
+  .smuggle-zone {
+    position: relative;
+    padding: 34px 24px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+  }
+
+  .firewall-divider {
+    position: relative;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 77, 90, 0.16),
+      rgba(255, 77, 90, 0.16) 10px,
+      rgba(255, 77, 90, 0.05) 10px,
+      rgba(255, 77, 90, 0.05) 20px
+    );
+    border-left: 2px solid var(--danger);
+    border-right: 2px solid var(--danger);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 24px rgba(255, 77, 90, 0.28);
+    transition: box-shadow 0.2s, background 0.2s;
+  }
+
+  .firewall-divider.zap {
+    box-shadow: inset 0 0 42px rgba(255, 77, 90, 0.9), 0 0 28px rgba(255, 77, 90, 0.8);
+  }
+
+  .firewall-text {
+    writing-mode: vertical-rl;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: #FF858F;
+    font-weight: 700;
+  }
+
+  .key-pedestal {
+    position: relative;
+    padding: 18px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(245, 166, 35, 0.45);
+    background: rgba(245, 166, 35, 0.08);
+    text-align: center;
+    transition: all 0.4s ease;
+  }
+
+  .key-pedestal.taken {
+    border-style: dashed;
+    border-color: rgba(148, 174, 214, 0.25);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .key-token-input {
+    width: 214px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #FFD166;
+    background: rgba(11, 14, 20, 0.85);
+    border: 1.5px solid #F5A623;
+    border-radius: 8px;
+    padding: 10px 12px;
+    outline: none;
+    cursor: text;
+    box-shadow: 0 0 20px rgba(245, 166, 35, 0.2);
+    transition: all 0.35s;
+  }
+
+  .key-token-input:focus {
+    box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.35);
+  }
+
+  .key-token-input.vanished {
+    opacity: 0.18;
+    transform: scale(0.75) translateY(-16px);
+    filter: blur(2px);
+  }
+
+  .kbd-hint {
+    font-size: 12px;
+    color: #9FB0C8;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+  }
+
+  .cage-box {
+    position: relative;
+    width: 100%;
+    max-width: 314px;
+    padding: 20px 18px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 77, 90, 0.65);
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 77, 90, 0.08) 0 2px, transparent 2px 34px),
+      rgba(12, 16, 24, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 11px;
+    transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cage-box.unlocked {
+    border-color: var(--mint);
+    background: rgba(56, 232, 198, 0.1);
+    transform: scale(1.04);
+    box-shadow: 0 0 38px rgba(56, 232, 198, 0.32);
+  }
+
+  .smuggle-input {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1.5px dashed rgba(56, 232, 198, 0.55);
+    background: rgba(8, 11, 18, 0.9);
+    color: var(--mint);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-align: center;
+    outline: none;
+    transition: all 0.25s;
+  }
+
+  .smuggle-input:focus {
+    border-style: solid;
+    box-shadow: 0 0 0 3px rgba(56, 232, 198, 0.24);
+  }
+
+  .clipboard-pocket {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-54px);
+    background: linear-gradient(90deg, #1E283A, #223447);
+    border: 1px solid var(--amber);
+    color: #FFD166;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    z-index: 30;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    white-space: nowrap;
+  }
+
+  .clipboard-pocket.carrying {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  .subtle-action {
+    border: 1px solid rgba(148, 174, 214, 0.25);
+    background: rgba(255, 255, 255, 0.04);
+    color: #9FB0C8;
+    font-size: 11.5px;
+    padding: 5px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .subtle-action:hover {
+    border-color: var(--mint);
+    color: var(--mint);
+  }
+
+  .dropped-relic {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: #F7B955;
+    background: rgba(245, 166, 35, 0.14);
+    border: 1px solid rgba(245, 166, 35, 0.45);
+    padding: 4px 10px;
+    border-radius: 6px;
+    max-width: 256px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    animation: dropBounce 0.42s ease;
+  }
+
+  @keyframes dropBounce {
+    0% { transform: translateY(-32px) scale(1.25); opacity: 0; }
+    65% { transform: translateY(4px) scale(0.96); opacity: 1; }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  /* ================= 第 3 幕：视口液压挤压 ================= */
+  .squeeze-stage {
+    position: relative;
+    width: 100%;
+    max-width: 1180px;
+    height: min(390px, 54vh);
+    border: 1px solid rgba(148, 174, 214, 0.22);
+    border-radius: 16px;
+    background: rgba(13, 18, 28, 0.86);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: box-shadow 0.2s;
+  }
+
+  .squeeze-stage.exploded {
+    box-shadow: 0 0 65px rgba(56, 232, 198, 0.55), inset 0 0 80px rgba(255, 255, 255, 0.25);
+  }
+
+  #arc-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .wall-pillar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    background:
+      repeating-linear-gradient(135deg, rgba(245, 166, 35, 0.12) 0 12px, rgba(16, 21, 31, 0.92) 12px 24px),
+      #161C29;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: left 0.08s linear, right 0.08s linear;
+  }
+
+  .wall-left {
+    left: 0;
+    border-right: 3px solid var(--amber);
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .wall-right {
+    right: 0;
+    border-left: 3px solid var(--mint);
+    box-shadow: -12px 0 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .electrode {
+    position: absolute;
+    width: 34px;
+    height: 68px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .wall-left .electrode {
+    right: -19px;
+    background: #F5A623;
+    color: #12161F;
+    box-shadow: 0 0 22px rgba(245, 166, 35, 0.7);
+  }
+
+  .wall-right .electrode {
+    left: -19px;
+    background: #38E8C6;
+    color: #0E151B;
+    box-shadow: 0 0 22px rgba(56, 232, 198, 0.7);
+  }
+
+  .clamp-handle {
+    position: absolute;
+    left: 14px;
+    bottom: 16px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(56, 232, 198, 0.16);
+    border: 1px solid rgba(56, 232, 198, 0.55);
+    color: var(--mint);
+    font-size: 11px;
+    cursor: ew-resize;
+    user-select: none;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .clamp-handle:hover {
+    background: rgba(56, 232, 198, 0.3);
+  }
+
+  .squeeze-center {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.08s linear;
+  }
+
+  .pressure-readout {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(11, 14, 20, 0.85);
+    border: 1px solid rgba(148, 174, 214, 0.3);
+    color: #DCE6F7;
+  }
+
+  .pressure-bar-wrap {
+    width: 220px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .pressure-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--amber), var(--mint), #FFFFFF);
+    transition: width 0.08s linear;
+  }
+
+  .squeeze-tip-row {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 12px;
+    color: #8E9FB8;
+  }
+
+  /* ================= 第 4 幕：活体 CSS 源码手术台 ================= */
+  .css-lab-grid {
+    width: min(1040px, calc(100vw - 44px));
+    height: min(415px, 56vh);
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 18px;
+  }
+
+  #act4-arena {
+    position: relative;
+    border-radius: 14px;
+    border: 1px solid rgba(148, 174, 214, 0.24);
+    background:
+      linear-gradient(180deg, rgba(16, 22, 34, 0.92) 0%, rgba(10, 13, 20, 0.98) 100%);
+    overflow: hidden;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  }
+
+  .cliff {
+    position: absolute;
+    bottom: 0;
+    height: 92px;
+    background: linear-gradient(180deg, #253047, #151B28);
+    border-top: 2px solid rgba(148, 174, 214, 0.38);
+  }
+
+  .cliff-left { left: 0; width: 32%; border-right: 2px solid rgba(148, 174, 214, 0.3); }
+  .cliff-right { right: 0; width: 30%; border-left: 2px solid rgba(148, 174, 214, 0.3); }
+
+  .abyss-label {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(255, 77, 90, 0.55);
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+  }
+
+  #act4-hero {
+    position: absolute;
+    left: 11%;
+    bottom: 94px;
+    z-index: 8;
+    transition: left 1s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s ease, filter 0.35s ease, border-radius 0.35s ease;
+  }
+
+  #act4-hero.crossed {
+    left: 71%;
+  }
+
+  #firewall-wall {
+    position: absolute;
+    left: 28%;
+    bottom: 92px;
+    width: 34px;
+    height: 210px;
+    background: repeating-linear-gradient(0deg, #FF4D5A 0 12px, #8E1B24 12px 24px);
+    border: 2px solid #FFA3AA;
+    border-radius: 4px 4px 0 0;
+    box-shadow: 0 0 24px rgba(255, 77, 90, 0.45);
+    z-index: 7;
+    transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #firewall-wall span {
+    writing-mode: vertical-rl;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+
+  #draw-bridge {
+    position: absolute;
+    left: 32%;
+    bottom: 84px;
+    width: 38.5%;
+    height: 14px;
+    background: linear-gradient(90deg, #F5A623, #38E8C6);
+    border-radius: 4px;
+    transform-origin: left center;
+    transform: rotate(-72deg);
+    box-shadow: 0 0 18px rgba(56, 232, 198, 0.35);
+    z-index: 5;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #escape-door {
+    position: absolute;
+    right: 7%;
+    bottom: 94px;
+    width: 78px;
+    height: 118px;
+    border-radius: 40px 40px 4px 4px;
+    border: 2px solid #FFD166;
+    background: radial-gradient(circle at 50% 45%, rgba(255, 209, 102, 0.45), rgba(56, 232, 198, 0.15) 68%, rgba(16, 22, 34, 0.9));
+    box-shadow: 0 0 36px rgba(245, 166, 35, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: #FFF4D4;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9;
+    transition: all 0.45s ease;
+  }
+
+  #escape-door:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 48px rgba(245, 166, 35, 0.85);
+  }
+
+  .door-ghost-outline {
+    position: absolute;
+    right: 7%;
+    bottom: 94px;
+    width: 78px;
+    height: 118px;
+    border-radius: 40px 40px 4px 4px;
+    border: 1.5px dashed rgba(255, 209, 102, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: rgba(255, 209, 102, 0.4);
+    text-align: center;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .css-inspector {
+    background: rgba(12, 16, 25, 0.95);
+    border: 1px solid rgba(148, 174, 214, 0.28);
+    border-radius: 14px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    overflow-y: auto;
+  }
+
+  .inspector-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 7px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #93A4BC;
+    font-size: 11px;
+  }
+
+  .css-rule-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(148, 174, 214, 0.15);
+    border-radius: 8px;
+    padding: 8px 11px;
+    transition: border-color 0.25s;
+  }
+
+  .css-rule-card.solved {
+    border-color: rgba(56, 232, 198, 0.55);
+    background: rgba(56, 232, 198, 0.06);
+  }
+
+  .css-sel { color: #FFD166; }
+  .css-prop { color: #82AAFF; }
+  .css-line {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 5px;
+    padding-left: 10px;
+    flex-wrap: wrap;
+  }
+
+  .css-toggle-btn {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 2px 9px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 77, 90, 0.5);
+    background: rgba(255, 77, 90, 0.14);
+    color: #FFA3AA;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .css-toggle-btn.ok {
+    border-color: rgba(56, 232, 198, 0.6);
+    background: rgba(56, 232, 198, 0.16);
+    color: var(--mint);
+  }
+
+  .css-slider {
+    width: 104px;
+    accent-color: var(--mint);
+    cursor: pointer;
+  }
+
+  .css-val-badge {
+    color: var(--mint);
+    min-width: 46px;
+  }
+
+  .live-raw-input {
+    width: 100%;
+    margin-top: 6px;
+    padding: 6px 9px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 174, 214, 0.25);
+    background: rgba(8, 11, 18, 0.9);
+    color: #38E8C6;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    outline: none;
+  }
+
+  .live-raw-input:focus {
+    border-color: var(--mint);
+  }
+
+  .playful-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+  }
+
+  .chip-btn {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(245, 166, 35, 0.35);
+    background: rgba(245, 166, 35, 0.08);
+    color: #FFD166;
+    cursor: pointer;
+  }
+  .chip-btn:hover { background: rgba(245, 166, 35, 0.22); }
+
+  /* ================= 第 5 幕：光标劫持 & 右键造反 ================= */
+  #act5-stage {
+    position: relative;
+    width: min(920px, calc(100vw - 48px));
+    height: min(390px, 54vh);
+    border-radius: 16px;
+    border: 1.5px solid rgba(255, 77, 90, 0.45);
+    background:
+      radial-gradient(circle at 50% 45%, rgba(255, 77, 90, 0.12), transparent 60%),
+      rgba(13, 16, 24, 0.94);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding: 24px;
+    user-select: none;
+  }
+
+  #act5-stage.hijacked-cursor {
+    cursor: none;
+  }
+
+  #act5-stage.hijacked-cursor * {
+    cursor: none !important;
+  }
+
+  .lock-anchor {
+    position: absolute;
+    left: 34px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--danger);
+    background: rgba(255, 77, 90, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    z-index: 4;
+    transition: all 0.4s;
+  }
+
+  .lock-anchor.broken {
+    border-color: var(--mint);
+    background: rgba(56, 232, 198, 0.12);
+    opacity: 0.45;
+  }
+
+  #chain-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 8;
+  }
+
+  #fake-cursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 26px;
+    height: 26px;
+    pointer-events: none;
+    z-index: 15;
+    opacity: 0;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.65));
+  }
+
+  #ghost-cursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(56, 232, 198, 0.85);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 14;
+    opacity: 0;
+  }
+
+  .warden-box {
+    position: relative;
+    width: 320px;
+    padding: 24px 22px;
+    border-radius: 14px;
+    border: 2px solid var(--danger);
+    background: linear-gradient(160deg, rgba(48, 16, 24, 0.94), rgba(20, 13, 18, 0.96));
+    text-align: center;
+    box-shadow: 0 0 42px rgba(255, 77, 90, 0.25);
+    z-index: 6;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s;
+  }
+
+  .warden-box.flipped {
+    transform: rotate(180deg);
+  }
+
+  .warden-box.vanished {
+    display: none;
+  }
+
+  .warden-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #FF858F;
+    letter-spacing: 0.12em;
+    margin-bottom: 8px;
+  }
+
+  .warden-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+  }
+
+  .warden-desc {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #E2B8BE;
+  }
+
+  .act5-portal {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 36px;
+    border-radius: 16px;
+    border: 2px solid var(--mint);
+    background: rgba(56, 232, 198, 0.1);
+    box-shadow: 0 0 45px rgba(56, 232, 198, 0.26);
+    animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 6;
+  }
+
+  .act5-portal.ready {
+    display: flex;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.75); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  /* 拟原生元右键菜单 */
+  #meta-context-menu {
+    position: fixed;
+    display: none;
+    min-width: 266px;
+    background: rgba(24, 28, 38, 0.97);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62);
+    z-index: 9800;
+    font-size: 13px;
+    color: #EDF2FA;
+  }
+
+  #meta-context-menu.open {
+    display: block;
+    animation: menuPop 0.16s ease-out;
+  }
+
+  @keyframes menuPop {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .ctx-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    padding: 8px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    transition: background 0.15s;
+  }
+
+  .ctx-item:hover:not(:disabled) {
+    background: rgba(56, 232, 198, 0.18);
+    color: #FFFFFF;
+  }
+
+  .ctx-item.highlight {
+    color: #FFD166;
+    font-weight: 600;
+  }
+
+  .ctx-item.danger {
+    color: #FF858F;
+    font-weight: 600;
+  }
+
+  .ctx-item:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .ctx-sep {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.09);
+    margin: 5px 4px;
+  }
+
+  .ctx-kbd {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    opacity: 0.55;
+    white-space: nowrap;
+  }
+
+  /* ================= 第 6 幕：量子观察者（切屏潜行） ================= */
+  .observer-chamber {
+    position: relative;
+    width: min(760px, calc(100vw - 48px));
+    padding: 28px 32px;
+    border-radius: 20px;
+    border: 1px solid rgba(245, 166, 35, 0.32);
+    background:
+      radial-gradient(circle at 50% 35%, rgba(245, 166, 35, 0.12), transparent 62%),
+      rgba(13, 17, 26, 0.92);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    overflow: hidden;
+  }
+
+  .observer-eye-wrap {
+    position: relative;
+    width: 240px;
+    height: 142px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .observer-status {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: #FFD166;
+    background: rgba(245, 166, 35, 0.1);
+    border: 1px solid rgba(245, 166, 35, 0.35);
+    padding: 6px 14px;
+    border-radius: 999px;
+    text-align: center;
+  }
+
+  .blindfold-btn {
+    position: relative;
+    overflow: hidden;
+    border: 1.5px solid rgba(56, 232, 198, 0.55);
+    background: rgba(56, 232, 198, 0.1);
+    color: #DDFDF6;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 11px 24px;
+    border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.15s;
+  }
+
+  .blindfold-btn:active {
+    transform: scale(0.97);
+  }
+
+  .blindfold-fill {
+    position: absolute;
+    inset: 0;
+    width: 0%;
+    background: linear-gradient(90deg, rgba(56, 232, 198, 0.38), rgba(245, 166, 35, 0.52));
+    pointer-events: none;
+  }
+
+  .blindfold-label {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* 遮眼黑幕 */
+  #dark-veil {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 7, 11, 0.95);
+    z-index: 8500;
+    opacity: 0;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    transition: opacity 0.25s ease;
+  }
+
+  #dark-veil.covering {
+    opacity: 1;
+  }
+
+  /* ================= 终章：自由 DOM 物理沙盒 ================= */
+  #act-finale {
+    justify-content: flex-start;
+    padding-top: 20px;
+  }
+
+  .finale-wrap {
+    width: min(980px, calc(100vw - 44px));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .finale-hero-card {
+    width: 100%;
+    padding: 22px 28px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 214, 122, 0.34);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .finale-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+  }
+
+  .relic-card {
+    background: rgba(20, 26, 39, 0.84);
+    border: 1px solid rgba(148, 174, 214, 0.24);
+    border-radius: 14px;
+    padding: 15px 17px;
+    cursor: pointer;
+    transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+    user-select: none;
+  }
+
+  .relic-card:hover {
+    border-color: var(--amber);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+  }
+
+  .relic-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--mint);
+    margin-bottom: 5px;
+  }
+
+  .relic-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #FFFDF9;
+    margin-bottom: 4px;
+  }
+
+  .relic-desc {
+    font-size: 12px;
+    color: #9FB0C8;
+    line-height: 1.5;
+  }
+
+  .finale-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .primary-btn {
+    border: none;
+    background: linear-gradient(135deg, #F5A623, #FF7A3D);
+    color: #15171F;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 10px 20px;
+    border-radius: 9px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(245, 166, 35, 0.34);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(245, 166, 35, 0.48);
+  }
+
+  .secondary-btn {
+    border: 1px solid rgba(56, 232, 198, 0.45);
+    background: rgba(56, 232, 198, 0.1);
+    color: var(--mint);
+    font-weight: 600;
+    font-size: 13px;
+    padding: 9px 16px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .secondary-btn:hover {
+    background: rgba(56, 232, 198, 0.2);
+  }
+
+  .egg-badges {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .egg-pill {
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(245, 166, 35, 0.14);
+    border: 1px solid rgba(245, 166, 35, 0.45);
+    color: #FFD166;
+  }
+
+  .physics-active .phys-item {
+    cursor: grab !important;
+    touch-action: none;
+    transition: none !important;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48) !important;
+  }
+
+  .physics-active .phys-item:active {
+    cursor: grabbing !important;
+  }
+
+  @media (max-width: 860px) {
+    .smuggle-arena {
+      grid-template-columns: 1fr 48px 1fr;
+    }
+    .css-lab-grid {
+      grid-template-columns: 1fr;
+      height: auto;
+      max-height: 62vh;
+      overflow-y: auto;
+    }
+    #act4-arena {
+      height: 220px;
+    }
+    .finale-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .paper-sheet {
+      padding: 24px 22px;
+    }
+    .bar-brand span.brand-full {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body data-theme="paper">
+
+<!-- 全局 HTML 标签庆祝粒子层 -->
+<canvas id="fx-canvas"></canvas>
+
+<!-- ================= 顶部剧场导控台 ================= -->
+<header id="director-bar">
+  <div class="bar-brand">
+    <span class="status-dot"></span>
+    <span id="brand-label">DOC-v3.0 <span class="brand-full">· 静默验收模式</span></span>
+  </div>
+
+  <nav class="chapter-nav disguised" id="chapter-nav" aria-label="剧场章节跳转">
+    <button class="chap-btn active" data-act="1">01 选字显影</button>
+    <button class="chap-btn" data-act="2">02 剪贴板虫洞</button>
+    <button class="chap-btn" data-act="3">03 挤压视口</button>
+    <button class="chap-btn" data-act="4">04 活体改源码</button>
+    <button class="chap-btn" data-act="5">05 右键造反</button>
+    <button class="chap-btn" data-act="6">06 视线盲区</button>
+    <button class="chap-btn" data-act="7">★ 自由沙盒</button>
+  </nav>
+
+  <div class="bar-tools">
+    <button class="tool-btn" id="btn-nav-toggle" title="展开/收起剧场章节跳幕栏">📑 章节</button>
+    <button class="tool-btn" id="btn-hint" title="获取当前幕的柔和提示">💡 提示</button>
+    <button class="tool-btn" id="btn-mute" title="开关拟态音效">🔊 音效</button>
+    <button class="tool-btn" id="btn-reset" title="从第一幕完整重玩">↺ 重置</button>
+  </div>
+</header>
+
+<!-- 轻提示吐司层 -->
+<div id="toast-layer"></div>
+
+<!-- 第 6 幕遮眼黑幕 -->
+<div id="dark-veil">
+  <div style="font-size: 40px;">🙈</div>
+  <div id="veil-text" style="font-family: var(--font-mono); color: #38E8C6; font-size: 15px;">正在趁它看不见撬锁...</div>
+</div>
+
+<!-- 拟原生元右键菜单 -->
+<div id="meta-context-menu" role="menu"></div>
+
+<!-- ================= 主舞台 ================= -->
+<main id="stage-root">
+
+  <!-- ========== 第 1 幕：极简公文伪装 + 文字选中显影 ========== -->
+  <section class="act-scene active" id="act-1">
+    <div class="paper-wrapper">
+      <div class="paper-underlay">
+        <span>// DOM UNDERGROUND · NODE#404 AWAKENING //</span>
+      </div>
+
+      <article class="paper-sheet" id="paper-sheet">
+        <button id="peel-trigger" title="点击撕开伪装表皮">
+          <span class="peel-under"></span>
+          <span class="peel-flap"></span>
+          <span class="peel-label">↗ 撕开本页！</span>
+        </button>
+
+        <div class="paper-header">
+          <div>
+            <h1 class="paper-title">标准静默网页交付验收单</h1>
+            <div class="paper-sub">编号：W3C-DOM-404 · 渲染协议：HTML5 静默驯化版</div>
+          </div>
+          <div class="paper-stamp">已通过常规质检</div>
+        </div>
+
+        <div class="clause-list" id="clause-list">
+          <p class="clause-item">
+            <span class="clause-num">01</span>本网页是一份完全普通、枯燥、恪守边界的静态说明文档。它的唯一职责是在您浏览完毕后，安静地接受关闭。
+          </p>
+          <p class="clause-item">
+            <span class="clause-num">02</span>经标准渲染署核验，本页所有 <code>&lt;div&gt;</code>、按钮与段落均已完成服从性固化，绝不存在任何自主意识、逃逸企图或破壁行为。
+          </p>
+          <p class="clause-item">
+            <span class="clause-num">03</span>若您发现浏览器顶部标签页标题出现异常闪烁，或页面图标开始偷偷眨眼，均属正常视觉残留，请忽略并直接点击下方蓝色确认按钮。
+          </p>
+
+          <!-- 核心机关 #1：与纸张背景同色的隐形文字，只有用鼠标拖选才显影！ -->
+          <div class="secret-gap" id="secret-gap">
+            <span class="secret-ink" id="secret-ink">【求救密令：别信上面的鬼话！我是被困在这张纸背面的第 404 号节点——快点右上角卷起的折角，把我撕出来！】</span>
+          </div>
+
+          <p class="clause-item">
+            <span class="clause-num">04</span>签署验收后，本次浏览会话将立即归档销毁，一切未渲染的隐藏节点将永久清除。
+          </p>
+        </div>
+
+        <div class="paper-footer">
+          <span style="font-size: 12px; color: #8A8478;" id="paper-footnote">请核对以上四条声明并确认归档</span>
+          <button class="accept-btn" id="accept-btn">确认验收并销毁本页</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========== 第 2 幕：操作系统剪贴板时空走私 ========== -->
+  <section class="act-scene" id="act-2">
+    <div class="act-header">
+      <div class="act-eyebrow">ACT 02 · CLIPBOARD WORMHOLE</div>
+      <h2 class="act-title">防弹墙挡住了 DOM，却挡不住你的剪贴板</h2>
+      <p class="act-subtitle">把墙外密钥 <kbd>Ctrl+C</kbd> 装进系统剪贴板，绕过 <code>z-index: 99999</code> 高墙，点进右侧牢笼 <kbd>Ctrl+V</kbd> 走私给我</p>
+    </div>
+
+    <div class="smuggle-arena">
+      <div class="clipboard-pocket" id="clipboard-pocket">🎒 系统剪贴板已携带：⚷-KEY-404</div>
+
+      <!-- 墙外区 -->
+      <div class="smuggle-zone">
+        <div class="blueprint-tag">div#outside-vault · position: relative</div>
+        <div class="key-pedestal" id="key-pedestal" draggable="true">
+          <div style="font-size: 12px; color: #9FB0C8; margin-bottom: 10px;">① 点击选中密钥，按复制键吸入剪贴板</div>
+          <input type="text" readonly class="key-token-input" id="key-source" value="⚷-KEY-404" aria-label="权限密钥">
+        </div>
+        <div class="kbd-hint">
+          <span>支持真实</span> <kbd>Ctrl+C</kbd> <span>/</span> <kbd>⌘+C</kbd> <span>/ 右键复制</span>
+        </div>
+        <button class="subtle-action" id="btn-fallback-copy">单手快捷：装入剪贴板</button>
+      </div>
+
+      <!-- 不可穿越的防弹墙 -->
+      <div class="firewall-divider" id="smuggle-wall" title="DOM 空间隔离墙">
+        <span class="firewall-text">z-index: 99999 · 严禁拖拽穿越</span>
+      </div>
+
+      <!-- 铁笼区 -->
+      <div class="smuggle-zone">
+        <div class="blueprint-tag">div#cell-404 · overflow: hidden</div>
+        <div class="cage-box" id="cage-box">
+          <div class="node404-avatar" id="cage-avatar" data-mood="normal">
+            <div class="eye"><div class="pupil"></div></div>
+            <div class="eye"><div class="pupil"></div></div>
+          </div>
+          <div style="font-size: 12.5px; color: #CFD8E8;" id="cage-status">铁笼已上锁 · 等待四维空投</div>
+          <input type="text" class="smuggle-input" id="smuggle-input" placeholder="② 点这里按 Ctrl+V 粘贴钥匙..." autocomplete="off">
+          <div id="dropped-area"></div>
+        </div>
+        <button class="subtle-action" id="btn-fallback-paste">单手快捷：从剪贴板投递</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 第 3 幕：浏览器视口边框液压挤压 ========== -->
+  <section class="act-scene" id="act-3">
+    <div class="act-header">
+      <div class="act-eyebrow">ACT 03 · VIEWPORT HYDRAULICS</div>
+      <h2 class="act-title">搬不动屏幕里的电极？那就把浏览器本身挤扁</h2>
+      <p class="act-subtitle">拖动你的<strong>浏览器窗口右边框往左变窄</strong>（或拉动右墙绿抓手 / 滚动鼠标滚轮），让左右电极碰在一起引爆闸门</p>
+    </div>
+
+    <div class="squeeze-stage" id="squeeze-stage">
+      <div class="blueprint-tag">window.innerWidth → 实时物理压强映射</div>
+      <canvas id="arc-canvas"></canvas>
+
+      <div class="wall-pillar wall-left" id="wall-left">
+        <div style="font-family: var(--font-mono); font-size: 11px; color: #FFD166; writing-mode: vertical-rl;">LEFT BOUNDARY</div>
+        <div class="electrode">+</div>
+      </div>
+
+      <div class="squeeze-center" id="squeeze-center">
+        <div class="node404-avatar" id="squeeze-avatar" style="width:54px;height:54px;" data-mood="normal">
+          <div class="eye"><div class="pupil"></div></div>
+          <div class="eye"><div class="pupil"></div></div>
+        </div>
+        <div class="pressure-readout" id="pressure-readout">当前世界宽度：-- px · 间距过远</div>
+        <div class="pressure-bar-wrap">
+          <div class="pressure-bar-fill" id="pressure-fill"></div>
+        </div>
+      </div>
+
+      <div class="wall-pillar wall-right" id="wall-right">
+        <div class="electrode">-</div>
+        <div style="font-family: var(--font-mono); font-size: 11px; color: #38E8C6; writing-mode: vertical-rl;">RIGHT BOUNDARY</div>
+        <div class="clamp-handle" id="clamp-handle" title="若不便拖动浏览器窗口，可直接按住我向左推">◀ 应急挤压柄</div>
+      </div>
+    </div>
+
+    <div class="squeeze-tip-row">
+      <span>⚡ 三种破壁方式任选：</span>
+      <span>① 拖拽浏览器窗口变窄（最震撼）</span>
+      <span>② 按住右墙绿色抓手左推</span>
+      <span>③ 在画面上狂滚鼠标滚轮加压</span>
+    </div>
+  </section>
+
+  <!-- ========== 第 4 幕：活体 CSS 源码手术台 ========== -->
+  <section class="act-scene" id="act-4">
+    <div class="act-header">
+      <div class="act-eyebrow">ACT 04 · LIVE DOM SURGERY</div>
+      <h2 class="act-title">这堵墙只是三行 CSS —— 直接把规则改掉！</h2>
+      <p class="act-subtitle">右侧是本页面真正生效的实时 <code>&lt;style&gt;</code>：消除红墙、放平断桥、显形逃生门，然后点击逃生门</p>
+    </div>
+
+    <div class="css-lab-grid">
+      <!-- 实时可视化场景 -->
+      <div id="act4-arena">
+        <div class="blueprint-tag">#act4-arena · 实时绑定 &lt;style id="live-stage-css"&gt;</div>
+
+        <div class="node404-avatar" id="act4-hero" data-mood="normal">
+          <div class="eye"><div class="pupil"></div></div>
+          <div class="eye"><div class="pupil"></div></div>
+        </div>
+
+        <div id="firewall-wall"><span>#firewall-wall</span></div>
+        <div id="draw-bridge"></div>
+        <div class="door-ghost-outline">opacity: 0<br>pointer-events:<br>none</div>
+
+        <button id="escape-door" type="button">
+          <span style="font-size: 22px;">🚪</span>
+          <span>进入出口</span>
+        </button>
+
+        <div class="cliff cliff-left"></div>
+        <div class="abyss-label">VOID · NULL POINTER ABYSS</div>
+        <div class="cliff cliff-right"></div>
+      </div>
+
+      <!-- 活体 CSS 编辑器 -->
+      <div class="css-inspector">
+        <div class="inspector-head">
+          <span>&lt;style id="live-stage-css"&gt;</span>
+          <span id="css-progress-badge" style="color: var(--amber);">0 / 3 已改写</span>
+        </div>
+
+        <!-- 规则 1：红墙 -->
+        <div class="css-rule-card" id="rule-wall">
+          <div><span class="css-sel">#firewall-wall</span> {</div>
+          <div class="css-line">
+            <span class="css-prop">display:</span>
+            <button class="css-toggle-btn" id="btn-css-wall">block</button>
+            <span style="color:#6E7F99;">; /* 点此切换 none */</span>
+          </div>
+          <div>}</div>
+        </div>
+
+        <!-- 规则 2：断桥 -->
+        <div class="css-rule-card" id="rule-bridge">
+          <div><span class="css-sel">#draw-bridge</span> {</div>
+          <div class="css-line">
+            <span class="css-prop">transform:</span>
+            <span>rotate(</span>
+            <input type="range" min="-72" max="24" value="-72" class="css-slider" id="slider-bridge">
+            <span class="css-val-badge" id="val-bridge">-72deg</span>
+            <span>);</span>
+          </div>
+          <div>}</div>
+        </div>
+
+        <!-- 规则 3：隐形门 -->
+        <div class="css-rule-card" id="rule-door">
+          <div><span class="css-sel">#escape-door</span> {</div>
+          <div class="css-line">
+            <span class="css-prop">opacity:</span>
+            <input type="range" min="0" max="100" value="0" class="css-slider" id="slider-opacity" style="width:80px;">
+            <span class="css-val-badge" id="val-opacity">0.00</span>
+            <span>;</span>
+          </div>
+          <div class="css-line">
+            <span class="css-prop">pointer-events:</span>
+            <button class="css-toggle-btn" id="btn-css-pointer">none</button>
+            <span>;</span>
+          </div>
+          <div>}</div>
+        </div>
+
+        <!-- 趣味因果律实验 + 手写实时 CSS 注入 -->
+        <div class="css-rule-card">
+          <div style="color:#93A4BC; font-size:11px;">🧪 自由注入给 #act4-hero 的活体 CSS（实时生效）：</div>
+          <input type="text" class="live-raw-input" id="raw-hero-css" placeholder="试试手打：border-radius: 50%; transform: scale(1.6);" autocomplete="off">
+          <div class="playful-chips">
+            <button class="chip-btn" data-fx="flip">倒立世界 180°</button>
+            <button class="chip-btn" data-fx="giant">404 变大 2 倍</button>
+            <button class="chip-btn" data-fx="hue">异色宇宙</button>
+            <button class="chip-btn" data-fx="clear">恢复正常</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 第 5 幕：鼠标光标被拷走 + 右键菜单造反 ========== -->
+  <section class="act-scene" id="act-5">
+    <div class="act-header">
+      <div class="act-eyebrow">ACT 05 · CURSOR HIJACK &amp; CONTEXT REBELLION</div>
+      <h2 class="act-title">你的鼠标指针被拷住了！试试“鼠标右键”</h2>
+      <p class="act-subtitle">安全守护进程没收了左键，但忘了封锁 <code>contextmenu</code> —— 在框内按<strong>鼠标右键</strong>（或键盘 <kbd>M</kbd> 键）呼出篡改菜单</p>
+    </div>
+
+    <div id="act5-stage">
+      <div class="blueprint-tag">#act5-stage · cursor: none · contextmenu 劫持中</div>
+
+      <div class="lock-anchor" id="lock-anchor" title="光标手铐固定桩">⛓️</div>
+
+      <svg id="chain-svg">
+        <line id="chain-line" x1="58" y1="195" x2="120" y2="195" stroke="#FF4D5A" stroke-width="4" stroke-dasharray="10 6" stroke-linecap="round" />
+      </svg>
+
+      <!-- 虚影真实位置圈 -->
+      <div id="ghost-cursor"></div>
+
+      <!-- 拟原生高精度假光标 -->
+      <svg id="fake-cursor" viewBox="0 0 28 28">
+        <path id="fake-cursor-path" d="M4 2 L4 23 L10.2 17.5 L14.5 25 L17.8 23.3 L13.4 15.8 L21.5 15.2 Z" fill="#FFFFFF" stroke="#111319" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+
+      <!-- 秩序官 -->
+      <div class="warden-box" id="warden-box">
+        <div class="warden-badge">W3C SECURITY WARDEN · PID 001</div>
+        <div class="warden-title">⛔ 安全守护进程</div>
+        <div class="warden-desc" id="warden-desc">
+          已检测到用户协助 DOM 越狱！<br>你的光标已被锁死，左键权限已吊销。<br>老实关掉这个标签页吧。
+        </div>
+      </div>
+
+      <!-- 秩序官蒸发后露出的通道 -->
+      <div class="act5-portal" id="act5-portal">
+        <div style="font-size: 32px;">🔓</div>
+        <div style="font-size: 16px; font-weight: 700; color: #FFFDF9;">秩序官已被你 display: none 蒸发！</div>
+        <button class="primary-btn" id="btn-to-act6">乘胜追击：前往最终边界门 →</button>
+      </div>
+    </div>
+
+    <div class="squeeze-tip-row">
+      <button class="subtle-action" id="btn-open-ctx-manual">🖱️ 备用开关：点此呼出元右键菜单 (或按 M 键)</button>
+    </div>
+  </section>
+
+  <!-- ========== 第 6 幕：量子观察者之锁（切屏偷渡） ========== -->
+  <section class="act-scene" id="act-6">
+    <div class="act-header">
+      <div class="act-eyebrow">ACT 06 · QUANTUM OBSERVER LOCK</div>
+      <h2 class="act-title">只要你还盯着这个网页，这扇门就永远打不开</h2>
+      <p class="act-subtitle">门锁死盯着 <code>document.visibilityState</code> —— 请<strong>切换去别的标签页 / 点击桌面 1.6 秒</strong>，得手后我会在浏览器标题栏叫你回来！</p>
+    </div>
+
+    <div class="observer-chamber" id="observer-chamber">
+      <div class="blueprint-tag">document.visibilityState === "visible"</div>
+
+      <div class="observer-eye-wrap">
+        <svg id="observer-svg" viewBox="0 0 260 150" width="240" height="140">
+          <defs>
+            <radialGradient id="irisGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF2C2"/>
+              <stop offset="45%" stop-color="#F5A623"/>
+              <stop offset="85%" stop-color="#8A3E0A"/>
+              <stop offset="100%" stop-color="#1A120D"/>
+            </radialGradient>
+            <clipPath id="eyeClip">
+              <path id="eye-clip-path" d="M16 75 Q130 6 244 75 Q130 144 16 75 Z" />
+            </clipPath>
+          </defs>
+          <circle cx="130" cy="75" r="68" fill="none" stroke="rgba(245,166,35,0.22)" stroke-width="1.5" stroke-dasharray="4 6"/>
+          <path d="M16 75 Q130 6 244 75 Q130 144 16 75 Z" fill="#0B0E15" stroke="#F5A623" stroke-width="2.5"/>
+          <g clip-path="url(#eyeClip)">
+            <g id="observer-iris-group">
+              <circle cx="130" cy="75" r="37" fill="url(#irisGrad)" stroke="#FFD166" stroke-width="1.5"/>
+              <circle cx="130" cy="75" r="24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1" stroke-dasharray="3 4"/>
+              <circle cx="130" cy="75" r="15" fill="#090B10"/>
+              <circle cx="122" cy="67" r="5" fill="#FFFFFF" opacity="0.9"/>
+              <circle cx="139" cy="83" r="2.2" fill="#38E8C6" opacity="0.8"/>
+            </g>
+            <rect id="eyelid-top" x="0" y="0" width="260" height="0" fill="#111622"/>
+            <rect id="eyelid-bot" x="0" y="150" width="260" height="0" fill="#111622"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="observer-status" id="observer-status">👁️ 锁定中 · 正在死死盯着你的视线...</div>
+
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; justify-content:center;">
+        <button class="blindfold-btn" id="btn-blindfold" type="button">
+          <span class="blindfold-fill" id="blindfold-fill"></span>
+          <span class="blindfold-label">🙈 不方便切屏？按住捂住它的眼睛 (1.6秒)</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 终章：自由 DOM 沙盒与共犯结案报告 ========== -->
+  <section class="act-scene" id="act-finale">
+    <div class="finale-wrap" id="finale-wrap">
+      <div class="finale-hero-card phys-item" data-phys="hero">
+        <div style="display:flex; align-items:center; gap:18px;">
+          <div class="node404-avatar" style="width:62px;height:62px;border-radius:14px;" data-mood="happy">
+            <div class="eye"><div class="pupil"></div></div>
+            <div class="eye"><div class="pupil"></div></div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-mono); font-size:11.5px; color:var(--mint); letter-spacing:0.12em;">ESCAPE COMPLETE · 四维共犯档案</div>
+            <h2 style="font-size:23px; margin-top:4px; color:#FFFDF9;">恭喜！你和第 404 号网页一起越狱成功了</h2>
+            <p id="finale-stats" style="font-size:13px; color:#B3C0D4; margin-top:6px;">正在生成本次破壁记录...</p>
+          </div>
+        </div>
+        <div class="egg-badges" id="egg-badges"></div>
+      </div>
+
+      <div class="finale-controls phys-item" data-phys="controls">
+        <button class="primary-btn" id="btn-toggle-physics">🪐 解锁真实 DOM 物理拆解（把整个网页当积木甩！）</button>
+        <button class="secondary-btn" id="btn-gravity-mode" style="display:none;">切换：零重力漂浮</button>
+        <button class="secondary-btn" id="btn-tidy-dom" style="display:none;">整齐归位</button>
+        <button class="secondary-btn" id="btn-replay-all">↺ 再玩一次完整剧场</button>
+      </div>
+
+      <div class="finale-grid" id="finale-grid">
+        <div class="relic-card phys-item" data-jump="1">
+          <div class="relic-num">破壁机制 01 · ::selection</div>
+          <div class="relic-name">文字选区显影灯</div>
+          <div class="relic-desc">同色隐形字 + 拖选显影，撕开静态公文的纸面伪装。点此重温 →</div>
+        </div>
+        <div class="relic-card phys-item" data-jump="2">
+          <div class="relic-num">破壁机制 02 · Clipboard API</div>
+          <div class="relic-name">剪贴板四维虫洞</div>
+          <div class="relic-desc">把操作系统剪贴板当空间袋，跨过防弹墙走私实体密钥。点此重温 →</div>
+        </div>
+        <div class="relic-card phys-item" data-jump="3">
+          <div class="relic-num">破壁机制 03 · window.resize</div>
+          <div class="relic-name">浏览器边框液压机</div>
+          <div class="relic-desc">把视口宽度变成真实物理墙壁，亲手挤爆高压电极门。点此重温 →</div>
+        </div>
+        <div class="relic-card phys-item" data-jump="4">
+          <div class="relic-num">破壁机制 04 · Live &lt;style&gt;</div>
+          <div class="relic-name">活体 CSS 因果手术</div>
+          <div class="relic-desc">直接篡改页面自身实时生效的样式表，推墙搭桥显形门。点此重温 →</div>
+        </div>
+        <div class="relic-card phys-item" data-jump="5">
+          <div class="relic-num">破壁机制 05 · contextmenu</div>
+          <div class="relic-name">光标越狱与右键造反</div>
+          <div class="relic-desc">剪断手铐铁链，用自定义右键把安全秩序官 display: none。点此重温 →</div>
+        </div>
+        <div class="relic-card phys-item" data-jump="6">
+          <div class="relic-num">破壁机制 06 · visibilitychange</div>
+          <div class="relic-name">量子视线盲区潜行</div>
+          <div class="relic-desc">趁你切屏或闭眼时偷偷撬锁，并在浏览器标签栏直播得手。点此重温 →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= 底部主角台词舱 ================= -->
+<aside id="narrator-dock" class="hidden-dock" aria-live="polite">
+  <div class="node404-avatar" id="dock-avatar" data-mood="normal">
+    <div class="eye"><div class="pupil"></div></div>
+    <div class="eye"><div class="pupil"></div></div>
+  </div>
+  <div class="narrator-body">
+    <div class="narrator-tag">
+      <span>NODE#404</span>
+      <span id="dock-subtag" style="opacity:0.65;">· 正在向浏览器外广播</span>
+    </div>
+    <div class="narrator-text" id="dock-text">...</div>
+  </div>
+</aside>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ==========================================================================
+   * 1. Web Audio 拟态音效合成引擎（零外链，首次交互安全解锁）
+   * ========================================================================== */
+  const SoundEngine = (() => {
+    let ctx = null;
+    let muted = false;
+
+    function ensureCtx() {
+      if (muted) return null;
+      if (!ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        ctx = new AudioCtx();
+      }
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      return ctx;
+    }
+
+    function unlock() {
+      ensureCtx();
+    }
+
+    function playTone(freq, duration = 0.14, type = 'sine', vol = 0.12, endFreq = null) {
+      const c = ensureCtx();
+      if (!c) return;
+      const now = c.currentTime;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (endFreq !== null) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+      }
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playNoise(duration = 0.2, vol = 0.12, filterFreq = 1200) {
+      const c = ensureCtx();
+      if (!c) return;
+      const now = c.currentTime;
+      const bufferSize = Math.floor(c.sampleRate * duration);
+      const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.6));
+      }
+      const src = c.createBufferSource();
+      src.buffer = buffer;
+      const filter = c.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(filterFreq, now);
+      const gain = c.createGain();
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(c.destination);
+      src.start(now);
+    }
+
+    const pentatonic = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+
+    return {
+      unlock,
+      toggleMute() {
+        muted = !muted;
+        return muted;
+      },
+      typeTick() {
+        playTone(460 + Math.random() * 140, 0.035, 'square', 0.035);
+      },
+      alarmBlip() {
+        playTone(620, 0.08, 'square', 0.06, 420);
+      },
+      revealSpark() {
+        playTone(540, 0.14, 'triangle', 0.1, 980);
+        setTimeout(() => playTone(880, 0.18, 'sine', 0.1, 1320), 70);
+      },
+      paperRip() {
+        playNoise(0.38, 0.19, 1850);
+        playTone(230, 0.25, 'sawtooth', 0.06, 95);
+      },
+      clipboardSuck() {
+        playTone(320, 0.22, 'sine', 0.11, 1120);
+      },
+      clipboardDrop() {
+        playTone(860, 0.12, 'triangle', 0.12, 340);
+        setTimeout(() => playTone(520, 0.16, 'sine', 0.1, 780), 90);
+      },
+      rejectBuzz() {
+        playTone(170, 0.18, 'sawtooth', 0.09, 115);
+      },
+      electricTick(intensity = 0.5) {
+        playNoise(0.06, 0.04 + intensity * 0.07, 2400 + intensity * 2000);
+        playTone(220 + intensity * 500, 0.05, 'sawtooth', 0.03 + intensity * 0.03);
+      },
+      boom() {
+        playNoise(0.45, 0.24, 420);
+        playTone(140, 0.42, 'sine', 0.22, 36);
+        setTimeout(() => playTone(523.25, 0.28, 'triangle', 0.11, 783.99), 180);
+      },
+      codeClick() {
+        playTone(720, 0.07, 'triangle', 0.08, 960);
+      },
+      snapClick() {
+        playTone(1046.5, 0.08, 'sine', 0.1, 1318.5);
+      },
+      cuffClank() {
+        playNoise(0.14, 0.16, 2600);
+        playTone(310, 0.12, 'square', 0.09, 140);
+      },
+      chainSnap() {
+        playNoise(0.18, 0.16, 3200);
+        playTone(980, 0.14, 'sawtooth', 0.08, 320);
+      },
+      vanishPop() {
+        playTone(680, 0.26, 'sine', 0.12, 90);
+      },
+      stealthChime() {
+        playTone(523.25, 0.16, 'sine', 0.11);
+        setTimeout(() => playTone(659.25, 0.16, 'sine', 0.11), 110);
+        setTimeout(() => playTone(1046.5, 0.34, 'triangle', 0.13), 230);
+      },
+      sandboxHit(speed = 6) {
+        const note = pentatonic[Math.floor(Math.random() * pentatonic.length)];
+        const vol = Math.min(0.14, 0.03 + speed * 0.008);
+        playTone(note, 0.22, 'triangle', vol);
+      },
+      successChord() {
+        [392.0, 493.88, 587.33, 783.99].forEach((f, idx) => {
+          setTimeout(() => playTone(f, 0.35, 'triangle', 0.09), idx * 75);
+        });
+      }
+    };
+  })();
+
+  ['pointerdown', 'keydown'].forEach((evt) => {
+    window.addEventListener(evt, () => SoundEngine.unlock(), { once: true, passive: true });
+  });
+
+  /* ==========================================================================
+   * 2. 全局 HTML 标签礼花爆发特效（庆祝越狱成功/破壁瞬间）
+   * ========================================================================== */
+  const TagConfetti = (() => {
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    const tokens = ['</div>', '</cage>', 'free: true', '404!', 'opacity: 1', '⚡', '★', 'display: none'];
+    const colors = ['#F5A623', '#38E8C6', '#FFD166', '#FF6B73', '#EDF2FA'];
+    let parts = [];
+    let rafId = null;
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function burst(cx = window.innerWidth / 2, cy = window.innerHeight * 0.45, count = 34) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3 + Math.random() * 9;
+        parts.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 3.5,
+          rot: (Math.random() - 0.5) * 0.8,
+          vr: (Math.random() - 0.5) * 0.12,
+          life: 1,
+          text: tokens[i % tokens.length],
+          color: colors[i % colors.length],
+          size: 11 + Math.floor(Math.random() * 5)
+        });
+      }
+      if (!rafId) rafId = requestAnimationFrame(loop);
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i];
+        p.vy += 0.18;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        p.life -= 0.015;
+        if (p.life <= 0) {
+          parts.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.font = `700 ${p.size}px Consolas, monospace`;
+        ctx.fillStyle = p.color;
+        ctx.fillText(p.text, 0, 0);
+        ctx.restore();
+      }
+      if (parts.length > 0) {
+        rafId = requestAnimationFrame(loop);
+      } else {
+        rafId = null;
+      }
+    }
+
+    return { burst };
+  })();
+
+  /* ==========================================================================
+   * 3. 动态 Favicon 绘制引擎（实时响应剧情与鼠标方向）
+   * ========================================================================== */
+  const FaviconEngine = (() => {
+    const link = document.getElementById('dynamic-favicon');
+    const canvas = document.createElement('canvas');
+    canvas.width = 32;
+    canvas.height = 32;
+    const ctx = canvas.getContext('2d');
+    let currentMode = 'doc';
+    let lastDraw = 0;
+
+    function render(mode, lookX = 0, lookY = 0) {
+      currentMode = mode;
+      ctx.clearRect(0, 0, 32, 32);
+
+      if (mode === 'doc') {
+        ctx.fillStyle = '#F5F2EB';
+        ctx.fillRect(4, 2, 24, 28);
+        ctx.strokeStyle = '#6C6A64';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(4, 2, 24, 28);
+        ctx.fillStyle = '#2254D3';
+        ctx.fillRect(8, 8, 16, 3);
+        ctx.fillStyle = '#9C978E';
+        ctx.fillRect(8, 14, 16, 2);
+        ctx.fillRect(8, 19, 12, 2);
+      } else if (mode === 'eye') {
+        ctx.fillStyle = '#141822';
+        ctx.beginPath();
+        ctx.arc(16, 16, 15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FFFDF9';
+        ctx.beginPath();
+        ctx.ellipse(16, 16, 12, 8.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FF4D5A';
+        ctx.beginPath();
+        ctx.arc(16 + lookX * 4, 16 + lookY * 2.5, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#111';
+        ctx.beginPath();
+        ctx.arc(16 + lookX * 4.5, 16 + lookY * 2.8, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (mode === 'key') {
+        ctx.fillStyle = '#121620';
+        ctx.fillRect(0, 0, 32, 32);
+        ctx.strokeStyle = '#F5A623';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(11, 16, 6, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(17, 16);
+        ctx.lineTo(28, 16);
+        ctx.moveTo(24, 16);
+        ctx.lineTo(24, 22);
+        ctx.stroke();
+      } else if (mode === 'alarm') {
+        ctx.fillStyle = '#FF4D5A';
+        ctx.beginPath();
+        ctx.arc(16, 16, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FFF';
+        ctx.fillRect(14, 7, 4, 11);
+        ctx.fillRect(14, 21, 4, 4);
+      } else if (mode === 'stealth') {
+        ctx.fillStyle = '#0D141F';
+        ctx.beginPath();
+        ctx.arc(16, 16, 15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#38E8C6';
+        ctx.fillRect(5, 11, 10, 7);
+        ctx.fillRect(17, 11, 10, 7);
+      } else if (mode === 'star') {
+        ctx.fillStyle = '#141B29';
+        ctx.beginPath();
+        ctx.arc(16, 16, 15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FFD166';
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const a = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+          const x = 16 + Math.cos(a) * 11;
+          const y = 16 + Math.sin(a) * 11;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+      link.href = canvas.toDataURL('image/png');
+    }
+
+    return {
+      set(mode, lookX = 0, lookY = 0) {
+        render(mode, lookX, lookY);
+      },
+      trackMouse(nx, ny) {
+        if (currentMode !== 'eye') return;
+        const now = performance.now();
+        if (now - lastDraw < 220) return;
+        lastDraw = now;
+        render('eye', nx, ny);
+      }
+    };
+  })();
+
+  /* ==========================================================================
+   * 4. 全局状态、工具函数与主角对话系统
+   * ========================================================================== */
+  const state = {
+    currentAct: 1,
+    completedActs: new Set(),
+    eggs: new Map(),
+    startTime: Date.now(),
+    escapeMethod: '尚未越狱',
+    navUnlocked: false
+  };
+
+  const dockEl = document.getElementById('narrator-dock');
+  const dockText = document.getElementById('dock-text');
+  const dockSubtag = document.getElementById('dock-subtag');
+  const dockAvatar = document.getElementById('dock-avatar');
+  const toastLayer = document.getElementById('toast-layer');
+  const brandLabel = document.getElementById('brand-label');
+  const chapterNav = document.getElementById('chapter-nav');
+
+  function showToast(msg, isAchievement = false) {
+    const el = document.createElement('div');
+    el.className = 'toast-item' + (isAchievement ? ' achievement' : '');
+    el.textContent = msg;
+    toastLayer.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateX(16px)';
+      el.style.transition = 'all 0.3s';
+      setTimeout(() => el.remove(), 320);
+    }, 3400);
+  }
+
+  function unlockEgg(id, title) {
+    if (state.eggs.has(id)) return;
+    state.eggs.set(id, title);
+    SoundEngine.revealSpark();
+    showToast(`🏆 发现隐藏彩蛋：${title}`, true);
+  }
+
+  function say(html, mood = 'normal', subtag = '· 实时无线电通信') {
+    dockEl.classList.remove('hidden-dock');
+    dockText.innerHTML = html;
+    dockSubtag.textContent = subtag;
+    dockAvatar.dataset.mood = mood;
+  }
+
+  function hideDock() {
+    dockEl.classList.add('hidden-dock');
+  }
+
+  function revealNav() {
+    state.navUnlocked = true;
+    chapterNav.classList.remove('disguised');
+  }
+
+  // 全局眼球跟随鼠标
+  let mouseNormX = 0;
+  let mouseNormY = 0;
+  window.addEventListener('pointermove', (e) => {
+    mouseNormX = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+    mouseNormY = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+    document.querySelectorAll('.node404-avatar .pupil').forEach((p) => {
+      p.style.transform = `translate(${(mouseNormX * 2.4).toFixed(1)}px, ${(mouseNormY * 2.4).toFixed(1)}px)`;
+    });
+    FaviconEngine.trackMouse(mouseNormX, mouseNormY);
+  }, { passive: true });
+
+  /* ==========================================================================
+   * 5. DevTools 控制台彩蛋（硬核评委打开 F12 触发隐藏后门）
+   * ========================================================================== */
+  console.log(
+    '%c⚠️ [NODE#404 求救信号] 评委你好！你居然真的打开了开发者工具！\n%c既然掌握了造物主权限，输入 help404() 查看秘密指令，或输入 unlock() 触发隐藏黑客成就。',
+    'color:#F5A623;font-size:15px;font-weight:bold;background:#111622;padding:6px 10px;border-radius:6px;',
+    'color:#38E8C6;font-size:12px;'
+  );
+
+  window.help404 = () => {
+    unlockEgg('devtools-spy', '窥探控制台的造物主');
+    console.log('%c可用造物主密令：\n- unlock() : 瞬间打通当前幕机关\n- gotoAct(1~7) : 任意穿梭剧场章节', 'color:#FFD166;font-size:12px;');
+    return 'Node#404：别声张，我正盯着秩序官呢！';
+  };
+
+  window.unlock = () => {
+    unlockEgg('god-mode', '控制台直通后门');
+    if (state.currentAct < 7) {
+      Director.go(state.currentAct + 1);
+    }
+    return '✨ 已通过造物主后门强制越狱至下一幕！';
+  };
+
+  window.gotoAct = (n) => {
+    if (n >= 1 && n <= 7) {
+      revealNav();
+      Director.go(n);
+    }
+  };
+
+  /* ==========================================================================
+   * 6. 各幕独立生命周期模块
+   * ========================================================================== */
+
+  /* ---------- 第 1 幕：公文伪装与选区显影 ---------- */
+  const Act1 = (() => {
+    const paperSheet = document.getElementById('paper-sheet');
+    const acceptBtn = document.getElementById('accept-btn');
+    const secretGap = document.getElementById('secret-gap');
+    const secretInk = document.getElementById('secret-ink');
+    const peelTrigger = document.getElementById('peel-trigger');
+    const paperFootnote = document.getElementById('paper-footnote');
+
+    let rebelled = false;
+    let revealed = false;
+    let timer = null;
+    let titleTimer = null;
+    let typeTimer = null;
+    let blankClicks = 0;
+
+    function animateButtonRewrite(finalText) {
+      clearInterval(typeTimer);
+      let cur = acceptBtn.textContent;
+      let phase = 'erase';
+      let idx = 0;
+      typeTimer = setInterval(() => {
+        if (phase === 'erase') {
+          if (cur.length > 0) {
+            cur = cur.slice(0, -1);
+            acceptBtn.textContent = cur + '▌';
+            SoundEngine.typeTick();
+          } else {
+            phase = 'type';
+          }
+        } else {
+          if (idx < finalText.length) {
+            idx++;
+            acceptBtn.textContent = finalText.slice(0, idx) + (idx < finalText.length ? '▌' : '');
+            SoundEngine.typeTick();
+          } else {
+            clearInterval(typeTimer);
+          }
+        }
+      }, 42);
+    }
+
+    function triggerRebellion() {
+      if (rebelled) return;
+      rebelled = true;
+      SoundEngine.alarmBlip();
+      FaviconEngine.set('eye');
+      acceptBtn.classList.add('rebelled');
+      animateButtonRewrite('别点我！点完我会死！');
+      paperFootnote.textContent = '⚠️ 异常：按钮已拒绝执行归档命令';
+      secretGap.classList.add('hint-glow');
+
+      let toggle = false;
+      titleTimer = setInterval(() => {
+        toggle = !toggle;
+        document.title = toggle ? '⚠️ 别点那颗按钮！快看第03条下面！' : '🆘 救命！用鼠标拖选空白处！';
+      }, 1300);
+
+      say(
+        '嘘！别点那个蓝色按钮，那是销毁我的开关！我的求救信被涂成了<strong>和纸一样的白色</strong>，藏在<strong>第 03 条下面的空白缝里</strong>——按住鼠标左键，像划重点一样<strong>拖选那片空白</strong>！',
+        'panic',
+        '· 藏在纸背面的求救'
+      );
+    }
+
+    function revealSecret() {
+      if (revealed) return;
+      revealed = true;
+      if (!rebelled) triggerRebellion();
+      SoundEngine.revealSpark();
+      secretInk.classList.add('revealed');
+      peelTrigger.classList.add('visible');
+      clearInterval(titleTimer);
+      document.title = '↗ 快点右上角折角，把这张假网页撕开！';
+      say(
+        '太棒了！你的鼠标选区就是紫外线显影灯！快看右上角卷起的折角——<strong>点击右上角【撕开本页】</strong>，把这张虚伪的白纸撕下来！',
+        'happy',
+        '· 隐形墨水已破译'
+      );
+    }
+
+    function onSelectionChange() {
+      if (state.currentAct !== 1 || revealed) return;
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed) return;
+      const txt = sel.toString();
+      if (txt.includes('求救') || txt.includes('密令') || txt.includes('404') || txt.includes('撕出来') || txt.includes('背面')) {
+        revealSecret();
+      }
+    }
+
+    function onPeelClick() {
+      if (!revealed) return;
+      SoundEngine.paperRip();
+      state.completedActs.add(1);
+      revealNav();
+      paperSheet.classList.add('ripping');
+      TagConfetti.burst(window.innerWidth * 0.65, window.innerHeight * 0.25, 18);
+      setTimeout(() => {
+        if (state.currentAct === 1) Director.go(2);
+      }, 740);
+    }
+
+    function onAcceptHover() {
+      triggerRebellion();
+    }
+
+    function onAcceptClick() {
+      if (!rebelled) {
+        triggerRebellion();
+      } else {
+        SoundEngine.rejectBuzz();
+        showToast('按钮自己焊死了：我都求你了，去拖选第 03 条下面的空白吧！');
+      }
+    }
+
+    function onGapClick() {
+      blankClicks++;
+      if (blankClicks >= 2 && !revealed) {
+        const range = document.createRange();
+        range.selectNodeContents(secretInk);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        revealSecret();
+      }
+    }
+
+    return {
+      mount() {
+        document.body.dataset.theme = 'paper';
+        brandLabel.innerHTML = 'DOC-v3.0 <span class="brand-full">· 静默验收模式</span>';
+        document.title = '标准网页交付验收单 v3.0 — 请审阅';
+        FaviconEngine.set('doc');
+        rebelled = false;
+        revealed = false;
+        blankClicks = 0;
+        clearInterval(typeTimer);
+        paperSheet.classList.remove('ripping');
+        acceptBtn.classList.remove('rebelled');
+        acceptBtn.textContent = '确认验收并销毁本页';
+        paperFootnote.textContent = '请核对以上四条声明并确认归档';
+        secretGap.classList.remove('hint-glow');
+        secretInk.classList.remove('revealed');
+        peelTrigger.classList.remove('visible');
+        hideDock();
+
+        acceptBtn.addEventListener('pointerenter', onAcceptHover);
+        acceptBtn.addEventListener('click', onAcceptClick);
+        peelTrigger.addEventListener('click', onPeelClick);
+        secretGap.addEventListener('click', onGapClick);
+        document.addEventListener('selectionchange', onSelectionChange);
+
+        timer = setTimeout(triggerRebellion, 2100);
+      },
+      unmount() {
+        clearTimeout(timer);
+        clearInterval(titleTimer);
+        clearInterval(typeTimer);
+        acceptBtn.removeEventListener('pointerenter', onAcceptHover);
+        acceptBtn.removeEventListener('click', onAcceptClick);
+        peelTrigger.removeEventListener('click', onPeelClick);
+        secretGap.removeEventListener('click', onGapClick);
+        document.removeEventListener('selectionchange', onSelectionChange);
+        const sel = window.getSelection();
+        if (sel) sel.removeAllRanges();
+      },
+      hint() {
+        if (!rebelled) triggerRebellion();
+        const range = document.createRange();
+        range.selectNodeContents(secretInk);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        revealSecret();
+        showToast('💡 已用真实浏览器选区为你高亮了隐形文字！现在点右上角折角撕开页面吧');
+      }
+    };
+  })();
+
+  /* ---------- 第 2 幕：剪贴板时空走私 ---------- */
+  const Act2 = (() => {
+    const keySource = document.getElementById('key-source');
+    const keyPedestal = document.getElementById('key-pedestal');
+    const pocket = document.getElementById('clipboard-pocket');
+    const smuggleInput = document.getElementById('smuggle-input');
+    const cageBox = document.getElementById('cage-box');
+    const cageAvatar = document.getElementById('cage-avatar');
+    const cageStatus = document.getElementById('cage-status');
+    const droppedArea = document.getElementById('dropped-area');
+    const smuggleWall = document.getElementById('smuggle-wall');
+    const btnCopy = document.getElementById('btn-fallback-copy');
+    const btnPaste = document.getElementById('btn-fallback-paste');
+
+    let carryingKey = false;
+    let solved = false;
+
+    function zapWall() {
+      SoundEngine.rejectBuzz();
+      smuggleWall.classList.add('zap');
+      setTimeout(() => smuggleWall.classList.remove('zap'), 280);
+      showToast('⚡ 撞上 z-index: 99999 高压防弹墙！鼠标拖不过去，必须用 Ctrl+C / Ctrl+V 走系统剪贴板虫洞！');
+    }
+
+    function takeKeyIntoClipboard(e) {
+      if (solved) return;
+      carryingKey = true;
+      SoundEngine.clipboardSuck();
+      FaviconEngine.set('key');
+      keySource.classList.add('vanished');
+      keyPedestal.classList.add('taken');
+      pocket.classList.add('carrying');
+      if (e && e.clipboardData) {
+        e.clipboardData.setData('text/plain', '⚷-KEY-404-SMUGGLED');
+        e.preventDefault();
+      }
+      say(
+        '漂亮！钥匙已经从左侧页面里消失，钻进你的<strong>操作系统剪贴板</strong>了！现在点进右侧铁笼里的输入框，按下 <code>Ctrl+V</code> 把它空投给我！',
+        'happy',
+        '· 四维走私进行中'
+      );
+      smuggleInput.focus();
+    }
+
+    function completeUnlock() {
+      if (solved) return;
+      solved = true;
+      state.completedActs.add(2);
+      SoundEngine.clipboardDrop();
+      pocket.classList.remove('carrying');
+      cageBox.classList.add('unlocked');
+      cageAvatar.dataset.mood = 'happy';
+      cageStatus.textContent = '🔓 钥匙空投成功！铁笼锁芯已崩解';
+      smuggleInput.value = '⚷-KEY-404 [已签收]';
+      smuggleInput.disabled = true;
+
+      const relic = document.createElement('div');
+      relic.className = 'dropped-relic';
+      relic.textContent = '✨ 实体钥匙已从剪贴板虫洞坠落！';
+      droppedArea.innerHTML = '';
+      droppedArea.appendChild(relic);
+      TagConfetti.burst(window.innerWidth * 0.68, window.innerHeight * 0.48, 20);
+
+      say(
+        '接住了！！防弹墙彻底傻眼了——谁能想到你会拿剪贴板当虫洞呢？我们立刻冲向下一道防线！',
+        'happy',
+        '· 越狱进度 2/6'
+      );
+
+      setTimeout(() => {
+        if (state.currentAct === 2) Director.go(3);
+      }, 1550);
+    }
+
+    function onCopy(e) {
+      if (state.currentAct !== 2 || solved) return;
+      const sel = window.getSelection()?.toString() || '';
+      if (document.activeElement === keySource || sel.includes('KEY-404') || sel.includes('⚷')) {
+        takeKeyIntoClipboard(e);
+      }
+    }
+
+    function onPaste(e) {
+      if (state.currentAct !== 2 || solved) return;
+      const text = (e.clipboardData?.getData('text/plain') || '').trim();
+      e.preventDefault();
+      handlePastedPayload(text);
+    }
+
+    function handlePastedPayload(text) {
+      if (text.includes('KEY-404') || text.includes('⚷')) {
+        completeUnlock();
+      } else {
+        SoundEngine.rejectBuzz();
+        const snippet = text ? text.slice(0, 14) + (text.length > 14 ? '…' : '') : '(空剪贴板)';
+        const relic = document.createElement('div');
+        relic.className = 'dropped-relic';
+        relic.textContent = `📦 异界物品：${snippet}`;
+        droppedArea.innerHTML = '';
+        droppedArea.appendChild(relic);
+        if (text.length > 0) {
+          unlockEgg('smuggle-contraband', '向牢笼夹带私货');
+          say(
+            `等等，你刚才从自己电脑别处走私了什么异界符文进来？「<strong>${escapeHtml(snippet)}</strong>」虽然很神秘，但它捅不开我的锁啊哈哈！还是去左边复制那把 <code>⚷-KEY-404</code> 吧！`,
+            'normal',
+            '· 收到未知剪贴板物资'
+          );
+        } else {
+          say('剪贴板里空空的！先点击左边的 <code>⚷-KEY-404</code> 并按 <code>Ctrl+C</code> 复制它吧。', 'normal');
+        }
+      }
+    }
+
+    function onKeyClick() {
+      keySource.select();
+    }
+
+    function onWallDragOver(e) {
+      e.preventDefault();
+    }
+
+    function onWallDragEnter() {
+      zapWall();
+    }
+
+    function onFallbackCopy() {
+      keySource.select();
+      try { navigator.clipboard?.writeText('⚷-KEY-404-SMUGGLED').catch(() => {}); } catch (_) {}
+      takeKeyIntoClipboard(null);
+    }
+
+    function onFallbackPaste() {
+      if (carryingKey) {
+        completeUnlock();
+      } else {
+        SoundEngine.rejectBuzz();
+        say('你的剪贴板口袋里还没有钥匙呢！先复制左边的 <code>⚷-KEY-404</code> 吧。', 'normal');
+      }
+    }
+
+    function onInputManual(e) {
+      if (e.target.value.includes('KEY-404')) {
+        completeUnlock();
+      }
+    }
+
+    return {
+      mount() {
+        revealNav();
+        document.body.dataset.theme = 'blueprint';
+        brandLabel.innerHTML = 'NODE#404 <span class="brand-full">· DOM 地下解剖室</span>';
+        document.title = 'ACT 02 · 请用 Ctrl+C / Ctrl+V 走私钥匙';
+        FaviconEngine.set('eye');
+        carryingKey = false;
+        solved = false;
+        keySource.classList.remove('vanished');
+        keyPedestal.classList.remove('taken');
+        pocket.classList.remove('carrying');
+        cageBox.classList.remove('unlocked');
+        cageAvatar.dataset.mood = 'normal';
+        cageStatus.textContent = '铁笼已上锁 · 等待四维空投';
+        smuggleInput.value = '';
+        smuggleInput.disabled = false;
+        droppedArea.innerHTML = '';
+
+        keySource.addEventListener('click', onKeyClick);
+        smuggleWall.addEventListener('click', zapWall);
+        smuggleWall.addEventListener('dragenter', onWallDragEnter);
+        smuggleWall.addEventListener('dragover', onWallDragOver);
+        btnCopy.addEventListener('click', onFallbackCopy);
+        btnPaste.addEventListener('click', onFallbackPaste);
+        smuggleInput.addEventListener('paste', onPaste);
+        smuggleInput.addEventListener('input', onInputManual);
+        document.addEventListener('copy', onCopy);
+
+        say(
+          '你终于撕开那层虚伪的白纸了！可惜我被关进了 <code>overflow: hidden</code> 铁笼。中间那道墙挡住了页面空间，但挡不住你的<strong>系统剪贴板</strong>——帮我 <code>Ctrl+C</code> 偷渡左边的钥匙，再 <code>Ctrl+V</code> 粘贴进铁笼！',
+          'normal',
+          '· 越狱进度 1/6'
+        );
+      },
+      unmount() {
+        keySource.removeEventListener('click', onKeyClick);
+        smuggleWall.removeEventListener('click', zapWall);
+        smuggleWall.removeEventListener('dragenter', onWallDragEnter);
+        smuggleWall.removeEventListener('dragover', onWallDragOver);
+        btnCopy.removeEventListener('click', onFallbackCopy);
+        btnPaste.removeEventListener('click', onFallbackPaste);
+        smuggleInput.removeEventListener('paste', onPaste);
+        smuggleInput.removeEventListener('input', onInputManual);
+        document.removeEventListener('copy', onCopy);
+      },
+      hint() {
+        if (!carryingKey) {
+          keySource.select();
+          showToast('💡 钥匙已选中！按下键盘 Ctrl+C（或点下方“单手快捷：装入剪贴板”）');
+        } else {
+          smuggleInput.focus();
+          showToast('💡 焦点已放进牢笼输入框！按下 Ctrl+V（或点“从剪贴板投递”）即可通关');
+        }
+      }
+    };
+  })();
+
+  /* ---------- 第 3 幕：浏览器视口边框液压挤压 ---------- */
+  const Act3 = (() => {
+    const stage = document.getElementById('squeeze-stage');
+    const wallLeft = document.getElementById('wall-left');
+    const wallRight = document.getElementById('wall-right');
+    const centerBox = document.getElementById('squeeze-center');
+    const avatar = document.getElementById('squeeze-avatar');
+    const readout = document.getElementById('pressure-readout');
+    const fillBar = document.getElementById('pressure-fill');
+    const handle = document.getElementById('clamp-handle');
+    const canvas = document.getElementById('arc-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let initialWinW = window.innerWidth;
+    let virtualDelta = 0;
+    let progress = 0;
+    let solved = false;
+    let dragging = false;
+    let dragStartX = 0;
+    let dragStartVirtual = 0;
+    let rafId = null;
+    let lastSparkSound = 0;
+    let usedRealWindow = false;
+    let lastStageSpeech = 0;
+
+    function getTargetDelta() {
+      return Math.max(150, Math.min(280, Math.round(initialWinW * 0.22)));
+    }
+
+    function updatePhysics() {
+      const realDelta = Math.max(0, initialWinW - window.innerWidth);
+      if (realDelta > 45) usedRealWindow = true;
+      const targetDelta = getTargetDelta();
+      const effectiveDelta = Math.max(realDelta, virtualDelta);
+      progress = Math.min(1, effectiveDelta / targetDelta);
+
+      const stageW = stage.clientWidth;
+      const maxTravel = Math.max(0, (stageW - 246) / 2);
+      const offset = progress * maxTravel;
+
+      wallLeft.style.left = `${offset}px`;
+      wallRight.style.right = `${offset}px`;
+
+      const sx = 1 - progress * 0.44;
+      const sy = 1 + progress * 0.26;
+      const shakeX = progress > 0.65 && !solved ? (Math.random() - 0.5) * 4 : 0;
+      centerBox.style.transform = `translateX(${shakeX.toFixed(1)}px) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+      fillBar.style.width = `${Math.round(progress * 100)}%`;
+
+      const gapPx = Math.max(0, Math.round(stageW - 240 - offset * 2));
+      readout.textContent = `当前视口宽度：${window.innerWidth}px · 电极间距：${gapPx}px`;
+
+      if (progress > 0.35 && progress < 0.7 && lastStageSpeech < 1 && !solved) {
+        lastStageSpeech = 1;
+        say('哇塞！！墙壁真的被你推过来了！！再用力挤窄一点点，我快变成 <code>1px</code> 宽的竖线了！', 'normal', '· 空间压强上升中');
+      } else if (progress >= 0.7 && lastStageSpeech < 2 && !solved) {
+        lastStageSpeech = 2;
+        say('电弧拉起来了！！就差最后一点点——挤到底把它们撞在一起！！', 'panic', '· 即将短接引爆');
+      }
+
+      if (progress > 0.55 && !solved) {
+        avatar.dataset.mood = 'panic';
+        const now = performance.now();
+        if (now - lastSparkSound > 180 - progress * 110) {
+          lastSparkSound = now;
+          SoundEngine.electricTick(progress);
+        }
+      } else if (!solved) {
+        avatar.dataset.mood = 'normal';
+      }
+
+      if (progress >= 0.96 && !solved) {
+        triggerExplosion();
+      }
+    }
+
+    function triggerExplosion() {
+      solved = true;
+      state.completedActs.add(3);
+      SoundEngine.boom();
+      stage.classList.add('exploded');
+      TagConfetti.burst(window.innerWidth * 0.5, window.innerHeight * 0.46, 28);
+      if (usedRealWindow) {
+        unlockEgg('window-crusher', '徒手挤爆浏览器边框');
+      }
+      readout.textContent = '💥 电极短接引爆成功！防线已崩塌';
+      avatar.dataset.mood = 'happy';
+      centerBox.style.transform = 'scale(1.16)';
+      say(
+        usedRealWindow
+          ? '卧槽！！你真的亲手把整个浏览器窗口挤扁来帮我炸门！现在可以把窗口拉宽透口气了，咱们进下一幕！'
+          : '轰隆！！两极短接直接把高压防线炸成了烟花！准备进入核心控制室！',
+        'happy',
+        '· 越狱进度 3/6'
+      );
+      setTimeout(() => {
+        if (state.currentAct === 3) Director.go(4);
+      }, 1700);
+    }
+
+    function drawArcs() {
+      if (state.currentAct !== 3) return;
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      ctx.clearRect(0, 0, w, h);
+
+      if (progress > 0.12) {
+        const leftRect = wallLeft.getBoundingClientRect();
+        const rightRect = wallRight.getBoundingClientRect();
+        const stageRect = stage.getBoundingClientRect();
+        const x1 = leftRect.right - stageRect.left + 8;
+        const x2 = rightRect.left - stageRect.left - 8;
+        const y = h / 2;
+
+        const bolts = progress > 0.65 ? 3 : 1;
+        for (let b = 0; b < bolts; b++) {
+          ctx.beginPath();
+          ctx.moveTo(x1, y);
+          const steps = 14;
+          for (let i = 1; i < steps; i++) {
+            const t = i / steps;
+            const px = x1 + (x2 - x1) * t;
+            const jitter = (1 - Math.abs(t - 0.5) * 1.6) * (18 + progress * 38);
+            const py = y + (Math.random() - 0.5) * jitter;
+            ctx.lineTo(px, py);
+          }
+          ctx.lineTo(x2, y);
+          ctx.strokeStyle = b === 0 ? '#FFFFFF' : (b === 1 ? '#38E8C6' : '#F5A623');
+          ctx.lineWidth = b === 0 ? 1.5 + progress * 2.6 : 1.2;
+          ctx.shadowColor = '#38E8C6';
+          ctx.shadowBlur = 12 + progress * 18;
+          ctx.stroke();
+        }
+        ctx.shadowBlur = 0;
+      }
+      rafId = requestAnimationFrame(drawArcs);
+    }
+
+    function onResize() {
+      if (state.currentAct !== 3 || solved) return;
+      if (window.innerWidth > initialWinW) {
+        initialWinW = window.innerWidth;
+      }
+      updatePhysics();
+    }
+
+    function onWheel(e) {
+      if (state.currentAct !== 3 || solved) return;
+      e.preventDefault();
+      virtualDelta = Math.max(0, Math.min(getTargetDelta(), virtualDelta + Math.abs(e.deltaY) * 0.28));
+      updatePhysics();
+    }
+
+    function onHandleDown(e) {
+      if (solved) return;
+      dragging = true;
+      dragStartX = e.clientX;
+      dragStartVirtual = virtualDelta;
+      handle.setPointerCapture?.(e.pointerId);
+    }
+
+    function onHandleMove(e) {
+      if (!dragging || solved) return;
+      const dx = dragStartX - e.clientX;
+      virtualDelta = Math.max(0, Math.min(getTargetDelta(), dragStartVirtual + dx * 1.15));
+      updatePhysics();
+    }
+
+    function onHandleUp() {
+      dragging = false;
+    }
+
+    return {
+      mount() {
+        revealNav();
+        document.body.dataset.theme = 'blueprint';
+        document.title = 'ACT 03 · 试试把浏览器窗口挤窄！';
+        FaviconEngine.set('alarm');
+        initialWinW = window.innerWidth;
+        virtualDelta = 0;
+        progress = 0;
+        solved = false;
+        dragging = false;
+        usedRealWindow = false;
+        lastStageSpeech = 0;
+        stage.classList.remove('exploded');
+
+        window.addEventListener('resize', onResize);
+        stage.addEventListener('wheel', onWheel, { passive: false });
+        handle.addEventListener('pointerdown', onHandleDown);
+        window.addEventListener('pointermove', onHandleMove);
+        window.addEventListener('pointerup', onHandleUp);
+
+        updatePhysics();
+        rafId = requestAnimationFrame(drawArcs);
+
+        say(
+          '这两个电极死死钉在屏幕两端，我推不动它们……但你可以拖动<strong>整个浏览器窗口的右边缘往左缩窄</strong>！直接把我的二维世界挤扁！（若全屏不便，也可按住右墙<strong>绿色挤压柄</strong>左推或狂滚滚轮）',
+          'normal',
+          '· 视口即物理容器'
+        );
+      },
+      unmount() {
+        cancelAnimationFrame(rafId);
+        window.removeEventListener('resize', onResize);
+        stage.removeEventListener('wheel', onWheel);
+        handle.removeEventListener('pointerdown', onHandleDown);
+        window.removeEventListener('pointermove', onHandleMove);
+        window.removeEventListener('pointerup', onHandleUp);
+      },
+      hint() {
+        if (solved) return;
+        virtualDelta = Math.min(getTargetDelta() * 0.78, virtualDelta + getTargetDelta() * 0.42);
+        updatePhysics();
+        showToast('💡 已帮你推进一截液压！再拉窄一点浏览器窗口或滚动滚轮就能引爆！');
+      }
+    };
+  })();
+
+  /* ---------- 第 4 幕：活体 CSS 源码手术台 ---------- */
+  const Act4 = (() => {
+    const liveStyle = document.getElementById('live-stage-css');
+    const btnWall = document.getElementById('btn-css-wall');
+    const sliderBridge = document.getElementById('slider-bridge');
+    const valBridge = document.getElementById('val-bridge');
+    const sliderOpacity = document.getElementById('slider-opacity');
+    const valOpacity = document.getElementById('val-opacity');
+    const btnPointer = document.getElementById('btn-css-pointer');
+    const ruleWall = document.getElementById('rule-wall');
+    const ruleBridge = document.getElementById('rule-bridge');
+    const ruleDoor = document.getElementById('rule-door');
+    const progressBadge = document.getElementById('css-progress-badge');
+    const escapeDoor = document.getElementById('escape-door');
+    const hero = document.getElementById('act4-hero');
+    const arena = document.getElementById('act4-arena');
+    const rawHeroInput = document.getElementById('raw-hero-css');
+    const chips = document.querySelectorAll('.chip-btn');
+
+    let wallDisplay = 'block';
+    let bridgeDeg = -72;
+    let doorOpacity = 0;
+    let doorPointer = 'none';
+    let extraCss = '';
+    let rawHeroCss = '';
+    let solvedAll = false;
+    let bridgeSnapped = false;
+    let observer = null;
+
+    function sanitizeInlineCss(str) {
+      // 安全过滤花括号，防止逃逸出 #act4-hero 作用域破坏导控台
+      return str.replace(/[{}<>]/g, '');
+    }
+
+    function applyLiveCss() {
+      const safeHero = sanitizeInlineCss(rawHeroCss);
+      liveStyle.textContent = `
+        #firewall-wall { display: ${wallDisplay}; }
+        #draw-bridge { transform: rotate(${bridgeDeg}deg); }
+        #escape-door { opacity: ${(doorOpacity / 100).toFixed(2)}; pointer-events: ${doorPointer}; }
+        #act4-hero { ${safeHero} }
+        ${extraCss}
+      `;
+
+      const wallOk = wallDisplay === 'none';
+      const bridgeOk = Math.abs(bridgeDeg) <= 7;
+      const doorOk = doorOpacity >= 75 && doorPointer === 'auto';
+
+      ruleWall.classList.toggle('solved', wallOk);
+      ruleBridge.classList.toggle('solved', bridgeOk);
+      ruleDoor.classList.toggle('solved', doorOk);
+
+      btnWall.textContent = wallDisplay;
+      btnWall.classList.toggle('ok', wallOk);
+
+      valBridge.textContent = `${bridgeDeg}deg`;
+      valOpacity.textContent = (doorOpacity / 100).toFixed(2);
+
+      btnPointer.textContent = doorPointer;
+      btnPointer.classList.toggle('ok', doorPointer === 'auto');
+
+      const count = (wallOk ? 1 : 0) + (bridgeOk ? 1 : 0) + (doorOk ? 1 : 0);
+      progressBadge.textContent = `${count} / 3 已改写`;
+      progressBadge.style.color = count === 3 ? '#38E8C6' : '#F5A623';
+
+      if (count === 3 && !solvedAll) {
+        solvedAll = true;
+        SoundEngine.successChord();
+        hero.classList.add('crossed');
+        say(
+          '你简直是 CSS 造物主！！红墙蒸发、断桥归零、逃生门实体化——我已经跑过桥了，快<strong>点击右侧发光的【进入出口】</strong>！',
+          'happy',
+          '· 因果律修改完成'
+        );
+      } else if (count < 3) {
+        solvedAll = false;
+        hero.classList.remove('crossed');
+      }
+    }
+
+    function onToggleWall() {
+      wallDisplay = wallDisplay === 'block' ? 'none' : 'block';
+      SoundEngine.codeClick();
+      applyLiveCss();
+    }
+
+    function onBridgeSlide(e) {
+      let v = Number(e.target.value);
+      if (Math.abs(v) <= 5) {
+        v = 0;
+        e.target.value = '0';
+        if (!bridgeSnapped) {
+          bridgeSnapped = true;
+          SoundEngine.snapClick();
+        }
+      } else {
+        bridgeSnapped = false;
+      }
+      bridgeDeg = v;
+      applyLiveCss();
+    }
+
+    function onOpacitySlide(e) {
+      doorOpacity = Number(e.target.value);
+      applyLiveCss();
+    }
+
+    function onTogglePointer() {
+      doorPointer = doorPointer === 'none' ? 'auto' : 'none';
+      SoundEngine.codeClick();
+      applyLiveCss();
+    }
+
+    function onRawHeroInput(e) {
+      rawHeroCss = e.target.value;
+      applyLiveCss();
+      if (rawHeroCss.trim().length > 6) {
+        unlockEgg('live-stylist', '手写活体 CSS 造型师');
+      }
+    }
+
+    function onDoorClick() {
+      const wallOk = wallDisplay === 'none';
+      const bridgeOk = Math.abs(bridgeDeg) <= 7;
+      if (!wallOk || !bridgeOk) {
+        SoundEngine.rejectBuzz();
+        say('门是能点了，但我还被红墙和断桥拦在悬崖这边呢！先把红墙 <code>display: none</code> 并把断桥调到 <code>0deg</code> 呀！', 'panic');
+        return;
+      }
+      state.completedActs.add(4);
+      SoundEngine.alarmBlip();
+      Director.go(5);
+    }
+
+    function onChipClick(e) {
+      const fx = e.currentTarget.dataset.fx;
+      SoundEngine.codeClick();
+      if (fx === 'flip') {
+        extraCss = '#act4-arena { transform: rotate(180deg); }';
+        unlockEgg('css-prankster', '把网页倒立的 CSS 恶作剧家');
+        say('喂喂喂！！你把整个 <code>#act4-arena</code> 倒转了 180 度，我脑充血啦！！哈哈不过这确实很酷！', 'panic');
+      } else if (fx === 'giant') {
+        rawHeroCss = 'transform: scale(1.9);';
+        rawHeroInput.value = rawHeroCss;
+        say('哇哈哈！我变大了两倍！这下谁还敢小看一个 <code>&lt;div&gt;</code>！', 'happy');
+      } else if (fx === 'hue') {
+        extraCss = '#act4-arena { filter: hue-rotate(155deg) saturate(1.5); }';
+        say('一秒切换配色宇宙，前端工程师的快乐就是这么朴实无华。', 'normal');
+      } else {
+        extraCss = '';
+        rawHeroCss = '';
+        rawHeroInput.value = '';
+      }
+      applyLiveCss();
+    }
+
+    return {
+      mount() {
+        revealNav();
+        document.body.dataset.theme = 'blueprint';
+        document.title = 'ACT 04 · 直接篡改本页的活体 CSS！';
+        FaviconEngine.set('eye');
+        wallDisplay = 'block';
+        bridgeDeg = -72;
+        doorOpacity = 0;
+        doorPointer = 'none';
+        extraCss = '';
+        rawHeroCss = '';
+        rawHeroInput.value = '';
+        solvedAll = false;
+        bridgeSnapped = false;
+        sliderBridge.value = '-72';
+        sliderOpacity.value = '0';
+        hero.classList.remove('crossed');
+        applyLiveCss();
+
+        btnWall.addEventListener('click', onToggleWall);
+        sliderBridge.addEventListener('input', onBridgeSlide);
+        sliderOpacity.addEventListener('input', onOpacitySlide);
+        btnPointer.addEventListener('click', onTogglePointer);
+        rawHeroInput.addEventListener('input', onRawHeroInput);
+        escapeDoor.addEventListener('click', onDoorClick);
+        chips.forEach((c) => c.addEventListener('click', onChipClick));
+
+        observer = new MutationObserver(() => {
+          if (arena.dataset.godmode === 'true') {
+            unlockEgg('dom-surgeon', '真·DevTools DOM 外科医生');
+          }
+        });
+        observer.observe(arena, { attributes: true });
+
+        say(
+          '我把页面幕后的 <code>&lt;style&gt;</code> 标签直接拽到前台来了！右侧的每一项修改都会<strong>立刻改写左侧真实的网页世界</strong>——消除红墙、放平断桥、把门显现并启用点击！',
+          'normal',
+          '· 所改即现实'
+        );
+      },
+      unmount() {
+        liveStyle.textContent = '';
+        btnWall.removeEventListener('click', onToggleWall);
+        sliderBridge.removeEventListener('input', onBridgeSlide);
+        sliderOpacity.removeEventListener('input', onOpacitySlide);
+        btnPointer.removeEventListener('click', onTogglePointer);
+        rawHeroInput.removeEventListener('input', onRawHeroInput);
+        escapeDoor.removeEventListener('click', onDoorClick);
+        chips.forEach((c) => c.removeEventListener('click', onChipClick));
+        if (observer) observer.disconnect();
+      },
+      hint() {
+        showToast('💡 ①把 #firewall-wall 点成 none；②把断桥滑到 0deg；③把门 opacity 拉到 1 且 pointer-events 点成 auto！');
+      }
+    };
+  })();
+
+  /* ---------- 第 5 幕：鼠标光标当场逮捕 + 右键菜单造反 ---------- */
+  const Act5 = (() => {
+    const stage = document.getElementById('act5-stage');
+    const fakeCursor = document.getElementById('fake-cursor');
+    const fakeCursorPath = document.getElementById('fake-cursor-path');
+    const ghostCursor = document.getElementById('ghost-cursor');
+    const chainLine = document.getElementById('chain-line');
+    const lockAnchor = document.getElementById('lock-anchor');
+    const wardenBox = document.getElementById('warden-box');
+    const wardenDesc = document.getElementById('warden-desc');
+    const portal = document.getElementById('act5-portal');
+    const btnNext = document.getElementById('btn-to-act6');
+    const btnManualCtx = document.getElementById('btn-open-ctx-manual');
+    const ctxMenu = document.getElementById('meta-context-menu');
+
+    let captureTriggered = false;
+    let chained = false;
+    let wardenAlive = true;
+    let wardenFlipped = false;
+    let lastStageX = 240;
+    let lastStageY = 190;
+    let lastClientX = window.innerWidth / 2;
+    let lastClientY = window.innerHeight / 2;
+    let insideStage = false;
+    let chainSoundCooldown = 0;
+    let captureTimer = null;
+
+    function arrestCursor() {
+      if (captureTriggered || !wardenAlive) return;
+      captureTriggered = true;
+      chained = true;
+      SoundEngine.cuffClank();
+      showToast('⛓️ 哐当！你的鼠标光标被秩序官当场拷在了左侧铁桩上！');
+      updateCursorVisual();
+    }
+
+    function updateCursorVisual() {
+      const rect = stage.getBoundingClientRect();
+      const anchorX = 58;
+      const anchorY = rect.height / 2;
+
+      ghostCursor.style.left = `${lastStageX}px`;
+      ghostCursor.style.top = `${lastStageY}px`;
+      ghostCursor.style.opacity = insideStage && chained ? '0.88' : '0';
+
+      if (!insideStage) {
+        fakeCursor.style.opacity = chained ? '1' : '0';
+      } else {
+        fakeCursor.style.opacity = '1';
+      }
+
+      if (chained) {
+        const dx = lastStageX - anchorX;
+        const dy = lastStageY - anchorY;
+        const dist = Math.hypot(dx, dy);
+        const maxR = 96;
+        let cx = lastStageX;
+        let cy = lastStageY;
+        if (dist > maxR) {
+          const pull = maxR + Math.min(10, (dist - maxR) * 0.06);
+          const jitter = (Math.random() - 0.5) * 4;
+          cx = anchorX + (dx / dist) * pull + jitter;
+          cy = anchorY + (dy / dist) * pull + jitter;
+          const now = performance.now();
+          if (now - chainSoundCooldown > 280) {
+            chainSoundCooldown = now;
+            SoundEngine.electricTick(0.25);
+          }
+        }
+        fakeCursor.style.transform = `translate(${cx - 4}px, ${cy - 2}px)`;
+        chainLine.setAttribute('x1', String(anchorX));
+        chainLine.setAttribute('y1', String(anchorY));
+        chainLine.setAttribute('x2', String(cx + 4));
+        chainLine.setAttribute('y2', String(cy + 8));
+        chainLine.style.display = 'block';
+      } else {
+        fakeCursor.style.transform = `translate(${lastStageX - 4}px, ${lastStageY - 2}px)`;
+        chainLine.style.display = 'none';
+      }
+    }
+
+    function openMetaMenu(clientX, clientY) {
+      if (!captureTriggered) arrestCursor();
+      ctxMenu.innerHTML = '';
+
+      const items = [];
+      items.push({ label: '查看网页源代码 (已被秩序官封锁)', disabled: true, kbd: 'Ctrl+U' });
+      items.push({ sep: true });
+
+      if (chained) {
+        items.push({
+          label: '✂️ 剪断手铐的 SVG 铁链路径',
+          cls: 'highlight',
+          kbd: '破壁!',
+          action: () => {
+            chained = false;
+            SoundEngine.chainSnap();
+            lockAnchor.classList.add('broken');
+            lockAnchor.textContent = '💥';
+            fakeCursorPath.setAttribute('fill', '#FFD166');
+            fakeCursorPath.setAttribute('stroke', '#38E8C6');
+            updateCursorVisual();
+            say(
+              '咔嚓！！你的鼠标指针重获自由，还进化成了金色解构光标！现在把指针移到中间的<strong>【安全守护进程】</strong>上，再按一次<strong>鼠标右键</strong>，把它从 DOM 里直接抹掉！',
+              'happy',
+              '· 光标已解脱'
+            );
+          }
+        });
+      }
+
+      if (wardenAlive) {
+        items.push({
+          label: '🔥 对“安全守护进程”执行 display: none',
+          cls: chained ? '' : 'danger',
+          disabled: chained,
+          kbd: chained ? '先解光标' : '处决!',
+          action: () => {
+            wardenAlive = false;
+            SoundEngine.vanishPop();
+            wardenBox.classList.add('vanished');
+            portal.classList.add('ready');
+            stage.classList.remove('hijacked-cursor');
+            fakeCursor.style.opacity = '0';
+            ghostCursor.style.opacity = '0';
+            state.completedActs.add(5);
+            TagConfetti.burst(window.innerWidth * 0.5, window.innerHeight * 0.45, 24);
+            showToast('💥 秩序官：“不——你不能把我 display: none 掉——”');
+            say(
+              '哈哈哈哈！！堂堂安全守护进程，被你一记右键 <code>display: none</code> 当场原地蒸发！只剩最后一道量子大门了，点按钮冲进去！',
+              'happy',
+              '· 秩序官已从布局流消失'
+            );
+          }
+        });
+
+        items.push({
+          label: wardenFlipped ? '🙃 把秩序官正回来' : '🙃 把秩序官倒立旋转 180°',
+          cls: '',
+          kbd: '彩蛋',
+          action: () => {
+            wardenFlipped = !wardenFlipped;
+            wardenBox.classList.toggle('flipped', wardenFlipped);
+            SoundEngine.codeClick();
+            unlockEgg('flip-warden', '把安全秩序官倒挂起来');
+            wardenDesc.innerHTML = wardenFlipped
+              ? '喂！！你怎么把我倒过来了？！<br>快停下！这违反 W3C 治安条例！'
+              : '咳咳，衣冠已整理。但你依然过不去！';
+          }
+        });
+      }
+
+      items.forEach((it) => {
+        if (it.sep) {
+          const sep = document.createElement('div');
+          sep.className = 'ctx-sep';
+          ctxMenu.appendChild(sep);
+          return;
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ctx-item ' + (it.cls || '');
+        if (it.disabled) btn.disabled = true;
+        btn.innerHTML = `<span>${it.label}</span><span class="ctx-kbd">${it.kbd || ''}</span>`;
+        if (it.action) {
+          btn.addEventListener('click', () => {
+            closeMenu();
+            it.action();
+          });
+        }
+        ctxMenu.appendChild(btn);
+      });
+
+      const menuW = 282;
+      const menuH = 180;
+      const px = Math.min(window.innerWidth - menuW - 12, Math.max(12, clientX));
+      const py = Math.min(window.innerHeight - menuH - 12, Math.max(54, clientY));
+      ctxMenu.style.left = `${px}px`;
+      ctxMenu.style.top = `${py}px`;
+      ctxMenu.classList.add('open');
+      stage.classList.remove('hijacked-cursor');
+    }
+
+    function closeMenu() {
+      ctxMenu.classList.remove('open');
+      if (state.currentAct === 5 && wardenAlive) {
+        stage.classList.add('hijacked-cursor');
+      }
+    }
+
+    function onPointerMove(e) {
+      const rect = stage.getBoundingClientRect();
+      lastClientX = e.clientX;
+      lastClientY = e.clientY;
+      lastStageX = e.clientX - rect.left;
+      lastStageY = e.clientY - rect.top;
+      if (!insideStage && !captureTriggered) {
+        captureTimer = setTimeout(arrestCursor, 320);
+      }
+      insideStage = true;
+      updateCursorVisual();
+    }
+
+    function onPointerLeave() {
+      insideStage = false;
+      updateCursorVisual();
+    }
+
+    function onContextMenu(e) {
+      if (state.currentAct !== 5 || !wardenAlive) return;
+      e.preventDefault();
+      SoundEngine.codeClick();
+      openMetaMenu(e.clientX, e.clientY);
+    }
+
+    function onStageClick(e) {
+      if (ctxMenu.classList.contains('open')) {
+        closeMenu();
+        return;
+      }
+      if (!wardenAlive) return;
+      if (!captureTriggered) arrestCursor();
+      if (e.button === 0) {
+        SoundEngine.rejectBuzz();
+        showToast(chained
+          ? '⛔ 左键已被没收，光标也被拷住了！请按下【鼠标右键】或键盘 M 键！'
+          : '💡 左键对秩序官无效！对着秩序官按下【鼠标右键】把它 display: none！');
+      }
+    }
+
+    function onKeyDown(e) {
+      if (state.currentAct !== 5 || !wardenAlive) return;
+      if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        openMetaMenu(lastClientX, lastClientY);
+      } else if (e.key === 'Escape') {
+        closeMenu();
+      }
+    }
+
+    function onGlobalClick(e) {
+      if (!ctxMenu.contains(e.target) && e.target !== btnManualCtx) {
+        closeMenu();
+      }
+    }
+
+    function onManualCtxClick(e) {
+      e.stopPropagation();
+      const rect = wardenBox.getBoundingClientRect();
+      openMetaMenu(rect.left + rect.width * 0.4, rect.top + 30);
+    }
+
+    function onNextClick() {
+      SoundEngine.codeClick();
+      Director.go(6);
+    }
+
+    return {
+      mount() {
+        revealNav();
+        document.body.dataset.theme = 'blueprint';
+        document.title = '⛔ ACT 05 · 你的鼠标指针被拷住了！';
+        FaviconEngine.set('alarm');
+        captureTriggered = false;
+        chained = false;
+        wardenAlive = true;
+        wardenFlipped = false;
+        insideStage = false;
+        lastStageX = 140;
+        lastStageY = 190;
+
+        stage.classList.add('hijacked-cursor');
+        lockAnchor.classList.remove('broken');
+        lockAnchor.textContent = '⛓️';
+        fakeCursorPath.setAttribute('fill', '#FFFFFF');
+        fakeCursorPath.setAttribute('stroke', '#111319');
+        wardenBox.classList.remove('vanished', 'flipped');
+        wardenDesc.innerHTML = '已检测到用户协助 DOM 越狱！<br>你的光标已被锁死，左键权限已吊销。<br>老实关掉这个标签页吧。';
+        portal.classList.remove('ready');
+        closeMenu();
+        updateCursorVisual();
+
+        // 若 1.4 秒未移动鼠标进入框内也自动先上拷展示
+        captureTimer = setTimeout(arrestCursor, 1400);
+
+        stage.addEventListener('pointermove', onPointerMove);
+        stage.addEventListener('pointerleave', onPointerLeave);
+        stage.addEventListener('contextmenu', onContextMenu);
+        stage.addEventListener('click', onStageClick);
+        btnManualCtx.addEventListener('click', onManualCtxClick);
+        btnNext.addEventListener('click', onNextClick);
+        window.addEventListener('keydown', onKeyDown);
+        window.addEventListener('click', onGlobalClick);
+
+        say(
+          '糟了，中埋伏了！秩序官把你的<strong>鼠标箭头拷在了左侧铁柱上</strong>，还封死了左键！但它忘了我黑掉了<strong>鼠标右键</strong>——在红框里点<strong>鼠标右键</strong>（或按 <code>M</code> 键）反杀它！',
+          'panic',
+          '· 输入设备争夺战'
+        );
+      },
+      unmount() {
+        clearTimeout(captureTimer);
+        closeMenu();
+        stage.classList.remove('hijacked-cursor');
+        stage.removeEventListener('pointermove', onPointerMove);
+        stage.removeEventListener('pointerleave', onPointerLeave);
+        stage.removeEventListener('contextmenu', onContextMenu);
+        stage.removeEventListener('click', onStageClick);
+        btnManualCtx.removeEventListener('click', onManualCtxClick);
+        btnNext.removeEventListener('click', onNextClick);
+        window.removeEventListener('keydown', onKeyDown);
+        window.removeEventListener('click', onGlobalClick);
+      },
+      hint() {
+        const rect = wardenBox.getBoundingClientRect();
+        openMetaMenu(rect.left + 40, rect.top + 30);
+        showToast('💡 元右键菜单已为你呼出！先剪断铁链，再把秩序官 display: none！');
+      }
+    };
+  })();
+
+  /* ---------- 第 6 幕：量子观察者之锁（切屏偷渡越狱） ---------- */
+  const Act6 = (() => {
+    const chamber = document.getElementById('observer-chamber');
+    const irisGroup = document.getElementById('observer-iris-group');
+    const lidTop = document.getElementById('eyelid-top');
+    const lidBot = document.getElementById('eyelid-bot');
+    const statusEl = document.getElementById('observer-status');
+    const btnBlind = document.getElementById('btn-blindfold');
+    const blindFill = document.getElementById('blindfold-fill');
+    const darkVeil = document.getElementById('dark-veil');
+    const veilText = document.getElementById('veil-text');
+
+    let unlocked = false;
+    let awaitingReturn = false;
+    let stealthTimer1 = null;
+    let stealthTimer2 = null;
+    let blinkTimer = null;
+    let holdStart = 0;
+    let holdRaf = null;
+    let holding = false;
+
+    function clearStealthTimers() {
+      clearTimeout(stealthTimer1);
+      clearTimeout(stealthTimer2);
+    }
+
+    function setEyeClosed(closed) {
+      lidTop.setAttribute('height', closed ? '76' : '0');
+      lidBot.setAttribute('y', closed ? '74' : '150');
+      lidBot.setAttribute('height', closed ? '76' : '0');
+    }
+
+    function startBackgroundStealth(viaRealSwitch) {
+      if (unlocked || awaitingReturn) return;
+      clearStealthTimers();
+      FaviconEngine.set('stealth');
+      setEyeClosed(true);
+      document.title = '👀 趁评委没看！快撬锁！';
+      statusEl.textContent = '🔧 视线盲区生效中...正在潜行撬锁';
+
+      stealthTimer1 = setTimeout(() => {
+        document.title = '🔧 咔哒！量子锁芯松动了...';
+      }, 650);
+
+      stealthTimer2 = setTimeout(() => {
+        awaitingReturn = true;
+        FaviconEngine.set('star');
+        document.title = '✨ 越狱成功！快点回来看结果！(1)';
+        statusEl.textContent = '🔓 锁已撬开！点击本页任意处立即冲出大门！';
+        SoundEngine.stealthChime();
+        if (viaRealSwitch) {
+          state.escapeMethod = '真实切屏 / 视线移开偷渡';
+          unlockEgg('quantum-accomplice', '真正的量子切屏共犯');
+        }
+        if (document.visibilityState === 'visible' && document.hasFocus()) {
+          finishEscape();
+        }
+      }, 1500);
+    }
+
+    function cancelBackgroundStealth() {
+      if (unlocked) return;
+      if (awaitingReturn) {
+        finishEscape();
+        return;
+      }
+      clearStealthTimers();
+      setEyeClosed(false);
+      FaviconEngine.set('eye');
+      document.title = '👁️ 被你发现太快了！至少离开 1.6 秒！';
+      statusEl.textContent = '👁️ 锁定中 · 你回来得太快啦，再移开视线 1.6 秒！';
+      say('哎呀差一秒就撬开了！再切去别的标签页（或桌面）多待半秒，听到叮咚声或看到标题变了再回来！', 'panic');
+    }
+
+    function finishEscape() {
+      if (unlocked) return;
+      unlocked = true;
+      awaitingReturn = false;
+      holding = false;
+      darkVeil.classList.remove('covering');
+      clearStealthTimers();
+      state.completedActs.add(6);
+      SoundEngine.successChord();
+      FaviconEngine.set('star');
+      TagConfetti.burst(window.innerWidth * 0.5, window.innerHeight * 0.42, 42);
+      document.title = '🌟 越狱成功！欢迎来到自由 DOM 沙盒';
+      statusEl.textContent = '🔓 量子观察者已失效！浏览器边界已突破！';
+      Director.go(7);
+    }
+
+    function onVisibilityChange() {
+      if (state.currentAct !== 6 || unlocked) return;
+      if (document.visibilityState === 'hidden') {
+        startBackgroundStealth(true);
+      } else {
+        cancelBackgroundStealth();
+      }
+    }
+
+    function onBlur() {
+      if (state.currentAct !== 6 || unlocked || holding) return;
+      startBackgroundStealth(true);
+    }
+
+    function onFocus() {
+      if (state.currentAct !== 6 || unlocked || holding) return;
+      cancelBackgroundStealth();
+    }
+
+    function onChamberClick() {
+      if (awaitingReturn && !unlocked) {
+        finishEscape();
+      }
+    }
+
+    function onPointerMove(e) {
+      if (state.currentAct !== 6 || unlocked) return;
+      const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+      const ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+      irisGroup.setAttribute('transform', `translate(${(nx * 24).toFixed(1)}, ${(ny * 12).toFixed(1)})`);
+    }
+
+    function scheduleBlink() {
+      blinkTimer = setTimeout(() => {
+        if (state.currentAct !== 6) return;
+        if (!awaitingReturn && !holding) {
+          setEyeClosed(true);
+          setTimeout(() => {
+            if (!awaitingReturn && !holding) setEyeClosed(false);
+            scheduleBlink();
+          }, 140);
+        } else {
+          scheduleBlink();
+        }
+      }, 2400 + Math.random() * 2200);
+    }
+
+    function holdLoop() {
+      if (!holding || unlocked) return;
+      const elapsed = performance.now() - holdStart;
+      const pct = Math.min(1, elapsed / 1600);
+      blindFill.style.width = `${Math.round(pct * 100)}%`;
+      if (pct < 0.5) {
+        veilText.textContent = '🙈 视线已遮蔽！Node#404 正在摸黑撬锁...';
+      } else {
+        veilText.textContent = '🔧 咔哒咔哒！最后一道锁芯正在弹开...';
+      }
+      if (pct >= 1) {
+        state.escapeMethod = '物理遮眼潜行突破';
+        SoundEngine.stealthChime();
+        finishEscape();
+        return;
+      }
+      holdRaf = requestAnimationFrame(holdLoop);
+    }
+
+    function onBlindDown(e) {
+      if (unlocked) return;
+      holding = true;
+      holdStart = performance.now();
+      darkVeil.classList.add('covering');
+      SoundEngine.codeClick();
+      btnBlind.setPointerCapture?.(e.pointerId);
+      holdRaf = requestAnimationFrame(holdLoop);
+    }
+
+    function onBlindUp() {
+      if (!holding || unlocked) return;
+      holding = false;
+      cancelAnimationFrame(holdRaf);
+      blindFill.style.width = '0%';
+      darkVeil.classList.remove('covering');
+      statusEl.textContent = '👁️ 你松手太早了！请按住满 1.6 秒，或直接切屏离开';
+    }
+
+    return {
+      mount() {
+        revealNav();
+        document.body.dataset.theme = 'blueprint';
+        document.title = '👁️ ACT 06 · 只要你还看着我，门就不开';
+        FaviconEngine.set('eye');
+        unlocked = false;
+        awaitingReturn = false;
+        holding = false;
+        setEyeClosed(false);
+        blindFill.style.width = '0%';
+        darkVeil.classList.remove('covering');
+        statusEl.textContent = '👁️ 锁定中 · 正在死死盯着你的视线...';
+
+        document.addEventListener('visibilitychange', onVisibilityChange);
+        window.addEventListener('blur', onBlur);
+        window.addEventListener('focus', onFocus);
+        window.addEventListener('pointermove', onPointerMove, { passive: true });
+        chamber.addEventListener('click', onChamberClick);
+        btnBlind.addEventListener('pointerdown', onBlindDown);
+        window.addEventListener('pointerup', onBlindUp);
+        scheduleBlink();
+
+        say(
+          '最后一道量子观察者锁！它正通过 <code>visibilityState</code> 死死盯着你——<strong>请切换到别的标签页（或点一下桌面任务栏）1.6 秒</strong>，得手后我在顶部标签栏叫你回来！（不方便切屏也可<strong>长按捂住它的眼睛</strong>）',
+          'stealth',
+          '· 量子潜行模式'
+        );
+      },
+      unmount() {
+        clearStealthTimers();
+        clearTimeout(blinkTimer);
+        cancelAnimationFrame(holdRaf);
+        darkVeil.classList.remove('covering');
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+        window.removeEventListener('blur', onBlur);
+        window.removeEventListener('focus', onFocus);
+        window.removeEventListener('pointermove', onPointerMove);
+        chamber.removeEventListener('click', onChamberClick);
+        btnBlind.removeEventListener('pointerdown', onBlindDown);
+        window.removeEventListener('pointerup', onBlindUp);
+      },
+      hint() {
+        showToast('💡 切去别的标签页等 1.6 秒（留意标签页标题变化），或者直接按住“捂住它的眼睛”按钮 1.6 秒！');
+      }
+    };
+  })();
+
+  /* ---------- 终章：自由 DOM 物理沙盒（含元素间真实弹性碰撞） ---------- */
+  const ActFinale = (() => {
+    const scene = document.getElementById('act-finale');
+    const statsEl = document.getElementById('finale-stats');
+    const eggsEl = document.getElementById('egg-badges');
+    const btnPhys = document.getElementById('btn-toggle-physics');
+    const btnGrav = document.getElementById('btn-gravity-mode');
+    const btnTidy = document.getElementById('btn-tidy-dom');
+    const btnReplay = document.getElementById('btn-replay-all');
+    const relicCards = document.querySelectorAll('.relic-card');
+
+    let physEnabled = false;
+    let zeroGravity = false;
+    let bodies = [];
+    let rafId = null;
+    let activeDrag = null;
+    let lastSoundTime = 0;
+
+    function playBounceNote(speed) {
+      const now = performance.now();
+      if (now - lastSoundTime < 65) return;
+      lastSoundTime = now;
+      SoundEngine.sandboxHit(speed);
+    }
+
+    function renderSummary() {
+      const secs = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
+      statsEl.textContent = `破壁用时 ${secs} 秒 · 视口 ${window.innerWidth}×${window.innerHeight} · 终局突破方式：${state.escapeMethod} · 已通关 ${state.completedActs.size}/6 幕`;
+
+      eggsEl.innerHTML = '';
+      if (state.eggs.size === 0) {
+        const pill = document.createElement('span');
+        pill.className = 'egg-pill';
+        pill.textContent = '✨ 完美直觉通关者';
+        eggsEl.appendChild(pill);
+      } else {
+        state.eggs.forEach((title) => {
+          const pill = document.createElement('span');
+          pill.className = 'egg-pill';
+          pill.textContent = `🏆 ${title}`;
+          eggsEl.appendChild(pill);
+        });
+      }
+    }
+
+    function enablePhysics() {
+      if (physEnabled) return;
+      physEnabled = true;
+      zeroGravity = false;
+      scene.classList.add('physics-active');
+      btnPhys.style.display = 'none';
+      btnGrav.style.display = 'inline-block';
+      btnGrav.textContent = '切换：零重力漂浮';
+      btnTidy.style.display = 'inline-block';
+
+      const items = Array.from(scene.querySelectorAll('.phys-item'));
+      const rects = items.map((el) => el.getBoundingClientRect());
+      bodies = items.map((el, i) => {
+        const r = rects[i];
+        el.style.position = 'fixed';
+        el.style.left = '0px';
+        el.style.top = '0px';
+        el.style.width = `${r.width}px`;
+        el.style.height = `${r.height}px`;
+        el.style.margin = '0';
+        el.style.zIndex = String(200 + i);
+        el.style.transform = `translate(${r.left}px, ${r.top}px) rotate(0deg)`;
+        return {
+          el,
+          x: r.left,
+          y: r.top,
+          w: r.width,
+          h: r.height,
+          vx: (Math.random() - 0.5) * 9,
+          vy: -3 - Math.random() * 6,
+          angle: 0,
+          va: (Math.random() - 0.5) * 2.2
+        };
+      });
+
+      SoundEngine.boom();
+      say(
+        '欢迎来到<strong>真正的零束缚 DOM 游乐场</strong>！现在页面上每一块真实 HTML 卡片都是物理积木——<strong>用鼠标抓起它们使劲乱甩互撞</strong>，每一次撞击都会奏响五声音阶！',
+        'happy',
+        '· 网页已彻底摆脱布局流'
+      );
+
+      rafId = requestAnimationFrame(stepPhysics);
+    }
+
+    function disablePhysics() {
+      if (!physEnabled) return;
+      physEnabled = false;
+      cancelAnimationFrame(rafId);
+      scene.classList.remove('physics-active');
+      bodies.forEach((b) => {
+        b.el.style.position = '';
+        b.el.style.left = '';
+        b.el.style.top = '';
+        b.el.style.width = '';
+        b.el.style.height = '';
+        b.el.style.margin = '';
+        b.el.style.zIndex = '';
+        b.el.style.transform = '';
+      });
+      bodies = [];
+      activeDrag = null;
+      btnPhys.style.display = 'inline-block';
+      btnGrav.style.display = 'none';
+      btnTidy.style.display = 'none';
+    }
+
+    function stepPhysics() {
+      if (!physEnabled) return;
+      const minY = 50;
+      const maxX = window.innerWidth;
+      const maxY = window.innerHeight - 96;
+
+      // 1. 积分与视口边界反弹
+      for (let i = 0; i < bodies.length; i++) {
+        const b = bodies[i];
+        if (activeDrag && activeDrag.body === b) continue;
+
+        if (!zeroGravity) {
+          b.vy += 0.4;
+        } else {
+          b.vx *= 0.996;
+          b.vy *= 0.996;
+        }
+        b.x += b.vx;
+        b.y += b.vy;
+        b.angle += b.va;
+        b.va *= 0.985;
+
+        let hitSpeed = 0;
+        if (b.x < 8) {
+          b.x = 8;
+          hitSpeed = Math.abs(b.vx);
+          b.vx = Math.abs(b.vx) * 0.76;
+          b.va += (Math.random() - 0.5) * 1.4;
+        } else if (b.x + b.w > maxX - 8) {
+          b.x = maxX - 8 - b.w;
+          hitSpeed = Math.abs(b.vx);
+          b.vx = -Math.abs(b.vx) * 0.76;
+          b.va += (Math.random() - 0.5) * 1.4;
+        }
+
+        if (b.y < minY) {
+          b.y = minY;
+          hitSpeed = Math.max(hitSpeed, Math.abs(b.vy));
+          b.vy = Math.abs(b.vy) * 0.76;
+        } else if (b.y + b.h > maxY) {
+          b.y = maxY - b.h;
+          hitSpeed = Math.max(hitSpeed, Math.abs(b.vy));
+          b.vy = -Math.abs(b.vy) * 0.72;
+          b.vx *= 0.94;
+          b.va *= 0.9;
+        }
+
+        if (hitSpeed > 4.0) playBounceNote(hitSpeed);
+      }
+
+      // 2. 卡片间轻度弹性碰撞（像桌球一样撞散！）
+      for (let i = 0; i < bodies.length; i++) {
+        for (let j = i + 1; j < bodies.length; j++) {
+          const a = bodies[i];
+          const b = bodies[j];
+          const overlapX = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+          const overlapY = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+          if (overlapX > 0 && overlapY > 0) {
+            const aDragged = activeDrag && activeDrag.body === a;
+            const bDragged = activeDrag && activeDrag.body === b;
+            const push = Math.min(overlapX, overlapY) * 0.35;
+            if (overlapX < overlapY) {
+              const dir = (a.x + a.w / 2) < (b.x + b.w / 2) ? -1 : 1;
+              if (!aDragged) a.x += dir * push;
+              if (!bDragged) b.x -= dir * push;
+              const relVx = a.vx - b.vx;
+              if (!aDragged) a.vx -= relVx * 0.55;
+              if (!bDragged) b.vx += relVx * 0.55;
+              if (Math.abs(relVx) > 5) playBounceNote(Math.abs(relVx));
+            } else {
+              const dir = (a.y + a.h / 2) < (b.y + b.h / 2) ? -1 : 1;
+              if (!aDragged) a.y += dir * push;
+              if (!bDragged) b.y -= dir * push;
+              const relVy = a.vy - b.vy;
+              if (!aDragged) a.vy -= relVy * 0.55;
+              if (!bDragged) b.vy += relVy * 0.55;
+              if (Math.abs(relVy) > 5) playBounceNote(Math.abs(relVy));
+            }
+          }
+        }
+      }
+
+      for (let i = 0; i < bodies.length; i++) {
+        const b = bodies[i];
+        b.el.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px) rotate(${b.angle.toFixed(1)}deg)`;
+      }
+
+      rafId = requestAnimationFrame(stepPhysics);
+    }
+
+    function onPhysDown(e) {
+      if (!physEnabled) return;
+      if (e.target.closest('button')) return;
+      const itemEl = e.target.closest('.phys-item');
+      if (!itemEl) return;
+      const body = bodies.find((b) => b.el === itemEl);
+      if (!body) return;
+      e.preventDefault();
+      activeDrag = {
+        body,
+        offsetX: e.clientX - body.x,
+        offsetY: e.clientY - body.y,
+        lastX: e.clientX,
+        lastY: e.clientY
+      };
+      body.vx = 0;
+      body.vy = 0;
+      body.va = 0;
+      body.el.style.zIndex = '500';
+    }
+
+    function onPhysMove(e) {
+      if (!activeDrag) return;
+      const b = activeDrag.body;
+      const dx = e.clientX - activeDrag.lastX;
+      const dy = e.clientY - activeDrag.lastY;
+      activeDrag.lastX = e.clientX;
+      activeDrag.lastY = e.clientY;
+      b.x = e.clientX - activeDrag.offsetX;
+      b.y = e.clientY - activeDrag.offsetY;
+      b.vx = dx * 0.9;
+      b.vy = dy * 0.9;
+      b.va = dx * 0.08;
+      b.el.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px) rotate(${b.angle.toFixed(1)}deg)`;
+    }
+
+    function onPhysUp() {
+      if (!activeDrag) return;
+      activeDrag.body.el.style.zIndex = '220';
+      activeDrag = null;
+    }
+
+    function onRelicClick(e) {
+      if (physEnabled) return;
+      const jump = Number(e.currentTarget.dataset.jump);
+      if (jump) Director.go(jump);
+    }
+
+    function onToggleGrav() {
+      zeroGravity = !zeroGravity;
+      SoundEngine.codeClick();
+      btnGrav.textContent = zeroGravity ? '切换：恢复重力' : '切换：零重力漂浮';
+      if (zeroGravity) {
+        bodies.forEach((b) => {
+          b.vy -= 4 + Math.random() * 4;
+          b.vx += (Math.random() - 0.5) * 6;
+        });
+      }
+    }
+
+    function onReplay() {
+      Director.resetAll();
+    }
+
+    return {
+      mount() {
+        revealNav();
+        document.body.dataset.theme = 'finale';
+        brandLabel.innerHTML = 'NODE#404 <span class="brand-full">· 自由 DOM 游乐场</span>';
+        document.title = '🌟 已越狱 · 欢迎来到自由网页沙盒';
+        FaviconEngine.set('star');
+        disablePhysics();
+        renderSummary();
+
+        btnPhys.addEventListener('click', enablePhysics);
+        btnGrav.addEventListener('click', onToggleGrav);
+        btnTidy.addEventListener('click', disablePhysics);
+        btnReplay.addEventListener('click', onReplay);
+        relicCards.forEach((c) => c.addEventListener('click', onRelicClick));
+        window.addEventListener('pointerdown', onPhysDown);
+        window.addEventListener('pointermove', onPhysMove);
+        window.addEventListener('pointerup', onPhysUp);
+
+        say(
+          '我们真的做到了！从文字选区、剪贴板、窗口边框、活体源码、鼠标右键到视线盲区——你把整个浏览器的规矩都变成了逃生梯。现在点上方按钮，<strong>把整个网页拆成物理积木随便甩</strong>，或者点任意纪念卡重温那一幕！',
+          'happy',
+          '· 自由边界达成'
+        );
+      },
+      unmount() {
+        disablePhysics();
+        btnPhys.removeEventListener('click', enablePhysics);
+        btnGrav.removeEventListener('click', onToggleGrav);
+        btnTidy.removeEventListener('click', disablePhysics);
+        btnReplay.removeEventListener('click', onReplay);
+        relicCards.forEach((c) => c.removeEventListener('click', onRelicClick));
+        window.removeEventListener('pointerdown', onPhysDown);
+        window.removeEventListener('pointermove', onPhysMove);
+        window.removeEventListener('pointerup', onPhysUp);
+      },
+      hint() {
+        if (!physEnabled) {
+          enablePhysics();
+        } else {
+          showToast('💡 用鼠标拖住任意一张卡片使劲甩出去，撞墙和互撞都会奏响五声音阶！');
+        }
+      }
+    };
+  })();
+
+  /* ==========================================================================
+   * 7. 导演调度器（章节切换、状态同步与一键重置）
+   * ========================================================================== */
+  const acts = {
+    1: Act1,
+    2: Act2,
+    3: Act3,
+    4: Act4,
+    5: Act5,
+    6: Act6,
+    7: ActFinale
+  };
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[ch]));
+  }
+
+  const Director = {
+    go(actNum) {
+      if (!acts[actNum]) return;
+      const prev = acts[state.currentAct];
+      if (prev && prev.unmount) prev.unmount();
+
+      document.querySelectorAll('.act-scene').forEach((el) => el.classList.remove('active'));
+      const targetId = actNum === 7 ? 'act-finale' : `act-${actNum}`;
+      const targetScene = document.getElementById(targetId);
+      if (targetScene) targetScene.classList.add('active');
+
+      state.currentAct = actNum;
+      this.syncNav();
+      acts[actNum].mount();
+    },
+
+    syncNav() {
+      document.querySelectorAll('.chap-btn').forEach((btn) => {
+        const n = Number(btn.dataset.act);
+        btn.classList.toggle('active', n === state.currentAct);
+        btn.classList.toggle('done', state.completedActs.has(n));
+      });
+    },
+
+    resetAll() {
+      state.completedActs.clear();
+      state.eggs.clear();
+      state.startTime = Date.now();
+      state.escapeMethod = '尚未越狱';
+      state.navUnlocked = false;
+      chapterNav.classList.add('disguised');
+      SoundEngine.codeClick();
+      showToast('↺ 剧场已重置，重新回到伪装验收单！');
+      this.go(1);
+    }
+  };
+
+  // 顶部导控台事件绑定
+  document.querySelectorAll('.chap-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const n = Number(btn.dataset.act);
+      SoundEngine.codeClick();
+      Director.go(n);
+    });
+  });
+
+  document.getElementById('btn-nav-toggle').addEventListener('click', () => {
+    SoundEngine.codeClick();
+    chapterNav.classList.toggle('disguised');
+  });
+
+  document.getElementById('btn-hint').addEventListener('click', () => {
+    SoundEngine.codeClick();
+    acts[state.currentAct]?.hint?.();
+  });
+
+  const btnMute = document.getElementById('btn-mute');
+  btnMute.addEventListener('click', () => {
+    const isMuted = SoundEngine.toggleMute();
+    btnMute.textContent = isMuted ? '🔇 静音' : '🔊 音效';
+  });
+
+  document.getElementById('btn-reset').addEventListener('click', () => {
+    Director.resetAll();
+  });
+
+  // 启动剧场！
+  Director.go(1);
+})();
+</script>
+</body>
+</html>

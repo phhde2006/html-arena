@@ -147,6 +147,7 @@ node "C:\Users\smart\.gemini\antigravity\brain\c2b33a88-7cda-4e41-8e35-6768836cb
 
 | 日期 | 变更内容 | 涉及文件 | 变更原因 |
 | --- | --- | --- | --- |
+| 2026-12-13 | 修正《花海 · 副歌纯伴奏》和弦与编排为权威原调走向（A大调 / 76 BPM / `| Dsus2 E | A | Dsus2 E | A Em7 A7 | Dmaj7 C#7 | F#m7 B7/D# | Bm7 | E7sus4 E7 |` / 867 音符），移除虚构主旋律干扰，聚焦高还原纯伴奏 | `html-arena/contestant-1/index.html`, `html-arena/PROJECT_REPORT.md` | 纠正此前初版误套卡农和弦导致辨识度偏差的问题 |
 | 2026-12-13 | 新增第 4 首精编四声部内置演示曲《花海 · 副歌英伦伴奏》（A 大调 / 74 BPM / 651 音符，含经典顺阶下行贝斯、英伦摇滚钢琴柱式伴奏、C#7 离调张力与水晶海浪琶音）并设为默认就绪曲目 | `html-arena/contestant-1/index.html`, `html-arena/PROJECT_REPORT.md` | 响应用户指定试听《花海》“不要你离开”副歌伴奏由多原生表单控件联合演奏的效果 |
 | 2026-12-13 | 彻底根治音频纯表单重演“蚊子音”：移除 60fps 连续长鸣滑音振荡器，换装 Radix-2 FFT 离线自动扒谱 + Krumhansl 全曲调性锁死 + 温暖电钢/八音盒离散重演包络，并在界面新增主调徽章与扒谱播报 | `html-arena/contestant-1/index.html`, `html-arena/PROJECT_REPORT.md` | 响应评委上传快节奏带人声歌曲后纯表单重演刺耳杂乱的真实听感反馈 |
 | 2026-12-13 | 三方联合升级 1号《万物皆表单 2.0 · 原生控件交响音乐厅》（新增音频/MIDI 上传拆轨合奏、四路分频真静音、纯表单重演、3 首演示曲与破壁导演）并提交 PR #4 | `html-arena/contestant-1/index.html`, `html-arena/PROJECT_REPORT.md` | 响应评委对冠军作品“上传曲子多组件联袂演奏”的进化期望，基于 `v1.0-arena` 标签独立分支交付以支持随时一键回滚 |

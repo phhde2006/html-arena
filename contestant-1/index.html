@@ -812,6 +812,72 @@
     text-overflow: ellipsis;
   }
 
+  .stem-timbre-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+    min-width: 0;
+  }
+
+  .stem-timbre-select {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 20px;
+    padding: 0 4px;
+    border-radius: 5px;
+    border: 1px solid var(--line-strong);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .stem-timbre-select:focus {
+    border-color: var(--accent-blue);
+  }
+
+  .stem-flow-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 5px;
+    border: 1px solid rgba(111, 66, 193, 0.34);
+    background: rgba(111, 66, 193, 0.08);
+    color: #5B2E91;
+    font-size: 9.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+    transition: background 0.14s ease, border-color 0.14s ease;
+  }
+
+  .stem-flow-btn:hover {
+    background: rgba(111, 66, 193, 0.16);
+    border-color: rgba(111, 66, 193, 0.56);
+  }
+
+  .stem-flow-btn.has-custom {
+    background: rgba(22, 156, 107, 0.12);
+    border-color: rgba(22, 156, 107, 0.44);
+    color: var(--accent-green);
+  }
+
+  .stem-flow-btn input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
   /* 随节拍自动开合的迷你嵌套 <details> 折纸脉搏灯（定高防抖动！） */
   .orch-pulse-card {
     height: 78px;
@@ -2056,6 +2122,8 @@
   body.raw-mode .orch-upload-label,
   body.raw-mode .quad-mini-btn,
   body.raw-mode .stem-status,
+  body.raw-mode .stem-timbre-select,
+  body.raw-mode .stem-flow-btn,
   body.raw-mode .orch-mode-pill,
   body.raw-mode .orch-bpm-pill,
   body.raw-mode .orch-momentum-pill,
@@ -2161,8 +2229,10 @@
     .stem-gate { padding: 3px 7px; }
     .stem-gate-body { padding-top: 2px; gap: 1px; }
     .stem-meter { height: 8px; }
-    .orch-pulse-card { height: 68px; padding: 3px 6px; }
-    .orch-narrative { padding: 5px 8px; min-height: 62px; }
+    .stem-timbre-row { margin-top: 1px; gap: 3px; }
+    .stem-timbre-select, .stem-flow-btn { height: 18px; font-size: 9.5px; }
+    .orch-pulse-card { height: 62px; padding: 3px 6px; }
+    .orch-narrative { padding: 5px 8px; min-height: 58px; }
     .orch-narr-text { font-size: 10.5px; line-height: 1.35; -webkit-line-clamp: 3; }
     .orch-quadrants { gap: 6px; }
     .quad-box { padding: 4px 7px 5px; }
@@ -2242,8 +2312,8 @@
               </div>
 
               <div class="orch-mix-box" id="orch-mix-box" title="快捷键 M 一键快切 0% ↔ 100%">
-                <span class="orch-mix-label" id="orch-mix-label">暖色管弦 ↔ 8-bit 机械</span>
-                <input type="range" class="orch-mix-slider" id="orch-mix-slider" min="0" max="100" value="0" data-orch-role="王牌交叉推子 · 原曲↔纯表单重演">
+                <span class="orch-mix-label" id="orch-mix-label">真大三角钢琴 ↔ 8-bit 机械</span>
+                <input type="range" class="orch-mix-slider" id="orch-mix-slider" min="0" max="100" value="0" data-orch-role="王牌交叉推子 · 真乐器↔8-bit机械">
                 <span class="orch-mix-val" id="orch-mix-val">0%</span>
                 <span class="orch-kbd">M</span>
               </div>
@@ -2271,7 +2341,17 @@
                 </summary>
                 <div class="stem-gate-body">
                   <meter class="stem-meter" id="stem-meter-lead" min="0" max="1" low="0.34" high="0.72" optimum="0.18" value="0.06" data-orch-role="主旋律实时电平 <meter>"></meter>
-                  <div class="stem-desc">示波琴主音 · 划动即塑音色</div>
+                  <div class="stem-timbre-row">
+                    <select class="stem-timbre-select" id="stem-timbre-lead" data-stem="lead" aria-label="主旋律琴音色选择" data-orch-role="主旋律音色切换 <select>">
+                      <option value="piano" selected>真三角钢琴 (实录)</option>
+                      <option value="synth">旧合成电钢 (对比)</option>
+                      <option value="custom" disabled>Flow 音色 (未导入)</option>
+                    </select>
+                    <label class="stem-flow-btn" id="stem-flow-btn-lead" title="导入 Flow Music 或本地音频单音，自动切除静音并校平至 A4=440Hz">
+                      <span>Flow</span>
+                      <input type="file" id="stem-flow-input-lead" data-stem="lead" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" data-orch-role="主旋律 Flow 音色导入 <input type=file>">
+                    </label>
+                  </div>
                 </div>
               </details>
 
@@ -2284,7 +2364,17 @@
                 </summary>
                 <div class="stem-gate-body">
                   <meter class="stem-meter" id="stem-meter-chord" min="0" max="1" low="0.34" high="0.72" optimum="0.18" value="0.06" data-orch-role="和弦实时电平 <meter>"></meter>
-                  <div class="stem-desc">12半音织体 · 点按锁调加花</div>
+                  <div class="stem-timbre-row">
+                    <select class="stem-timbre-select" id="stem-timbre-chord" data-stem="chord" aria-label="和弦阵琴音色选择" data-orch-role="和弦阵音色切换 <select>">
+                      <option value="piano" selected>真三角钢琴 (实录)</option>
+                      <option value="synth">旧合成和弦 (对比)</option>
+                      <option value="custom" disabled>Flow 音色 (未导入)</option>
+                    </select>
+                    <label class="stem-flow-btn" id="stem-flow-btn-chord" title="导入 Flow Music 或本地音频单音作为和弦琴音色，自动切除静音并校音">
+                      <span>Flow</span>
+                      <input type="file" id="stem-flow-input-chord" data-stem="chord" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" data-orch-role="和弦阵 Flow 音色导入 <input type=file>">
+                    </label>
+                  </div>
                 </div>
               </details>
 
@@ -2472,6 +2562,9 @@
   </footer>
 </div>
 
+<!-- 本地离线真实三角钢琴多点采样桥接包（双击 file:// 与本地服务均可零外网秒载；单文件脱离目录时自动回退公开 CDN 与内置合成器） -->
+<script src="./samples/piano-bank.js"></script>
+
 <!-- 内联模块 1：2 号音频 DSP & MIDI 内核 (SymphonyAudioEngine) -->
 <script>
 /**
@@ -2517,6 +2610,239 @@
 
   // 五声音阶半音间隔（12个大调五声音阶自动覆盖全部12个关系小调五声音阶）
   const MAJOR_PENTATONIC = Object.freeze([0, 2, 4, 7, 9]);
+
+  // Salamander 音乐厅大三角钢琴（Yamaha C5 实录，CC-BY 3.0）22 点小三度真实采样网格
+  const PIANO_CDN_BASE = 'https://tonejs.github.io/audio/salamander/';
+  const PIANO_LOCAL_BASE = './samples/piano/';
+  const PIANO_SAMPLE_GRID = Object.freeze([
+    { midi: 33, file: 'A1.mp3' },
+    { midi: 36, file: 'C2.mp3' },
+    { midi: 39, file: 'Ds2.mp3' },
+    { midi: 42, file: 'Fs2.mp3' },
+    { midi: 45, file: 'A2.mp3' },
+    { midi: 48, file: 'C3.mp3' },
+    { midi: 51, file: 'Ds3.mp3' },
+    { midi: 54, file: 'Fs3.mp3' },
+    { midi: 57, file: 'A3.mp3' },
+    { midi: 60, file: 'C4.mp3' },
+    { midi: 63, file: 'Ds4.mp3' },
+    { midi: 66, file: 'Fs4.mp3' },
+    { midi: 69, file: 'A4.mp3' },
+    { midi: 72, file: 'C5.mp3' },
+    { midi: 75, file: 'Ds5.mp3' },
+    { midi: 78, file: 'Fs5.mp3' },
+    { midi: 81, file: 'A5.mp3' },
+    { midi: 84, file: 'C6.mp3' },
+    { midi: 87, file: 'Ds6.mp3' },
+    { midi: 90, file: 'Fs6.mp3' },
+    { midi: 93, file: 'A6.mp3' },
+    { midi: 96, file: 'C7.mp3' }
+  ]);
+
+  const NOTE_NAMES_SHARP = Object.freeze(['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']);
+
+  function midiToNoteName(midi) {
+    const m = Math.round(clamp(midi, 0, 127));
+    const oct = Math.floor(m / 12) - 1;
+    return `${NOTE_NAMES_SHARP[m % 12]}${oct}`;
+  }
+
+  function base64ToArrayBuffer(b64) {
+    if (typeof atob === 'function') {
+      const bin = atob(b64);
+      const len = bin.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return bytes.buffer;
+    }
+    if (typeof Buffer !== 'undefined') {
+      const buf = Buffer.from(b64, 'base64');
+      return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
+    }
+    throw new Error('当前环境缺少 Base64 解码器');
+  }
+
+  /**
+   * 程序化生成自然木质音乐厅立体声脉冲响应（Impulse Response），供真实钢琴混响润色
+   */
+  function createConcertHallIR(ctx, durationSec = 1.75, decay = 2.75) {
+    const sr = ctx.sampleRate || 44100;
+    const length = Math.max(1, Math.floor(sr * durationSec));
+    const ir = ctx.createBuffer(2, length, sr);
+    const preDelay = Math.floor(sr * 0.016);
+
+    // 确定性伪随机生成器，确保每次加载声场一致清透
+    let seed = 0x51A7E29D;
+    const nextRand = () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return (seed / 4294967296) * 2 - 1;
+    };
+
+    // 早期木墙反射时间点（秒）
+    const earlyL = [
+      [0.017, 0.36], [0.029, -0.28], [0.043, 0.24], [0.061, -0.19], [0.082, 0.14]
+    ];
+    const earlyR = [
+      [0.021, 0.34], [0.035, -0.27], [0.051, 0.22], [0.069, -0.17], [0.091, 0.13]
+    ];
+
+    for (let ch = 0; ch < 2; ch++) {
+      const data = ir.getChannelData(ch);
+      const early = ch === 0 ? earlyL : earlyR;
+      for (let e = 0; e < early.length; e++) {
+        const idx = Math.floor(early[e][0] * sr);
+        if (idx >= 0 && idx < length) {
+          data[idx] += early[e][1];
+        }
+      }
+
+      // 扩散混响尾音 + 随时间渐强的一阶低通（模拟真实厅堂高频空气吸收）
+      let lp = 0;
+      for (let i = preDelay; i < length; i++) {
+        const t = (i - preDelay) / Math.max(1, length - preDelay);
+        const env = Math.pow(1 - t, decay) * (1 - Math.exp(-t * 28));
+        const raw = nextRand();
+        const alpha = 0.26 * (1 - t * 0.65) + 0.05;
+        lp += alpha * (raw - lp);
+        data[i] += lp * env * 0.42;
+      }
+    }
+    return ir;
+  }
+
+  /**
+   * Flow Music / 本地音频单音自动炼音器：
+   * 1) 自动扫描切除前导静音并落于过零点（保证 0ms 节拍精准）
+   * 2) 峰值平滑归一化与首尾防爆淡入淡出
+   * 3) 多窗口 NSDF 基频测定与 A4=440Hz 自动音分校准
+   */
+  function analyzeAndTrimCustomSample(ctx, audioBuffer, rawName) {
+    const sr = audioBuffer.sampleRate || 44100;
+    const chCount = Math.min(2, Math.max(1, audioBuffer.numberOfChannels || 1));
+    const totalLen = audioBuffer.length;
+    const mono = new Float32Array(totalLen);
+
+    for (let ch = 0; ch < chCount; ch++) {
+      const src = audioBuffer.getChannelData(ch);
+      const w = 1 / chCount;
+      for (let i = 0; i < totalLen; i++) {
+        mono[i] += src[i] * w;
+      }
+    }
+
+    let maxAbs = 0;
+    for (let i = 0; i < totalLen; i++) {
+      const a = Math.abs(mono[i]);
+      if (a > maxAbs) maxAbs = a;
+    }
+    if (maxAbs < 0.0005) {
+      throw new Error('音频几乎无声，请换一段包含清晰乐器音色的音频');
+    }
+
+    // 1. 查找首个有效瞬态起音点，并回退至最近过零点
+    const onsetThresh = Math.max(0.012, maxAbs * 0.045);
+    let onsetIdx = 0;
+    for (let i = 0; i < totalLen; i++) {
+      if (Math.abs(mono[i]) >= onsetThresh) {
+        onsetIdx = i;
+        break;
+      }
+    }
+    const backLimit = Math.max(0, onsetIdx - Math.floor(sr * 0.003));
+    let trimStart = backLimit;
+    for (let i = onsetIdx; i > backLimit; i--) {
+      if ((mono[i] >= 0 && mono[i - 1] <= 0) || (mono[i] <= 0 && mono[i - 1] >= 0)) {
+        trimStart = i;
+        break;
+      }
+    }
+
+    // 保留最多 4.8 秒有效乐器发音段，裁剪尾部死寂空白
+    const maxSampleLen = Math.floor(sr * 4.8);
+    let trimEnd = Math.min(totalLen, trimStart + maxSampleLen);
+    const tailThresh = Math.max(0.003, maxAbs * 0.006);
+    while (trimEnd > trimStart + Math.floor(sr * 0.16) && Math.abs(mono[trimEnd - 1]) < tailThresh) {
+      trimEnd--;
+    }
+    const outLen = Math.max(Math.floor(sr * 0.12), trimEnd - trimStart);
+    const safeOutLen = Math.min(outLen, totalLen - trimStart);
+    const trimmedBuf = ctx.createBuffer(chCount, safeOutLen, sr);
+
+    const normScale = 0.88 / maxAbs;
+    const fadeInSamples = Math.min(Math.floor(sr * 0.002), Math.floor(safeOutLen * 0.1));
+    const fadeOutSamples = Math.min(Math.floor(sr * 0.045), Math.floor(safeOutLen * 0.25));
+
+    for (let ch = 0; ch < chCount; ch++) {
+      const src = audioBuffer.getChannelData(ch);
+      const dst = trimmedBuf.getChannelData(ch);
+      for (let i = 0; i < safeOutLen; i++) {
+        let g = normScale;
+        if (i < fadeInSamples) g *= i / Math.max(1, fadeInSamples);
+        if (i > safeOutLen - fadeOutSamples) {
+          g *= (safeOutLen - i) / Math.max(1, fadeOutSamples);
+        }
+        dst[i] = src[trimStart + i] * g;
+      }
+    }
+
+    // 2. 在起音稳定区取多窗口进行基频测音高，自动对齐 A4=440Hz
+    const winSize = 2048;
+    const monoTrim = new Float32Array(safeOutLen);
+    for (let i = 0; i < safeOutLen; i++) {
+      monoTrim[i] = mono[trimStart + i] * normScale;
+    }
+
+    const candidates = [];
+    const scratchHalf = new Float32Array(1024);
+    const probeOffsetsSec = [0.04, 0.11, 0.20, 0.32, 0.45];
+    for (let p = 0; p < probeOffsetsSec.length; p++) {
+      const startIdx = Math.floor(probeOffsetsSec[p] * sr);
+      if (startIdx + winSize > safeOutLen) break;
+      const slice = monoTrim.subarray(startIdx, startIdx + winSize);
+      const res = detectPitchNSDF(slice, sr, scratchHalf);
+      if (res && res.hz > 65 && res.confidence >= 0.42) {
+        candidates.push({ hz: res.hz, conf: res.confidence });
+      }
+    }
+
+    // 若音频较短，退一步从头扫一次
+    if (candidates.length === 0 && safeOutLen >= 1024) {
+      const slice = monoTrim.subarray(0, Math.min(winSize, safeOutLen));
+      const res = detectPitchNSDF(slice, sr, scratchHalf);
+      if (res && res.hz > 65 && res.confidence >= 0.30) {
+        candidates.push({ hz: res.hz, conf: res.confidence });
+      }
+    }
+
+    let rootMidi = 60;
+    let detectedHz = midiToFreq(60);
+    let detuneCents = 0;
+    let pitchDetected = false;
+
+    if (candidates.length > 0) {
+      candidates.sort((a, b) => a.hz - b.hz);
+      const midCand = candidates[Math.floor(candidates.length / 2)];
+      detectedHz = midCand.hz;
+      const exactMidi = freqToMidi(detectedHz);
+      rootMidi = clamp(Math.round(exactMidi), 36, 92);
+      detuneCents = Math.round((exactMidi - rootMidi) * 100);
+      pitchDetected = true;
+    }
+
+    return {
+      name: stripExtension(rawName || '') || 'Flow 自定义音色',
+      buffer: trimmedBuf,
+      rootMidi,
+      noteName: midiToNoteName(rootMidi),
+      detectedHz: Number(detectedHz.toFixed(1)),
+      detuneCents,
+      pitchDetected,
+      trimmedMs: Math.round((trimStart / sr) * 1000),
+      duration: Number((safeOutLen / sr).toFixed(2))
+    };
+  }
 
   function clamp(v, min, max) {
     if (!Number.isFinite(v)) return min;
@@ -4562,6 +4888,8 @@
       this._improvBus = null;
       this._mixBus = null;
       this._delaySend = null;
+      this._reverbSend = null;
+      this._reverbNode = null;
       this._masterDjFilter = null;
       this._focusBandFilter = null;
       this._masterPanner = null;
@@ -4602,9 +4930,32 @@
       this._nextNoteIndex = 0;
       this._midiTimerId = null;
       this._activeVoiceCount = 0;
-      this._maxVoices = 38;
+      this._maxVoices = 64;
       this._activeLeadNodes = new Set();
       this._activeMidiVoices = new Set();
+
+      // 真实多点采样乐器与 Flow Music 自定义单音采样槽
+      // 默认让「琴」双声部（lead 主旋律 + chord 和弦阵）直接启用真实音乐厅大三角钢琴
+      this.stemTimbre = {
+        lead: 'piano',
+        chord: 'piano',
+        bass: 'synth',
+        drums: 'synth'
+      };
+      this._pianoBuffers = new Map();
+      this._pianoSampleMidis = [];
+      this.pianoState = 'idle'; // 'idle' | 'loading' | 'ready' | 'fallback'
+      this.pianoSource = '待机';
+      this.pianoLoadedCount = 0;
+      this.pianoTotalCount = PIANO_SAMPLE_GRID.length;
+      this._pianoLoadPromise = null;
+      this._pianoStateListeners = new Set();
+      this._customStemSamples = {
+        lead: null,
+        chord: null,
+        bass: null,
+        drums: null
+      };
 
       // 自定义单选框波表状态
       this._defaultLeadWave = null;
@@ -4693,7 +5044,12 @@
         sectionLabel: '待命 · 准备就绪',
         sectionMood: 'calm',
         isCustomWave: false,
-        djActive: false
+        djActive: false,
+        pianoState: 'idle',
+        pianoSource: '待机',
+        pianoLoadedCount: 0,
+        pianoTotalCount: PIANO_SAMPLE_GRID.length,
+        stemTimbre: { lead: 'piano', chord: 'piano', bass: 'synth', drums: 'synth' }
       };
     }
 
@@ -4723,6 +5079,10 @@
         } catch (_) {
           // 忽略浏览器自动播放策略提示，等待下次交互再激活
         }
+      }
+
+      if (this.pianoState === 'idle') {
+        this.ensurePianoLoaded();
       }
 
       return this.ctx;
@@ -4838,6 +5198,24 @@
       delayL.connect(merger, 0, 0);
       delayR.connect(merger, 0, 1);
       merger.connect(this._mixBus);
+
+      // 6b. 真实木质音乐厅立体声卷积混响（专为真实大三角钢琴与 Flow 自定义音色提供空气空间感）
+      this._reverbSend = ctx.createGain();
+      this._reverbSend.gain.value = 0.27;
+      const revDamp = ctx.createBiquadFilter();
+      revDamp.type = 'lowpass';
+      revDamp.frequency.value = 5400;
+      revDamp.Q.value = 0.707;
+      if (typeof ctx.createConvolver === 'function') {
+        this._reverbNode = ctx.createConvolver();
+        this._reverbNode.normalize = true;
+        this._reverbNode.buffer = createConcertHallIR(ctx, 1.75, 2.75);
+        this._reverbSend.connect(revDamp);
+        revDamp.connect(this._reverbNode);
+        this._reverbNode.connect(this._mixBus);
+      } else {
+        this._reverbSend.connect(this._delaySend);
+      }
 
       // 7. 主控效果链：DJ 扫频滤波 -> 单频段 +7dB 聚焦 -> 声像 -> 压缩 -> 主音量
       this._masterDjFilter = ctx.createBiquadFilter();
@@ -5366,6 +5744,486 @@
         const revAmt = this.mode === 'midi' ? lerp(0.22, 0.06, this.mixRatio) : 0.17;
         this._delaySend.gain.setTargetAtTime(revAmt, now, 0.04);
       }
+      if (this._reverbSend) {
+        const hallAmt = this.mode === 'midi' ? lerp(0.28, 0.05, this.mixRatio) : 0.24;
+        this._reverbSend.gain.setTargetAtTime(hallAmt, now, 0.04);
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // 真实大三角钢琴多点采样加载器 & Flow Music 自定义音色炼音接口
+    // ------------------------------------------------------------------------
+
+    _emitPianoState() {
+      const payload = {
+        state: this.pianoState,
+        source: this.pianoSource,
+        loaded: this.pianoLoadedCount,
+        total: this.pianoTotalCount
+      };
+      for (const cb of this._pianoStateListeners) {
+        try {
+          cb(payload);
+        } catch (_) {}
+      }
+    }
+
+    onPianoStateChange(cb) {
+      if (typeof cb !== 'function') return () => {};
+      this._pianoStateListeners.add(cb);
+      try {
+        cb({
+          state: this.pianoState,
+          source: this.pianoSource,
+          loaded: this.pianoLoadedCount,
+          total: this.pianoTotalCount
+        });
+      } catch (_) {}
+      return () => {
+        this._pianoStateListeners.delete(cb);
+      };
+    }
+
+    _decodeAudioBufferSafe(arrayBuffer) {
+      const ctx = this.ctx;
+      if (!ctx) return Promise.reject(new Error('AudioContext 未初始化'));
+      const copy = arrayBuffer.slice(0);
+      return new Promise((resolve, reject) => {
+        try {
+          const p = ctx.decodeAudioData(copy, resolve, (err) => {
+            reject(err || new Error('音频样本解码失败'));
+          });
+          if (p && typeof p.then === 'function') {
+            p.then(resolve, reject);
+          }
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    ensurePianoLoaded() {
+      if (this.pianoState === 'ready') {
+        return Promise.resolve({
+          state: this.pianoState,
+          source: this.pianoSource,
+          loaded: this.pianoLoadedCount,
+          total: this.pianoTotalCount
+        });
+      }
+      if (this._pianoLoadPromise) {
+        return this._pianoLoadPromise;
+      }
+
+      const ctx = this.ctx;
+      if (!ctx) {
+        return Promise.resolve({
+          state: this.pianoState,
+          source: this.pianoSource,
+          loaded: this.pianoLoadedCount,
+          total: this.pianoTotalCount
+        });
+      }
+
+      this.pianoState = 'loading';
+      this.pianoSource = '载入真钢琴采样…';
+      this._emitPianoState();
+
+      this._pianoLoadPromise = (async () => {
+        const localBanks =
+          typeof window !== 'undefined' && window.__SYMPHONY_LOCAL_BANKS__
+            ? window.__SYMPHONY_LOCAL_BANKS__
+            : (typeof globalThis !== 'undefined' && globalThis.__SYMPHONY_LOCAL_BANKS__
+                ? globalThis.__SYMPHONY_LOCAL_BANKS__
+                : null);
+        const localBank = localBanks && localBanks.salamander_piano ? localBanks.salamander_piano : null;
+        const canFetchLocalHttp =
+          typeof window !== 'undefined' &&
+          window.location &&
+          /^https?:$/i.test(window.location.protocol);
+
+        let loadedFrom = '';
+        const registerDecoded = (midi, buf, srcLabel) => {
+          this._pianoBuffers.set(midi, buf);
+          this._pianoSampleMidis = Array.from(this._pianoBuffers.keys()).sort((a, b) => a - b);
+          this.pianoLoadedCount = this._pianoBuffers.size;
+          if (!loadedFrom) loadedFrom = srcLabel;
+          if (this.pianoLoadedCount >= 4 && this.pianoState !== 'ready') {
+            this.pianoSource = srcLabel;
+            this._emitPianoState();
+          }
+        };
+
+        // L1: 优先走本地离线桥接包（双击 file:// 或 HTTP 均可 0 外网请求秒速解码）
+        if (localBank && localBank.samples) {
+          const tasks = PIANO_SAMPLE_GRID.map(async (item) => {
+            const b64 = localBank.samples[String(item.midi)];
+            if (!b64) return;
+            try {
+              const ab = base64ToArrayBuffer(b64);
+              const decoded = await this._decodeAudioBufferSafe(ab);
+              registerDecoded(item.midi, decoded, '本地真采样包');
+            } catch (_) {}
+          });
+          await Promise.all(tasks);
+        }
+
+        // L2 & L3: 若本地桥接包缺失或部分缺失，则尝试本地 HTTP 路径，再尝试公开 CDN 兜底
+        const missing = PIANO_SAMPLE_GRID.filter((item) => !this._pianoBuffers.has(item.midi));
+        if (missing.length > 0 && typeof fetch === 'function') {
+          const tryUrls = (file) => {
+            const list = [];
+            if (canFetchLocalHttp) list.push({ url: PIANO_LOCAL_BASE + file, label: '本地采样目录' });
+            list.push({ url: PIANO_CDN_BASE + file, label: '公开CDN真采样' });
+            return list;
+          };
+
+          const netTasks = missing.map(async (item) => {
+            const candidates = tryUrls(item.file);
+            for (let i = 0; i < candidates.length; i++) {
+              try {
+                const res = await fetch(candidates[i].url, { mode: 'cors' });
+                if (!res.ok) continue;
+                const ab = await res.arrayBuffer();
+                const decoded = await this._decodeAudioBufferSafe(ab);
+                registerDecoded(item.midi, decoded, candidates[i].label);
+                return;
+              } catch (_) {}
+            }
+          });
+          await Promise.all(netTasks);
+        }
+
+        if (this._pianoBuffers.size > 0) {
+          this.pianoState = 'ready';
+          this.pianoSource = loadedFrom || '本地真采样包';
+        } else {
+          this.pianoState = 'fallback';
+          this.pianoSource = '离线合成兜底';
+          this._pianoLoadPromise = null;
+        }
+        this._emitPianoState();
+        return {
+          state: this.pianoState,
+          source: this.pianoSource,
+          loaded: this.pianoLoadedCount,
+          total: this.pianoTotalCount
+        };
+      })();
+
+      return this._pianoLoadPromise;
+    }
+
+    async ensurePianoReady(timeoutMs = 450) {
+      this.ensureContext();
+      if (this.pianoState === 'ready' || this._pianoBuffers.size >= 8) {
+        return true;
+      }
+      const p = this.ensurePianoLoaded();
+      if (!p) return false;
+      try {
+        await Promise.race([
+          p,
+          new Promise((resolve) => setTimeout(resolve, Math.max(50, timeoutMs)))
+        ]);
+      } catch (_) {}
+      return this._pianoBuffers.size > 0;
+    }
+
+    setStemTimbre(stem, timbreId) {
+      if (!STEM_KEYS.includes(stem)) return this.stemTimbre[stem];
+      const valid = timbreId === 'piano' || timbreId === 'synth' || timbreId === 'custom';
+      if (!valid) return this.stemTimbre[stem];
+      if (timbreId === 'custom' && !this._customStemSamples[stem]) {
+        return this.stemTimbre[stem];
+      }
+      this.stemTimbre[stem] = timbreId;
+      if (timbreId === 'piano' && this.ctx && this.pianoState === 'idle') {
+        this.ensurePianoLoaded();
+      }
+      return this.stemTimbre[stem];
+    }
+
+    getStemTimbre(stem) {
+      return this.stemTimbre[stem] || 'synth';
+    }
+
+    getCustomSampleInfo(stem) {
+      const s = this._customStemSamples[stem];
+      if (!s) return null;
+      return {
+        name: s.name,
+        rootMidi: s.rootMidi,
+        noteName: s.noteName,
+        detectedHz: s.detectedHz,
+        detuneCents: s.detuneCents,
+        pitchDetected: s.pitchDetected,
+        trimmedMs: s.trimmedMs,
+        duration: s.duration
+      };
+    }
+
+    clearCustomSample(stem) {
+      if (!STEM_KEYS.includes(stem)) return;
+      this._customStemSamples[stem] = null;
+      if (this.stemTimbre[stem] === 'custom') {
+        this.stemTimbre[stem] = (stem === 'lead' || stem === 'chord') ? 'piano' : 'synth';
+      }
+    }
+
+    async loadCustomSampleFile(stem, file) {
+      if (!file) throw new Error('未选择任何音色采样文件');
+      let ab;
+      if (typeof file.arrayBuffer === 'function') {
+        ab = await file.arrayBuffer();
+      } else if (typeof FileReader !== 'undefined') {
+        ab = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error('读取音色文件失败'));
+          reader.readAsArrayBuffer(file);
+        });
+      } else {
+        throw new Error('当前环境不支持读取文件');
+      }
+      return this.loadCustomSampleArrayBuffer(stem, ab, file.name || 'Flow 自定义音色');
+    }
+
+    async loadCustomSampleArrayBuffer(stem, arrayBuffer, filename = 'Flow 自定义音色') {
+      if (!STEM_KEYS.includes(stem)) {
+        throw new Error('不支持的声部名称: ' + stem);
+      }
+      const ctx = this.ensureContext();
+      if (!ctx) {
+        throw new Error('当前环境不支持 Web Audio API');
+      }
+      const bytes = toUint8View(arrayBuffer);
+      const copy = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+      const decoded = await this._decodeAudioBufferSafe(copy);
+      const processed = analyzeAndTrimCustomSample(ctx, decoded, filename);
+      this._customStemSamples[stem] = processed;
+      this.stemTimbre[stem] = 'custom';
+      return this.getCustomSampleInfo(stem);
+    }
+
+    previewStemTimbre(stem = 'lead') {
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      const now = ctx.currentTime + 0.015;
+      if (stem === 'chord') {
+        // A 大调温暖分解试听（与《花海》原调呼应）
+        const notes = [57, 61, 64, 69];
+        for (let i = 0; i < notes.length; i++) {
+          this._playChordNote(notes[i], 0.72, 1.15, now + i * 0.055, this._improvBus);
+        }
+      } else {
+        this._playLeadNote(69, 0.82, 0.95, now, this._improvBus);
+        this._playLeadNote(73, 0.78, 1.05, now + 0.16, this._improvBus);
+        this._playLeadNote(76, 0.84, 1.25, now + 0.32, this._improvBus);
+      }
+    }
+
+    _findNearestPianoSample(midi) {
+      const list = this._pianoSampleMidis;
+      if (!list || list.length === 0) return null;
+      let bestMidi = list[0];
+      let bestDiff = Math.abs(midi - bestMidi);
+      for (let i = 1; i < list.length; i++) {
+        const d = Math.abs(midi - list[i]);
+        if (d < bestDiff) {
+          bestDiff = d;
+          bestMidi = list[i];
+        }
+      }
+      const buffer = this._pianoBuffers.get(bestMidi);
+      return buffer ? { sampleMidi: bestMidi, buffer } : null;
+    }
+
+    _playPianoSampleNote(midi, velocity, duration, when, dest, role) {
+      if (!this.ctx || this._activeVoiceCount >= this._maxVoices) return false;
+      const match = this._findNearestPianoSample(midi);
+      if (!match) return false;
+
+      const ctx = this.ctx;
+      const isChord = role === 'chord';
+      const isAudioResynth = this.mode === 'audio';
+      const dur = clamp(duration, 0.06, 4.8);
+      const vel = clamp(velocity, 0.08, 1.0);
+
+      const src = ctx.createBufferSource();
+      src.buffer = match.buffer;
+      const rate = Math.pow(2, (midi - match.sampleMidi) / 12);
+      src.playbackRate.setValueAtTime(clamp(rate, 0.25, 4.0), when);
+
+      // 琴槌力度明暗滤波：轻弹温润柔和，重弹泛音璀璨通透
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      const velBright = Math.pow(vel, 0.85);
+      const maxCut = isChord ? (isAudioResynth ? 4200 : 6200) : (isAudioResynth ? 6400 : 14500);
+      const minCut = isChord ? 1650 : 2500;
+      const cutoff = lerp(minCut, maxCut, velBright);
+      filter.frequency.setValueAtTime(cutoff, when);
+      filter.Q.value = 0.65;
+
+      // 制音毡自然起音与松键延音包络（低音余韵更深沉、高音收束更干脆）
+      const env = ctx.createGain();
+      const velCurve = Math.pow(vel, isChord ? 1.24 : 1.14);
+      const peakGain = isChord
+        ? clamp(velCurve * (isAudioResynth ? 0.36 : 0.46), 0.03, 0.50)
+        : clamp(velCurve * (isAudioResynth ? 0.72 : 0.86), 0.05, 0.92);
+
+      // 按音高自适应制音器松键余韵（保留钢琴半踏板般的自然连接感）
+      const pitchFactor = clamp((84 - midi) / 42, 0, 1);
+      const release = isChord
+        ? lerp(0.36, 0.72, pitchFactor)
+        : lerp(0.28, 0.56, pitchFactor);
+
+      const maxSamplePlaySec = Math.max(0.18, match.buffer.duration / Math.max(0.25, rate) - 0.03);
+      const holdEnd = Math.min(when + dur + (isChord ? 0.14 : 0.06), when + Math.max(0.08, maxSamplePlaySec - release));
+      const stopAt = Math.min(when + maxSamplePlaySec, holdEnd + release + 0.025);
+
+      env.gain.setValueAtTime(0.0001, when);
+      // 2.5ms 极速线性起幅，完整保留真钢琴琴槌击弦瞬态
+      env.gain.linearRampToValueAtTime(peakGain, when + 0.0025);
+      if (holdEnd > when + 0.005) {
+        env.gain.setValueAtTime(peakGain, holdEnd);
+      }
+      env.gain.exponentialRampToValueAtTime(0.0001, Math.max(holdEnd + 0.04, stopAt - 0.015));
+
+      // 自然音乐厅大三角钢琴琴键立体声声场（低音偏左、高音偏右）
+      let panner = null;
+      if (typeof ctx.createStereoPanner === 'function') {
+        panner = ctx.createStereoPanner();
+        const panVal = clamp((midi - 60) / 36, -1, 1) * (isChord ? 0.30 : 0.38);
+        panner.pan.setValueAtTime(panVal, when);
+      }
+
+      src.connect(filter);
+      filter.connect(env);
+      if (panner) {
+        env.connect(panner);
+        panner.connect(dest);
+        if (this._reverbSend) panner.connect(this._reverbSend);
+      } else {
+        env.connect(dest);
+        if (this._reverbSend) env.connect(this._reverbSend);
+      }
+
+      // 若用户在 168×<radio> 示波琴上亲手划改了自定义波形，叠加轻盈谐波共振层以保留塑形手感
+      let shapeOsc = null;
+      let shapeGain = null;
+      if (!isChord && this.isCustomWave && this._customPeriodicWave && this._activeVoiceCount < this._maxVoices - 8) {
+        shapeOsc = ctx.createOscillator();
+        shapeOsc.setPeriodicWave(this._customPeriodicWave);
+        shapeOsc.frequency.setValueAtTime(midiToFreq(midi), when);
+        shapeGain = ctx.createGain();
+        shapeGain.gain.setValueAtTime(0.0001, when);
+        shapeGain.gain.linearRampToValueAtTime(peakGain * 0.16, when + 0.012);
+        shapeGain.gain.exponentialRampToValueAtTime(0.0001, Math.min(stopAt, when + Math.min(dur, 0.85) + 0.18));
+        shapeOsc.connect(shapeGain);
+        shapeGain.connect(dest);
+      }
+
+      this._activeVoiceCount++;
+      const unregister = dest === this._improvBus
+        ? null
+        : this._registerMidiVoice((now) => {
+            env.gain.cancelScheduledValues(now);
+            env.gain.setValueAtTime(Math.max(0.0001, env.gain.value), now);
+            env.gain.linearRampToValueAtTime(0.0001, now + 0.028);
+            const cutAt = Math.max(now + 0.032, when + 0.001);
+            try { src.stop(cutAt); } catch (_) {}
+            try { if (shapeOsc) shapeOsc.stop(cutAt); } catch (_) {}
+          });
+
+      src.onended = () => {
+        this._activeVoiceCount = Math.max(0, this._activeVoiceCount - 1);
+        if (unregister) unregister();
+        try { src.disconnect(); } catch (_) {}
+        try { filter.disconnect(); } catch (_) {}
+        try { env.disconnect(); } catch (_) {}
+        try { if (panner) panner.disconnect(); } catch (_) {}
+        try { if (shapeOsc) shapeOsc.disconnect(); } catch (_) {}
+        try { if (shapeGain) shapeGain.disconnect(); } catch (_) {}
+      };
+
+      src.start(when);
+      src.stop(stopAt);
+      if (shapeOsc) {
+        shapeOsc.start(when);
+        shapeOsc.stop(stopAt);
+      }
+      return true;
+    }
+
+    _playCustomSampleNote(stem, midi, velocity, duration, when, dest) {
+      if (!this.ctx || this._activeVoiceCount >= this._maxVoices) return false;
+      const sample = this._customStemSamples[stem];
+      if (!sample || !sample.buffer) return false;
+
+      const ctx = this.ctx;
+      const isChord = stem === 'chord';
+      const vel = clamp(velocity, 0.08, 1.0);
+      const dur = clamp(duration, 0.06, 4.6);
+
+      const src = ctx.createBufferSource();
+      src.buffer = sample.buffer;
+      // 精准应用自动校音后的音分补偿，保证任意 Flow Music 素材放进曲子都不跑调
+      const semiShift = (midi - sample.rootMidi) * 100 - (sample.detuneCents || 0);
+      const rate = clamp(Math.pow(2, semiShift / 1200), 0.25, 4.0);
+      src.playbackRate.setValueAtTime(rate, when);
+
+      // 柔和保护滤波：避免高八度拉伸时产生刺耳毛刺
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      const stretchDamp = rate > 1.35 ? lerp(11000, 4200, clamp((rate - 1.35) / 1.8, 0, 1)) : 12500;
+      filter.frequency.setValueAtTime(isChord ? Math.min(stretchDamp, 5800) : stretchDamp, when);
+      filter.Q.value = 0.72;
+
+      const env = ctx.createGain();
+      const peakGain = isChord
+        ? clamp(Math.pow(vel, 1.2) * 0.36, 0.025, 0.42)
+        : clamp(Math.pow(vel, 1.1) * 0.68, 0.04, 0.76);
+
+      const maxPlaySec = Math.max(0.12, sample.buffer.duration / rate);
+      const release = isChord ? 0.34 : 0.26;
+      const holdEnd = Math.min(when + dur, when + Math.max(0.05, maxPlaySec - release));
+      const stopAt = Math.min(when + maxPlaySec + 0.01, holdEnd + release + 0.02);
+
+      env.gain.setValueAtTime(0.0001, when);
+      env.gain.linearRampToValueAtTime(peakGain, when + 0.004);
+      if (holdEnd > when + 0.008) {
+        env.gain.setValueAtTime(peakGain, holdEnd);
+      }
+      env.gain.exponentialRampToValueAtTime(0.0001, Math.max(holdEnd + 0.03, stopAt - 0.01));
+
+      src.connect(filter);
+      filter.connect(env);
+      env.connect(dest);
+      if (this._reverbSend) env.connect(this._reverbSend);
+
+      this._activeVoiceCount++;
+      const unregister = dest === this._improvBus
+        ? null
+        : this._registerMidiVoice((now) => {
+            env.gain.cancelScheduledValues(now);
+            env.gain.setValueAtTime(Math.max(0.0001, env.gain.value), now);
+            env.gain.linearRampToValueAtTime(0.0001, now + 0.025);
+            const cutAt = Math.max(now + 0.03, when + 0.001);
+            try { src.stop(cutAt); } catch (_) {}
+          });
+
+      src.onended = () => {
+        this._activeVoiceCount = Math.max(0, this._activeVoiceCount - 1);
+        if (unregister) unregister();
+        try { src.disconnect(); } catch (_) {}
+        try { filter.disconnect(); } catch (_) {}
+        try { env.disconnect(); } catch (_) {}
+      };
+
+      src.start(when);
+      src.stop(stopAt);
+      return true;
     }
 
     setCustomRadioWave(samples24) {
@@ -5698,9 +6556,18 @@
 
     _playLeadNote(midi, velocity, duration, when, dest) {
       if (!this.ctx || this._activeVoiceCount >= this._maxVoices) return;
+      const chip = this.mode === 'midi' ? this.mixRatio : 0.0;
+      const timbre = this.stemTimbre.lead;
+      if (chip < 0.60) {
+        if (timbre === 'custom' && this._customStemSamples.lead) {
+          if (this._playCustomSampleNote('lead', midi, velocity, duration, when, dest)) return;
+        }
+        if (timbre === 'piano' && this._pianoBuffers.size > 0) {
+          if (this._playPianoSampleNote(midi, velocity, duration, when, dest, 'lead')) return;
+        }
+      }
       const ctx = this.ctx;
       const isAudioResynth = this.mode === 'audio';
-      const chip = this.mode === 'midi' ? this.mixRatio : 0.0;
       const freq = midiToFreq(midi);
       const dur = clamp(duration, 0.05, 4.0);
 
@@ -5809,9 +6676,18 @@
 
     _playChordNote(midi, velocity, duration, when, dest) {
       if (!this.ctx || this._activeVoiceCount >= this._maxVoices) return;
+      const chip = this.mode === 'midi' ? this.mixRatio : 0.0;
+      const timbre = this.stemTimbre.chord;
+      if (chip < 0.60) {
+        if (timbre === 'custom' && this._customStemSamples.chord) {
+          if (this._playCustomSampleNote('chord', midi, velocity, duration, when, dest)) return;
+        }
+        if (timbre === 'piano' && this._pianoBuffers.size > 0) {
+          if (this._playPianoSampleNote(midi, velocity, duration, when, dest, 'chord')) return;
+        }
+      }
       const ctx = this.ctx;
       const isAudioResynth = this.mode === 'audio';
-      const chip = this.mode === 'midi' ? this.mixRatio : 0.0;
       const freq = midiToFreq(midi);
       const dur = clamp(duration, 0.08, 4.5);
 
@@ -6518,6 +7394,14 @@
       out.sectionMood = secInfo.mood;
       out.isCustomWave = this.isCustomWave;
       out.djActive = this.djActive;
+      out.pianoState = this.pianoState;
+      out.pianoSource = this.pianoSource;
+      out.pianoLoadedCount = this.pianoLoadedCount;
+      out.pianoTotalCount = this.pianoTotalCount;
+      out.stemTimbre.lead = this.stemTimbre.lead;
+      out.stemTimbre.chord = this.stemTimbre.chord;
+      out.stemTimbre.bass = this.stemTimbre.bass;
+      out.stemTimbre.drums = this.stemTimbre.drums;
 
       return out;
     }
@@ -6537,6 +7421,8 @@
   SymphonyAudioEngine.computeWaveDFT = computeWaveDFT;
   SymphonyAudioEngine.detectPitchNSDF = detectPitchNSDF;
   SymphonyAudioEngine.transcribeAudioBufferToScore = transcribeAudioBufferToScore;
+  SymphonyAudioEngine.analyzeAndTrimCustomSample = analyzeAndTrimCustomSample;
+  SymphonyAudioEngine.PIANO_SAMPLE_GRID = PIANO_SAMPLE_GRID;
   SymphonyAudioEngine.BAND_CENTERS_24 = BAND_CENTERS_24;
 
   if (typeof window !== 'undefined') {
@@ -9520,6 +10406,21 @@
       drums: document.getElementById('stem-status-drums')
     };
 
+    const stemTimbreSelects = {
+      lead: document.getElementById('stem-timbre-lead'),
+      chord: document.getElementById('stem-timbre-chord')
+    };
+
+    const stemFlowInputs = {
+      lead: document.getElementById('stem-flow-input-lead'),
+      chord: document.getElementById('stem-flow-input-chord')
+    };
+
+    const stemFlowBtns = {
+      lead: document.getElementById('stem-flow-btn-lead'),
+      chord: document.getElementById('stem-flow-btn-chord')
+    };
+
     const pulseL0 = document.getElementById('orch-pulse-l0');
     const pulseL1 = document.getElementById('orch-pulse-l1');
     const pulseL2 = document.getElementById('orch-pulse-l2');
@@ -9674,7 +10575,10 @@
       mixSlider.value = String(pct);
       mixVal.textContent = `${pct}%`;
       const isAudioMode = symphonyAudio.mode === 'audio';
-      mixLabel.textContent = isAudioMode ? '原曲 ↔ 纯表单重演' : '暖色管弦 ↔ 8-bit 机械';
+      const hasPianoOn = symphonyAudio.getStemTimbre('lead') === 'piano' || symphonyAudio.getStemTimbre('chord') === 'piano';
+      mixLabel.textContent = isAudioMode
+        ? (hasPianoOn ? '原曲 ↔ 真钢琴重演' : '原曲 ↔ 纯表单重演')
+        : (hasPianoOn ? '真大三角钢琴 ↔ 8-bit 机械' : '合成管弦 ↔ 8-bit 机械');
       mixBox.classList.toggle('is-pure', symphonyAudio.mixRatio >= 0.85);
     }
 
@@ -9730,8 +10634,18 @@
 
       if (autoPlay) {
         symphonyAudio.ensureContext();
-        symphonyAudio.play();
-        emitDirectorEvent({ type: 'score_change', title: score.title, force: true });
+        const needsPiano = symphonyAudio.getStemTimbre('lead') === 'piano' || symphonyAudio.getStemTimbre('chord') === 'piano';
+        const startNow = () => {
+          if (currentScoreId !== score.id || sourceOrigin !== 'builtin') return;
+          symphonyAudio.play();
+          syncPlayButtons();
+          emitDirectorEvent({ type: 'score_change', title: score.title, force: true });
+        };
+        if (needsPiano && symphonyAudio.pianoState !== 'ready' && symphonyAudio.pianoState !== 'fallback') {
+          symphonyAudio.ensurePianoReady(380).then(startNow);
+        } else {
+          startNow();
+        }
       }
       syncPlayButtons();
     }
@@ -9768,7 +10682,7 @@
         if (info.mode === 'audio' && info.keyLabel) {
           emitDirectorEvent({
             type: 'custom',
-            text: `离线扒谱锁调完成【${info.keyLabel} · ${Math.round(info.bpm || 120)} BPM · ${info.noteCount || 0} 音符】— 拉推子或按 M 切清脆电钢纯表单重演！`,
+            text: `离线扒谱锁调完成【${info.keyLabel} · ${Math.round(info.bpm || 120)} BPM · ${info.noteCount || 0} 音符】— 拉推子或按 M 切真实大三角钢琴重演！`,
             tag: '锁调成功',
             tone: 'peak',
             force: true
@@ -10024,6 +10938,123 @@
       }
       progressEl.addEventListener('pointerup', finishSeek);
       progressEl.addEventListener('pointercancel', finishSeek);
+
+      // -----------------------------------------------------------------
+      // 琴音色切换 <select>（真三角钢琴 ↔ 旧合成器 A/B 实时对比）& Flow 自定义炼音槽
+      // -----------------------------------------------------------------
+      let announcedPianoReady = false;
+      symphonyAudio.onPianoStateChange((st) => {
+        if (st.state === 'ready' && !announcedPianoReady) {
+          announcedPianoReady = true;
+          emitDirectorEvent({
+            type: 'custom',
+            text: `音乐厅大三角钢琴（Salamander C5）${st.loaded}/${st.total} 点真实采样已就绪（${st.source}），可在左侧随时切换旧合成器 A/B 对比！`,
+            tag: '真钢琴就绪',
+            tone: 'special',
+            force: true
+          });
+        }
+      });
+
+      const PIANO_STEMS = ['lead', 'chord'];
+      const STEM_CN = { lead: '主旋律琴', chord: '和弦伴奏琴' };
+      for (const stem of PIANO_STEMS) {
+        const sel = stemTimbreSelects[stem];
+        const fInput = stemFlowInputs[stem];
+        const fBtn = stemFlowBtns[stem];
+
+        if (sel) {
+          sel.addEventListener('change', () => {
+            symphonyAudio.ensureContext();
+            symphonyAudio.setMuted(!state.soundEnabled);
+            symphonyAudio.setMasterVolume(state.orchVol / 100);
+            const chosen = sel.value;
+            symphonyAudio.setStemTimbre(stem, chosen);
+            syncMixUI();
+
+            const chosenLabel = chosen === 'piano'
+              ? '音乐厅大三角钢琴（实录真采样）'
+              : (chosen === 'custom'
+                  ? `Flow 自定义音色（${(symphonyAudio.getCustomSampleInfo(stem) || {}).name || '已导入'}）`
+                  : '旧版原生波形合成器（对照模式）');
+
+            emitDirectorEvent({
+              type: 'custom',
+              text: `${STEM_CN[stem]}已热切换为【${chosenLabel}】！`,
+              tag: chosen === 'piano' ? '真钢琴' : (chosen === 'custom' ? 'Flow 音色' : '旧合成对比'),
+              tone: chosen === 'synth' ? 'info' : 'special',
+              force: true
+            });
+
+            if (!symphonyAudio.playing) {
+              if (chosen === 'piano' && symphonyAudio.pianoState !== 'ready' && symphonyAudio.pianoState !== 'fallback') {
+                symphonyAudio.ensurePianoReady(380).then(() => symphonyAudio.previewStemTimbre(stem));
+              } else {
+                symphonyAudio.previewStemTimbre(stem);
+              }
+            }
+          });
+        }
+
+        if (fInput) {
+          fInput.addEventListener('change', async () => {
+            const file = fInput.files && fInput.files[0];
+            fInput.value = '';
+            if (!file) return;
+            symphonyAudio.ensureContext();
+            symphonyAudio.setMuted(!state.soundEnabled);
+            symphonyAudio.setMasterVolume(state.orchVol / 100);
+
+            emitDirectorEvent({
+              type: 'custom',
+              text: `正在炼制「${file.name}」：自动切除开头静音并校准 A4=440Hz 音准…`,
+              tag: 'Flow 炼音中',
+              tone: 'info',
+              force: true
+            });
+
+            try {
+              const info = await symphonyAudio.loadCustomSampleFile(stem, file);
+              if (sel) {
+                const customOpt = sel.querySelector('option[value="custom"]');
+                if (customOpt) {
+                  customOpt.disabled = false;
+                  const shortName = info.name.length > 9 ? info.name.slice(0, 9) + '…' : info.name;
+                  customOpt.textContent = `Flow: ${shortName} (${info.noteName})`;
+                }
+                sel.value = 'custom';
+              }
+              if (fBtn) {
+                fBtn.classList.add('has-custom');
+                fBtn.title = `已加载 ${info.name}（基频 ${info.noteName} ${info.detectedHz}Hz，校音 ${info.detuneCents >= 0 ? '+' : ''}${info.detuneCents}c，切除前导静音 ${info.trimmedMs}ms）`;
+              }
+              syncMixUI();
+
+              const pitchNote = info.pitchDetected
+                ? `测得 ${info.noteName} (${info.detectedHz}Hz) · 校音 ${info.detuneCents >= 0 ? '-' : '+'}${Math.abs(info.detuneCents)}c`
+                : '按 C4 默认映射';
+              emitDirectorEvent({
+                type: 'custom',
+                text: `${STEM_CN[stem]} Flow 炼音完成【${info.name} · ${pitchNote} · 切除静音 ${info.trimmedMs}ms】！`,
+                tag: 'Flow 音色就绪',
+                tone: 'peak',
+                force: true
+              });
+
+              if (!symphonyAudio.playing) {
+                symphonyAudio.previewStemTimbre(stem);
+              }
+            } catch (err) {
+              emitDirectorEvent({
+                type: 'drop_reject',
+                fileName: file.name,
+                reason: `Flow 音色导入失败：${err && err.message ? err.message : '音频解码失败'}`,
+                force: true
+              });
+            }
+          });
+        }
+      }
 
       // -----------------------------------------------------------------
       // 左侧 4 个 <details> 真·声部物理静音联动
@@ -10296,10 +11327,29 @@
       symphonyAudio.ensureContext();
       symphonyAudio.setMuted(!state.soundEnabled);
       symphonyAudio.setMasterVolume(state.orchVol / 100);
-      const nowPlaying = symphonyAudio.togglePlay();
-      syncPlayButtons();
-      emitDirectorEvent({ type: nowPlaying ? 'play' : 'pause', force: true });
-      return nowPlaying;
+      if (symphonyAudio.playing) {
+        symphonyAudio.pause();
+        syncPlayButtons();
+        emitDirectorEvent({ type: 'pause', force: true });
+        return false;
+      }
+
+      const needsPiano = symphonyAudio.getStemTimbre('lead') === 'piano' || symphonyAudio.getStemTimbre('chord') === 'piano';
+      const doStart = () => {
+        if (symphonyAudio.playing) return;
+        const ok = symphonyAudio.play();
+        syncPlayButtons();
+        if (ok) emitDirectorEvent({ type: 'play', force: true });
+      };
+
+      if (needsPiano && symphonyAudio.pianoState !== 'ready' && symphonyAudio.pianoState !== 'fallback') {
+        btnPlay.textContent = '载入真钢琴…';
+        symphonyAudio.ensurePianoReady(380).then(doStart);
+        return true;
+      }
+
+      doStart();
+      return symphonyAudio.playing;
     }
 
     function toggleMixQuick() {
@@ -10314,8 +11364,8 @@
           type: symphonyAudio.mode === 'audio' ? 'mix_original' : 'mix_hybrid',
           text: symphonyAudio.mode === 'audio'
             ? '已切回原声主导（0%）：原生表单阵列实时跟拍起舞。'
-            : '已切回暖色管弦音色（0%）：柔和混响交响回归。',
-          tag: symphonyAudio.mode === 'audio' ? '原声监听' : '暖色管弦',
+            : '已切回真实大三角钢琴交响（0%）：音乐厅实录多点采样与立体声混响回归。',
+          tag: symphonyAudio.mode === 'audio' ? '原声监听' : '真钢琴交响',
           tone: 'info',
           force: true
         });
@@ -10437,7 +11487,7 @@
     function countLiveControls() {
       const sec = document.getElementById('scene-orchestra');
       if (!sec) return 315;
-      return sec.querySelectorAll('input, meter, progress, details, fieldset').length;
+      return sec.querySelectorAll('input, select, meter, progress, details, fieldset').length;
     }
 
     function update(t, nowMs, dt) {

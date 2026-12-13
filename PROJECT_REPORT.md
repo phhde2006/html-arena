@@ -15,10 +15,12 @@ flowchart TD
     Hub -->|"独立新标签满血打开"| C3["contestant-3/index.html<br/>3号选手：本页正在越狱<br/>（六幕破壁元网页机关剧场）"]
 
     subgraph Engine1["1号选手 2.0 联合交响架构（零 Canvas）"]
-        E1O["首屏 表单交响厅 orchestra<br/>318 活体原生控件同屏分声部合奏"]
-        E1DSP["2号协力：SymphonyAudioEngine<br/>音频解码 / SMF MIDI / 4路分频静音 / 纯表单重演"]
-        E1DIR["3号协力：SymphonyDirectorPack<br/>3首四声部演示曲 / 全局拖放幕 / 实况导演"]
+        E1O["首屏 表单交响厅 orchestra<br/>322 活体原生控件同屏分声部合奏"]
+        E1DSP["2号协力：SymphonyAudioEngine<br/>Salamander 22点真钢琴采样 / 厅堂混响 / Flow 自动校音 / 离线扒谱"]
+        E1BANK["本地真采样包：samples/piano/<br/>22个48kHz立体声MP3 + file:// 离线桥接包"]
+        E1DIR["3号协力：SymphonyDirectorPack<br/>4首四声部演示曲（含花海原调） / 全局拖放幕 / 实况导演"]
         E1A["保留原 5 大独奏引擎（1,326 控件）<br/>纯素颜 X / 3D 浮雕 V / DOM 探针"]
+        E1BANK --> E1DSP
         E1DSP --> E1O
         E1DIR --> E1O
         E1O --> E1A
@@ -53,7 +55,8 @@ flowchart TD
 | 目录 / 文件路径 | 大小 / 行数 | 核心职责 |
 | --- | --- | --- |
 | `html-arena/index.html` | 27,437 B / 854 行 | **赛事裁判打分总台**：展示三强参赛卡片与必玩指引、支持独立新标签满血启动作品、内置 6 维度加权打分器、实时排行榜、纯原生 SVG 六维雷达图、本地 `localStorage` 持久化与评委报告一键复制。 |
-| `html-arena/contestant-1/index.html` | 446,356 B / 12,480 行 | **1号选手《万物皆表单 2.0 · 原生控件交响音乐厅》**（1号+2号+3号三方协作升级）：严格 0 `<canvas>` / 0 外链，完整保留原 5 大独奏引擎，新增首屏「表单交响厅」支持上传任意音频（MP3/WAV/OGG/M4A/FLAC）与 MIDI 乐谱、四路硬件分频真静音、**离线 Radix-2 FFT 自动扒谱 + Krumhansl 全曲调性锁死 + 温暖电钢/八音盒离散重演**、3 首内置演示交响曲及反向交互控音。 |
+| `html-arena/contestant-1/index.html` | 500,852 B / 13,649 行 | **1号选手《万物皆表单 2.0 · 原生控件交响音乐厅》**（1号+2号+3号三方协作升级）：严格 0 `<canvas>`，完整保留原 5 大独奏引擎，新增首屏「表单交响厅」（322 个活体原生控件），支持上传任意音频（MP3/WAV/OGG/M4A/FLAC）与 MIDI 乐谱、四路硬件分频真静音、**22 点 Salamander 真实音乐厅大三角钢琴多点采样 + 木质厅堂立体声卷积混响 + Flow Music 单音自动切静音与 440Hz 校音炼音槽**、离线 Radix-2 FFT 自动扒谱锁调重演、4 首内置演示曲（含原调《花海》副歌伴奏）及反向交互控音。 |
+| `html-arena/contestant-1/samples/` | 22 个 MP3 (1.4 MB) + `piano-bank.js` (1.87 MB) | **本地真实乐器采样包**：收录 Salamander Grand Piano V3（CC-BY 3.0）A1–C7 每隔 3 半音实录的 22 个 48kHz 立体声大三角钢琴采样、清单 `manifest.json`、开源归属 `CREDITS.md` 以及支持浏览器双击 `file://` 完全断网秒载的离线桥接包 `piano-bank.js`。 |
 | `html-arena/contestant-2/index.html` | 158,071 B / 4,313 行 | **2号选手《声纹凿刻仪 · PHONO-LATHE 1924》**：纯内存实时构建 18 圈连续螺旋物理沟槽、划痕脉冲、极坐标热翘曲与针尖积灰场，搭配 40× 暗场显微目镜、搓盘/划痕/烤弯/落尘工具、1924 号角/1972 动磁/1989 激光干涉三唱头、逆向密文盘与文字笔画直刻 `.wav` 导出。 |
 | `html-arena/contestant-3/index.html` | 144,543 B / 4,495 行 | **3号选手《本页正在越狱》**：开场伪装为静态交付验收单并 2 秒内触发按钮叛变，串联文字选中显影、剪贴板跨墙走私、真实窗口缩放挤压、活体 `<style>` 手术台、光标拷锁与右键蒸发秩序官、切屏量子偷渡以及终章真实 DOM 物理拆解沙盒。 |
 | `html-arena/PROJECT_REPORT.md` | 本文档 | **项目中文汇报文档**：记录架构、文件职责、调用链、实机验收测试结果、运行日志排查说明及变更历史。 |
@@ -73,18 +76,21 @@ flowchart TD
   -> 点击「一键复制评分结果」 -> buildExportText() -> navigator.clipboard.writeText()（失败降级 textarea copy）
 ```
 
-### 3.2 1号选手 2.0（上传曲子 · 多控件交响合奏）核心调用链
+### 3.2 1号选手 2.0（上传曲子 · 多控件交响合奏与真实大三角钢琴采样）核心调用链
 ```text
-用户拖入/上传 MP3/WAV/MIDI 文件 或 选播 3 首内置示范曲
-  -> SymphonyAudioEngine.loadAudioFile() 自动识别音频(decodeAudioData) 或 MIDI(SMF 二进制解析)
-  -> 音频经 4 路相位对齐硬件分频(bass/chord/lead/drums) + 前置 sourceAnalyser 实时提取 24段频谱 / 12半音 Chroma / NSDF 主频 / 鼓点瞬态
-  -> requestAnimationFrame 读取统一 60fps 帧数据 -> 脏值跳过(Dirty-Check) 同步驱动 318 个原生控件：
-     - 168 × <radio> 示波琴（手划改曲线 -> 24点 DFT 实时更新 PeriodicWave 音色）
+用户拖入/上传 MP3/WAV/MIDI 文件 或 选播 4 首内置示范曲（默认《花海 · 副歌纯伴奏》）
+  -> SymphonyAudioEngine.ensurePianoLoaded() 依序执行四级容错加载：
+     L1 本地 piano-bank.js（file:// 离线 126ms 全解码） -> L2 本地 ./samples/piano/ -> L3 公开 Salamander CDN -> L4 内置合成兜底
+  -> 主旋律(lead)与和弦阵(chord)经 _playPianoSampleNote() 匹配最近采样（误差 ≤1.5 半音）+ 琴槌力度低通 + 琴键立体声声像 + 木质音乐厅 ConvolverNode 卷积混响
+  -> 用户可通过声部闸门内原生 <select> 实时 A/B 热切「真三角钢琴 ↔ 旧合成器」，或点「Flow」导入 Flow Music 单音：
+     analyzeAndTrimCustomSample() 自动切除前导静音 -> 多窗口 NSDF 基频测定 -> A4=440Hz 音分自动校平 -> 立即接管演奏
+  -> requestAnimationFrame 读取统一 60fps 帧数据 -> 脏值跳过(Dirty-Check) 同步驱动 322 个原生控件：
+     - 168 × <radio> 示波琴（手划改曲线 -> 24点 DFT 实时叠加谐波塑形）
      - 72 × <checkbox> 三态灯阵（点击/划过 -> 自动锁调五声音阶即兴加花）
      - 36 × <range> 贝斯磁场（按住拖拽 -> masterDjFilter 共振扫频 + StereoPanner 声像）
      - 24 × <meter> 原生三色峡谷（悬停单柱 -> peaking 滤波 +7dB 频段聚焦）
-     - 4 × <details> 声部闸门（手动合上 -> setStemMute 真静音对应分频/乐器总线）
-  -> 交叉推子 setMixRatio(0..1) 支持原曲平滑过渡至 100% 纯表单实时重演；SymphonyDirector 同步驱动实况播报与浏览器标签栏频谱
+     - 4 × <details> 声部闸门 + 2 × <select> 音色选择器（合上即真静音、下拉即换音色）
+  -> 交叉推子 setMixRatio(0..1) 支持「真大三角钢琴 ↔ 8-bit 机械」或「原曲 ↔ 真钢琴重演」无缝切换
 ```
 
 ### 3.3 2号选手（物理黑胶沟槽仿真）核心调用链
@@ -113,6 +119,7 @@ flowchart TD
 ### 执行命令
 ```powershell
 node "C:\Users\smart\.gemini\antigravity\brain\c2b33a88-7cda-4e41-8e35-6768836cb282\scratch\verify_arena.js"
+node "C:\Users\smart\.gemini\antigravity\brain\c2b33a88-7cda-4e41-8e35-6768836cb282\scratch\verify_piano_v23.js"
 ```
 
 ### 实测验收结果
@@ -128,6 +135,7 @@ node "C:\Users\smart\.gemini\antigravity\brain\c2b33a88-7cda-4e41-8e35-6768836cb
 | `TC-07` | 1号 2.0 端到端真机验收：内置曲目播放 + `<details>` 声部静音 + `X` 纯素颜 + `V` 3D 浮雕 | 314+ 活体原生控件、`canvasCountLive = 0`、标题实时跳动、25/28 `<meter>` 活跃、`bass` 闸门闭合生效、0 异常 | 通过 |
 | `TC-08` | 1号 2.0 真实文件上传验收：通过 CDP 喂入合成 `.wav` 音频（并拉满 100% 纯表单重演）与标准 `.mid` MIDI 文件 | WAV 自动解码播放且进度推进、纯表单重演无异常；MIDI 自动解析演奏；`1280×720` 与 `1440×900` 均零溢出、0 控制台报错 | 通过 |
 | `TC-09` | 1号 2.0 蚊子音根治压测：15s/156 BPM 快节奏强颤音人声混音 + 3 分钟长曲离线扒谱 + 真机 CDP 100% 纯表单重演实测 | 15s 混音耗时 `21.85ms`（3 分钟长曲 `142.83ms`），100% 落在合法 7 音调性音阶、0 跑调、0 二度撞音、最小主音间隔 `>= 0.16s`；真机界面显示 `锁调 E小调`、26/28 `<meter>` 活跃、0 报错 | 通过 |
+| `TC-10` | 1号 2.0 真实三角钢琴采样与 Flow 炼音离线验收：CDP 强制断网（`offline: true`）+ `file://` 打开 + `1280×720` / `1440×900` + 音色 A/B 切换 + Flow WAV 导入 | 22/22 个 48kHz 立体声大三角钢琴采样离线 `126ms` 全解码就绪；活体控件 `322`、`canvasCount = 0`；导入带 150ms 静音头 + E4(+12c) WAV 测得 `E4 (331.9Hz) · 校音 -12c · 切除 150ms`（0 误差）；常规/纯素颜/3D 均 0 溢出、0 报错 | 通过 |
 
 ---
 
@@ -147,6 +155,7 @@ node "C:\Users\smart\.gemini\antigravity\brain\c2b33a88-7cda-4e41-8e35-6768836cb
 
 | 日期 | 变更内容 | 涉及文件 | 变更原因 |
 | --- | --- | --- | --- |
+| `2026-12-13` | 先行为“琴”双声部（主旋律 + 和弦阵）升级 Salamander 22 点真实音乐厅大三角钢琴多点采样与立体声卷积混响，构建本地离线采样包 `samples/`（支持双击 `file://` 断网秒载 + 公开 CDN 兜底），并在左侧声部闸门新增原生 `<select>` 实时 A/B 对比切换与 Flow Music 单音自动切静音/校音炼音槽 | `html-arena/contestant-1/index.html`, `html-arena/contestant-1/samples/*`, `html-arena/PROJECT_REPORT.md` | 响应用户反馈音色偏电子琴感，先敏捷把“琴”升级为真乐器实录采样并开放 Flow Music 独家音色试验入口 |
 | 2026-12-13 | 修正《花海 · 副歌纯伴奏》和弦与编排为权威原调走向（A大调 / 76 BPM / `| Dsus2 E | A | Dsus2 E | A Em7 A7 | Dmaj7 C#7 | F#m7 B7/D# | Bm7 | E7sus4 E7 |` / 867 音符），移除虚构主旋律干扰，聚焦高还原纯伴奏 | `html-arena/contestant-1/index.html`, `html-arena/PROJECT_REPORT.md` | 纠正此前初版误套卡农和弦导致辨识度偏差的问题 |
 | 2026-12-13 | 新增第 4 首精编四声部内置演示曲《花海 · 副歌英伦伴奏》（A 大调 / 74 BPM / 651 音符，含经典顺阶下行贝斯、英伦摇滚钢琴柱式伴奏、C#7 离调张力与水晶海浪琶音）并设为默认就绪曲目 | `html-arena/contestant-1/index.html`, `html-arena/PROJECT_REPORT.md` | 响应用户指定试听《花海》“不要你离开”副歌伴奏由多原生表单控件联合演奏的效果 |
 | 2026-12-13 | 彻底根治音频纯表单重演“蚊子音”：移除 60fps 连续长鸣滑音振荡器，换装 Radix-2 FFT 离线自动扒谱 + Krumhansl 全曲调性锁死 + 温暖电钢/八音盒离散重演包络，并在界面新增主调徽章与扒谱播报 | `html-arena/contestant-1/index.html`, `html-arena/PROJECT_REPORT.md` | 响应评委上传快节奏带人声歌曲后纯表单重演刺耳杂乱的真实听感反馈 |

@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HTML 创意擂台赛 · 裁判打分总台</title>
+<style>
+  :root {
+    --bg: #0c0d11;
+    --panel: #14161e;
+    --panel-2: #1b1e29;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --text: #eef0f6;
+    --muted: #98a0b3;
+    --gold: #f5c25b;
+    --c1: #4da3ff;
+    --c2: #f5b95b;
+    --c3: #ff5d7a;
+    --ok: #3cd093;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background:
+      radial-gradient(1200px 600px at 12% -10%, rgba(77,163,255,0.11), transparent 60%),
+      radial-gradient(1000px 600px at 88% -5%, rgba(255,93,122,0.10), transparent 60%),
+      radial-gradient(900px 500px at 50% 105%, rgba(245,185,91,0.08), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  .wrap {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 28px 24px 56px;
+  }
+  header.hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(245, 194, 91, 0.12);
+    border: 1px solid rgba(245, 194, 91, 0.35);
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(24px, 3vw, 34px);
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+  .subtitle {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 720px;
+  }
+  .hero-tip {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: #cfd5e4;
+    max-width: 390px;
+  }
+  .hero-tip strong { color: var(--gold); }
+
+  /* 选手卡片区 */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 26px;
+  }
+  @media (max-width: 1020px) {
+    .cards { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)), var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--accent);
+  }
+  .card[data-c="1"] { --accent: var(--c1); }
+  .card[data-c="2"] { --accent: var(--c2); }
+  .card[data-c="3"] { --accent: var(--c3); }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .slot-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .score-pill {
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    background: rgba(255,255,255,0.06);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .card h2 {
+    margin: 2px 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .track-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .pitch {
+    font-size: 13.5px;
+    color: #d9deeb;
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.25);
+    border-left: 3px solid var(--accent);
+  }
+  .steps-title {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin: 0 0 6px;
+    font-weight: 600;
+  }
+  .steps {
+    margin: 0 0 18px;
+    padding-left: 18px;
+    font-size: 12.8px;
+    color: #c7cede;
+    flex: 1;
+  }
+  .steps li { margin-bottom: 5px; }
+  .card-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .btn-launch {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    background: var(--accent);
+    color: #0b0d12;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    transition: filter 0.15s ease, transform 0.15s ease;
+  }
+  .btn-launch:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-sub {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 12.5px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .btn-sub:hover { background: rgba(255,255,255,0.12); }
+
+  /* 下半区：评分矩阵 + 实时榜单雷达图 */
+  .judge-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .judge-grid { grid-template-columns: 1fr; }
+  }
+  .box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .box-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .box-head h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .box-head span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .dim-item {
+    padding: 14px 14px 12px;
+    border-radius: 12px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .dim-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  .dim-name {
+    font-weight: 700;
+    font-size: 14.5px;
+  }
+  .dim-weight {
+    font-size: 12px;
+    color: var(--gold);
+    background: rgba(245,194,91,0.12);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .dim-desc {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .sliders {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 720px) {
+    .sliders { grid-template-columns: 1fr; }
+  }
+  .slider-cell {
+    background: rgba(0,0,0,0.22);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+  }
+  .val-num {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    font-size: 13.5px;
+  }
+  input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+  }
+  .s1 { accent-color: var(--c1); }
+  .s2 { accent-color: var(--c2); }
+  .s3 { accent-color: var(--c3); }
+
+  /* 排行榜与雷达 */
+  .rank-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .rank-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+  }
+  .rank-row.first {
+    border-color: rgba(245,194,91,0.55);
+    background: linear-gradient(90deg, rgba(245,194,91,0.12), rgba(27,30,41,0.95));
+  }
+  .rank-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .medal {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 14px;
+    background: rgba(255,255,255,0.08);
+  }
+  .rank-name { font-weight: 700; font-size: 14px; }
+  .rank-sub { font-size: 12px; color: var(--muted); }
+  .rank-score {
+    font-size: 22px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .rank-score small { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+  .radar-wrap {
+    background: rgba(0,0,0,0.22);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .notes-grid {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .note-input {
+    width: 100%;
+    background: rgba(0,0,0,0.28);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    font-family: inherit;
+  }
+  .note-input:focus { outline: none; border-color: var(--gold); }
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    flex: 1;
+    background: linear-gradient(135deg, #f5c25b, #e39f38);
+    color: #101218;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-weight: 800;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.06);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+  .toast {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--ok);
+    min-height: 19px;
+  }
+
+  /* 规则速览弹窗 */
+  dialog {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    padding: 22px;
+    max-width: 560px;
+    width: calc(100% - 32px);
+  }
+  dialog::backdrop { background: rgba(0,0,0,0.68); backdrop-filter: blur(4px); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="badge">🏆 HTML 颠覆创意擂台赛 · 裁判长控制台</div>
+      <h1>不是“怎么做”，而是“原来这东西还能这样”</h1>
+      <p class="subtitle">三位子代理在互不重叠的创意赛道中各自闭关出品（100% 单文件零外链）。请逐一独立打开体验，然后在下方 6 大维度打分决出冠军。</p>
+    </div>
+    <div class="hero-tip">
+      <strong>裁判体验提示：</strong>请务必点击按钮<strong>在新标签页独立打开</strong>作品！1 号与 3 号选手均调动了真实浏览器标签标题、动态图标、窗口缩放边框与切屏事件，独立窗口才是满血形态。
+    </div>
+  </header>
+
+  <section class="cards">
+    <!-- 1号选手 -->
+    <article class="card" data-c="1">
+      <div class="card-top">
+        <span class="slot-tag">1号选手 · 原生媒介炼金师</span>
+        <span class="score-pill" id="cardScore1">总分 --</span>
+      </div>
+      <h2>万物皆表单</h2>
+      <p class="track-desc">赛道：零 Canvas / 零 WebGL，原生 HTML 表单控件的极限炼金</p>
+      <p class="pitch">用 1,326 个货真价实的 <code>&lt;range&gt;</code> / <code>&lt;radio&gt;</code> / <code>&lt;checkbox&gt;</code> / <code>&lt;meter&gt;</code> / 12 层真嵌套 <code>&lt;details&gt;</code> 做成磁流体、傅里叶波表琴、3D 土星光影与折纸虹膜。</p>
+      <div class="steps-title">建议必试 3 招：</div>
+      <ol class="steps">
+        <li>直接按住拖动一根奔跑的滑块，再按 <strong>X 键切「纯素颜」</strong>核验零画布真源码；</li>
+        <li>切「单选示波琴」，划出波浪后按 <strong>A-K 键</strong>听单选框形状变成真实合成器音色；</li>
+        <li>切「复选光影阵」「仪表浮雕海」「折叠虹膜」，配合右上角「3D 浮雕」体验原生三色与递归折纸。</li>
+      </ol>
+      <div class="card-actions">
+        <a class="btn-launch" href="./contestant-1/index.html" target="_blank" rel="noopener">🚀 独立标签满血打开</a>
+      </div>
+    </article>
+
+    <!-- 2号选手 -->
+    <article class="card" data-c="2">
+      <div class="card-top">
+        <span class="slot-tag">2号选手 · 感官物理魔术师</span>
+        <span class="score-pill" id="cardScore2">总分 --</span>
+      </div>
+      <h2>声纹凿刻仪 1924</h2>
+      <p class="track-desc">赛道：零图片零音频单文件，超现实声学与实体物理附身</p>
+      <p class="pitch">在内存里真造 142 万个微米黑胶物理沟槽采样点 + 40× 暗场显微目镜：能徒手搓盘、拿刀划出卡槽跳针、拿火烤弯热熔，还能把你的名字凿刻成黑胶导出 WAV。</p>
+      <div class="steps-title">建议必试 3 招：</div>
+      <ol class="steps">
+        <li>落针后徒手按住黑胶搓盘变速，再点<strong>「一键刻出经典卡槽跳针」</strong>，切<strong>「1989 激光干涉」</strong>无接触跨过跳针；</li>
+        <li>用<strong>「烤弯」</strong>烤热盘面看丝光扭曲与迷幻抖晃，或体验<strong>「解密 1927 逆时针秘档」</strong>倒转听圣咏；</li>
+        <li>切顶部<strong>「空白直刻蜡盘」</strong>，输入名字把汉字笔画刻成真实沟槽，点击右上角导出 <code>.wav</code>。</li>
+      </ol>
+      <div class="card-actions">
+        <a class="btn-launch" href="./contestant-2/index.html" target="_blank" rel="noopener">🚀 独立标签满血打开</a>
+      </div>
+    </article>
+
+    <!-- 3号选手 -->
+    <article class="card" data-c="3">
+      <div class="card-top">
+        <span class="slot-tag">3号选手 · 破壁元叙事鬼才</span>
+        <span class="score-pill" id="cardScore3">总分 --</span>
+      </div>
+      <h2>本页正在越狱</h2>
+      <p class="track-desc">赛道：打破第四面墙，把浏览器底层死规矩变成六幕机关剧场</p>
+      <p class="pitch">伪装成一份枯燥公文验收单，2 秒内按钮当场叛变求救，随后把文字选中、剪贴板、窗口边框缩放、活体 CSS、光标右键与切屏监听全改造成破壁关卡。</p>
+      <div class="steps-title">建议必试 3 招：</div>
+      <ol class="steps">
+        <li>打开先等 2 秒看按钮叛变与标签小眼睛眨眼，拖选第 03 条空白显影密文并撕开纸背；</li>
+        <li>第 2 幕用真实 <code>Ctrl+C / Ctrl+V</code> 穿越激光墙（故意乱贴别的内容有隐藏吐槽）；第 3 幕<strong>拖窄浏览器窗口边框</strong>挤压引爆；</li>
+        <li>第 4~6 幕玩活体 CSS、光标被拷走后<strong>右键蒸发秩序官</strong>、真切去别的标签页 1.6 秒潜行撬锁，终章拆解 DOM 互撞。</li>
+      </ol>
+      <div class="card-actions">
+        <a class="btn-launch" href="./contestant-3/index.html" target="_blank" rel="noopener">🚀 独立标签满血打开</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="judge-grid">
+    <!-- 左侧：6大评分维度 -->
+    <div class="box">
+      <div class="box-head">
+        <h3>⚖️ 裁判打分台（单项 1 ~ 10 分，加权折算百分制）</h3>
+        <span>评分自动保存于本地浏览器</span>
+      </div>
+      <div id="dimensionsContainer"></div>
+    </div>
+
+    <!-- 右侧：实时榜单、雷达图与导出 -->
+    <div class="box">
+      <div class="box-head">
+        <h3>🏅 实时赛果榜单与能力雷达</h3>
+        <span id="winnerHint">拖动左侧滑块即刻决出冠军</span>
+      </div>
+
+      <div class="rank-list" id="rankList"></div>
+
+      <div class="radar-wrap">
+        <svg id="radarSvg" viewBox="0 0 340 280" width="100%" style="max-width:340px;height:auto;" aria-label="三强能力雷达图"></svg>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--c1)"></i>1号 万物皆表单</span>
+          <span><i class="dot" style="background:var(--c2)"></i>2号 声纹凿刻仪</span>
+          <span><i class="dot" style="background:var(--c3)"></i>3号 本页正在越狱</span>
+        </div>
+      </div>
+
+      <div class="notes-grid">
+        <input class="note-input" id="note1" type="text" placeholder="给 1号选手（万物皆表单）的一句话点评（可选）" />
+        <input class="note-input" id="note2" type="text" placeholder="给 2号选手（声纹凿刻仪）的一句话点评（可选）" />
+        <input class="note-input" id="note3" type="text" placeholder="给 3号选手（本页正在越狱）的一句话点评（可选）" />
+      </div>
+
+      <div class="toolbar">
+        <button class="btn-primary" id="copyResultBtn" type="button">📋 一键复制评分结果发给 AI 颁奖</button>
+        <button class="btn-ghost" id="resetBtn" type="button">↺ 重置分数</button>
+      </div>
+      <div class="toast" id="toastMsg"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const STORAGE_KEY = 'html_arena_judge_v1';
+  const CONTESTANTS = [
+    { id: 1, key: 'c1', name: '1号 · 万物皆表单', role: '原生媒介炼金师', color: '#4da3ff' },
+    { id: 2, key: 'c2', name: '2号 · 声纹凿刻仪 1924', role: '感官物理魔术师', color: '#f5b95b' },
+    { id: 3, key: 'c3', name: '3号 · 本页正在越狱', role: '破壁元叙事鬼才', color: '#ff5d7a' },
+  ];
+
+  const DIMENSIONS = [
+    {
+      id: 'wow',
+      short: '脑洞颠覆',
+      name: '1. 脑洞颠覆度（“原来还能这样”核心指数）',
+      weight: 25,
+      desc: '是否真正跳出常规炫技，利用媒介错位或底层特性带来拍案叫绝的概念顿悟？'
+    },
+    {
+      id: 'hook',
+      short: '初见冲击',
+      name: '2. 第一眼钩子与反转震撼',
+      weight: 15,
+      desc: '打开 3~5 秒内是否立刻抓住注意力，并迅速制造“以为普通→瞬间惊呆”的反差？'
+    },
+    {
+      id: 'play',
+      short: '交互深度',
+      name: '3. 交互手感与可玩深度',
+      weight: 20,
+      desc: '不止看三秒热闹，而是手感上头、模式丰富、层层递进、让人忍不住反复探索。'
+    },
+    {
+      id: 'tech',
+      short: '硬核奇观',
+      name: '4. 单文件硬核实现力',
+      weight: 15,
+      desc: '零外链零素材单文件下，榨干 DOM / 物理仿真 / Web Audio / 浏览器机制的惊叹程度。'
+    },
+    {
+      id: 'craft',
+      short: '审美氛围',
+      name: '5. 审美质感与声画统筹',
+      weight: 15,
+      desc: '视觉排版、动效节奏、程序化音效与选题气质是否高级克制、浑然一体？'
+    },
+    {
+      id: 'share',
+      short: '彩蛋后劲',
+      name: '6. 彩蛋巧思与传播后劲',
+      weight: 10,
+      desc: '有没有意料之外的隐藏彩蛋，以及玩完就想截图甩给朋友看的“自来水后劲”？'
+    }
+  ];
+
+  function defaultState() {
+    const scores = {};
+    for (const d of DIMENSIONS) {
+      scores[d.id] = { 1: 8, 2: 8, 3: 8 };
+    }
+    return { scores, notes: { 1: '', 2: '', 3: '' }, touched: false };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      const base = defaultState();
+      if (parsed && parsed.scores) {
+        for (const d of DIMENSIONS) {
+          if (parsed.scores[d.id]) {
+            for (const c of [1, 2, 3]) {
+              const v = Number(parsed.scores[d.id][c]);
+              if (Number.isFinite(v) && v >= 1 && v <= 10) base.scores[d.id][c] = v;
+            }
+          }
+        }
+      }
+      if (parsed && parsed.notes) {
+        for (const c of [1, 2, 3]) base.notes[c] = String(parsed.notes[c] || '');
+      }
+      base.touched = Boolean(parsed && parsed.touched);
+      return base;
+    } catch {
+      return defaultState();
+    }
+  }
+
+  let state = loadState();
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  function calcTotal(cid) {
+    let sum = 0;
+    for (const d of DIMENSIONS) {
+      sum += (state.scores[d.id][cid] / 10) * d.weight;
+    }
+    return Math.round(sum * 10) / 10;
+  }
+
+  function renderDimensions() {
+    const host = document.getElementById('dimensionsContainer');
+    host.innerHTML = '';
+    for (const d of DIMENSIONS) {
+      const item = document.createElement('div');
+      item.className = 'dim-item';
+      item.innerHTML = `
+        <div class="dim-top">
+          <span class="dim-name">${d.name}</span>
+          <span class="dim-weight">权重 ${d.weight}%</span>
+        </div>
+        <p class="dim-desc">${d.desc}</p>
+        <div class="sliders">
+          ${CONTESTANTS.map(c => `
+            <div class="slider-cell">
+              <div class="slider-label">
+                <span><i class="dot" style="background:${c.color}"></i>${c.id}号选手</span>
+                <span class="val-num" id="val_${d.id}_${c.id}">${state.scores[d.id][c.id].toFixed(1)}</span>
+              </div>
+              <input class="s${c.id}" type="range" min="1" max="10" step="0.5"
+                value="${state.scores[d.id][c.id]}"
+                data-dim="${d.id}" data-cid="${c.id}" aria-label="${d.short} ${c.name}" />
+            </div>
+          `).join('')}
+        </div>
+      `;
+      host.appendChild(item);
+    }
+
+    host.querySelectorAll('input[type="range"]').forEach(inp => {
+      inp.addEventListener('input', (e) => {
+        const dim = e.target.dataset.dim;
+        const cid = Number(e.target.dataset.cid);
+        const val = parseFloat(e.target.value);
+        state.scores[dim][cid] = val;
+        state.touched = true;
+        document.getElementById(`val_${dim}_${cid}`).textContent = val.toFixed(1);
+        saveState();
+        updateSummary();
+      });
+    });
+  }
+
+  function renderRadar() {
+    const svg = document.getElementById('radarSvg');
+    const cx = 170, cy = 140, R = 96;
+    const n = DIMENSIONS.length;
+    const angle = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
+
+    let parts = [];
+    // 同心网格（2,4,6,8,10）
+    for (let ring = 1; ring <= 5; ring++) {
+      const r = (R * ring) / 5;
+      const pts = DIMENSIONS.map((_, i) => {
+        const a = angle(i);
+        return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+      }).join(' ');
+      parts.push(`<polygon points="${pts}" fill="none" stroke="rgba(255,255,255,${ring === 5 ? 0.18 : 0.08})" stroke-width="1"/>`);
+    }
+    // 轴线与维度文字
+    DIMENSIONS.forEach((d, i) => {
+      const a = angle(i);
+      const x2 = cx + R * Math.cos(a);
+      const y2 = cy + R * Math.sin(a);
+      parts.push(`<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>`);
+      const lx = cx + (R + 24) * Math.cos(a);
+      const ly = cy + (R + 20) * Math.sin(a) + 4;
+      parts.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="#c5ccdc" font-size="11.5" text-anchor="middle">${d.short}</text>`);
+    });
+    // 三选手多边形
+    CONTESTANTS.forEach(c => {
+      const pts = DIMENSIONS.map((d, i) => {
+        const ratio = state.scores[d.id][c.id] / 10;
+        const a = angle(i);
+        return `${(cx + R * ratio * Math.cos(a)).toFixed(1)},${(cy + R * ratio * Math.sin(a)).toFixed(1)}`;
+      }).join(' ');
+      parts.push(`<polygon points="${pts}" fill="${c.color}" fill-opacity="0.16" stroke="${c.color}" stroke-width="2.2" stroke-linejoin="round"/>`);
+    });
+    svg.innerHTML = parts.join('');
+  }
+
+  function updateSummary() {
+    const totals = CONTESTANTS.map(c => ({
+      ...c,
+      total: calcTotal(c.id)
+    }));
+
+    totals.forEach(t => {
+      const pill = document.getElementById(`cardScore${t.id}`);
+      if (pill) pill.textContent = `当前 ${t.total.toFixed(1)} 分`;
+    });
+
+    const sorted = [...totals].sort((a, b) => b.total - a.total);
+    const medals = ['🥇', '🥈', '🥉'];
+    const rankList = document.getElementById('rankList');
+    rankList.innerHTML = sorted.map((t, idx) => `
+      <div class="rank-row ${idx === 0 ? 'first' : ''}">
+        <div class="rank-left">
+          <div class="medal">${medals[idx]}</div>
+          <div>
+            <div class="rank-name" style="color:${t.color}">${t.name}</div>
+            <div class="rank-sub">${t.role}</div>
+          </div>
+        </div>
+        <div class="rank-score">${t.total.toFixed(1)} <small>/ 100</small></div>
+      </div>
+    `).join('');
+
+    const hint = document.getElementById('winnerHint');
+    if (!state.touched) {
+      hint.textContent = '当前为初始参考分 80.0，请按实际体验调整';
+    } else if (sorted[0].total === sorted[1].total) {
+      hint.textContent = `当前出现平局（${sorted[0].total.toFixed(1)} 分）！`;
+    } else {
+      hint.textContent = `当前领跑：${sorted[0].name}（领先 ${(sorted[0].total - sorted[1].total).toFixed(1)} 分）`;
+    }
+
+    renderRadar();
+  }
+
+  function bindNotes() {
+    for (const c of [1, 2, 3]) {
+      const el = document.getElementById(`note${c}`);
+      el.value = state.notes[c] || '';
+      el.addEventListener('input', () => {
+        state.notes[c] = el.value;
+        saveState();
+      });
+    }
+  }
+
+  function buildExportText() {
+    const totals = CONTESTANTS.map(c => ({ ...c, total: calcTotal(c.id) }))
+      .sort((a, b) => b.total - a.total);
+    const lines = [
+      '【HTML 创意擂台赛 · 评委最终打分结果】',
+      '',
+      '🏆 总分排名：',
+      ...totals.map((t, i) => `${i + 1}. ${t.name}：${t.total.toFixed(1)} / 100 分${state.notes[t.id] ? `（评语：${state.notes[t.id]}）` : ''}`),
+      '',
+      '📊 分项明细（1~10 分）：',
+      ...DIMENSIONS.map(d => `- ${d.short}（${d.weight}%）：1号 ${state.scores[d.id][1]} | 2号 ${state.scores[d.id][2]} | 3号 ${state.scores[d.id][3]}`)
+    ];
+    return lines.join('\n');
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toastMsg');
+    el.textContent = msg;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => { el.textContent = ''; }, 4000);
+  }
+
+  document.getElementById('copyResultBtn').addEventListener('click', async () => {
+    const text = buildExportText();
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('✅ 已复制到剪贴板！直接粘贴回对话即可揭晓颁奖与复盘。');
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('✅ 已复制到剪贴板！直接粘贴回对话即可揭晓颁奖与复盘。');
+    }
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    state = defaultState();
+    saveState();
+    renderDimensions();
+    bindNotes();
+    updateSummary();
+    showToast('↺ 已重置所有维度分数与评语。');
+  });
+
+  renderDimensions();
+  bindNotes();
+  updateSummary();
+})();
+</script>
+</body>
+</html>

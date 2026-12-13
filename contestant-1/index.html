@@ -790,6 +790,37 @@
     color: var(--accent-warm);
   }
 
+  .stem-status.is-rest {
+    background: rgba(100, 110, 126, 0.14);
+    color: var(--ink-soft);
+  }
+
+  .orch-ensemble-pill {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    border: 1px solid rgba(111, 66, 193, 0.32);
+    background: rgba(111, 66, 193, 0.09);
+    color: #5B2E91;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.14s ease, border-color 0.14s ease;
+  }
+
+  .orch-ensemble-pill:hover {
+    background: rgba(111, 66, 193, 0.18);
+    border-color: rgba(111, 66, 193, 0.56);
+  }
+
+  .orch-ensemble-pill.is-custom {
+    background: rgba(217, 138, 22, 0.12);
+    border-color: rgba(217, 138, 22, 0.42);
+    color: #9A5B06;
+  }
+
   .stem-gate-body {
     padding: 4px 0 1px 2px;
     display: flex;
@@ -2124,6 +2155,7 @@
   body.raw-mode .stem-status,
   body.raw-mode .stem-timbre-select,
   body.raw-mode .stem-flow-btn,
+  body.raw-mode .orch-ensemble-pill,
   body.raw-mode .orch-mode-pill,
   body.raw-mode .orch-bpm-pill,
   body.raw-mode .orch-momentum-pill,
@@ -2225,14 +2257,14 @@
     .wing-det { padding: 2px 7px; }
     #scene-orchestra { gap: 6px; }
     .orch-cmdbar { padding: 5px 9px; gap: 4px; }
-    .orch-stems { gap: 4px; }
-    .stem-gate { padding: 3px 7px; }
-    .stem-gate-body { padding-top: 2px; gap: 1px; }
-    .stem-meter { height: 8px; }
+    .orch-stems { gap: 3px; }
+    .stem-gate { padding: 2px 7px; }
+    .stem-gate-body { padding-top: 1px; gap: 1px; }
+    .stem-meter { height: 7px; }
     .stem-timbre-row { margin-top: 1px; gap: 3px; }
-    .stem-timbre-select, .stem-flow-btn { height: 18px; font-size: 9.5px; }
-    .orch-pulse-card { height: 62px; padding: 3px 6px; }
-    .orch-narrative { padding: 5px 8px; min-height: 58px; }
+    .stem-timbre-select, .stem-flow-btn { height: 17px; font-size: 9.5px; }
+    .orch-pulse-card { height: 56px; padding: 2px 6px; }
+    .orch-narrative { padding: 4px 8px; min-height: 54px; }
     .orch-narr-text { font-size: 10.5px; line-height: 1.35; -webkit-line-clamp: 3; }
     .orch-quadrants { gap: 6px; }
     .quad-box { padding: 4px 7px 5px; }
@@ -2321,10 +2353,11 @@
 
             <div class="orch-timeline-row">
               <span class="orch-mode-pill" id="orch-mode-pill">内置乐谱</span>
-              <span class="orch-track-title" id="orch-track-title">表单卡农 · 机械协奏曲</span>
+              <span class="orch-track-title" id="orch-track-title">花海 · 副歌纯伴奏 (A大调)</span>
+              <button type="button" class="orch-ensemble-pill" id="orch-ensemble-pill" title="本曲自动识别登台的乐团编制（点击可一键复原原曲配器）" data-orch-role="动态登台乐团编制 <button>">流行摇滚真乐队</button>
               <progress class="orch-progress" id="orch-progress" max="1000" value="0" title="点击或拖动跳转乐曲进度" data-orch-role="乐曲时间轴 <progress>"></progress>
-              <span class="orch-time" id="orch-time">00:00 / 00:43</span>
-              <span class="orch-bpm-pill" id="orch-bpm">112 BPM</span>
+              <span class="orch-time" id="orch-time">00:00 / 00:52</span>
+              <span class="orch-bpm-pill" id="orch-bpm">76 BPM</span>
               <span class="orch-momentum-pill" id="orch-momentum">待机就绪</span>
             </div>
           </div>
@@ -2335,18 +2368,14 @@
               <details open class="stem-gate" id="stem-gate-lead" data-stem="lead" data-orch-role="声部物理闸门 · 主旋律">
                 <summary data-orch-role="声部物理闸门 · 主旋律">
                   <span class="stem-sum-inner">
-                    <span class="stem-sum-name">主旋律 <code>&lt;radio&gt;</code></span>
+                    <span class="stem-sum-name"><span id="stem-name-lead">钢弦木吉他</span> <code>&lt;radio&gt;</code></span>
                     <span class="stem-status" id="stem-status-lead">ON</span>
                   </span>
                 </summary>
                 <div class="stem-gate-body">
                   <meter class="stem-meter" id="stem-meter-lead" min="0" max="1" low="0.34" high="0.72" optimum="0.18" value="0.06" data-orch-role="主旋律实时电平 <meter>"></meter>
                   <div class="stem-timbre-row">
-                    <select class="stem-timbre-select" id="stem-timbre-lead" data-stem="lead" aria-label="主旋律琴音色选择" data-orch-role="主旋律音色切换 <select>">
-                      <option value="piano" selected>真三角钢琴 (实录)</option>
-                      <option value="synth">旧合成电钢 (对比)</option>
-                      <option value="custom" disabled>Flow 音色 (未导入)</option>
-                    </select>
+                    <select class="stem-timbre-select" id="stem-timbre-lead" data-stem="lead" aria-label="主旋律真实乐器选择" data-orch-role="主旋律乐器切换 <select>"></select>
                     <label class="stem-flow-btn" id="stem-flow-btn-lead" title="导入 Flow Music 或本地音频单音，自动切除静音并校平至 A4=440Hz">
                       <span>Flow</span>
                       <input type="file" id="stem-flow-input-lead" data-stem="lead" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" data-orch-role="主旋律 Flow 音色导入 <input type=file>">
@@ -2358,19 +2387,15 @@
               <details open class="stem-gate" id="stem-gate-chord" data-stem="chord" data-orch-role="声部物理闸门 · 和弦">
                 <summary data-orch-role="声部物理闸门 · 和弦">
                   <span class="stem-sum-inner">
-                    <span class="stem-sum-name">和弦阵 <code>&lt;checkbox&gt;</code></span>
+                    <span class="stem-sum-name"><span id="stem-name-chord">大三角钢琴</span> <code>&lt;checkbox&gt;</code></span>
                     <span class="stem-status" id="stem-status-chord">ON</span>
                   </span>
                 </summary>
                 <div class="stem-gate-body">
                   <meter class="stem-meter" id="stem-meter-chord" min="0" max="1" low="0.34" high="0.72" optimum="0.18" value="0.06" data-orch-role="和弦实时电平 <meter>"></meter>
                   <div class="stem-timbre-row">
-                    <select class="stem-timbre-select" id="stem-timbre-chord" data-stem="chord" aria-label="和弦阵琴音色选择" data-orch-role="和弦阵音色切换 <select>">
-                      <option value="piano" selected>真三角钢琴 (实录)</option>
-                      <option value="synth">旧合成和弦 (对比)</option>
-                      <option value="custom" disabled>Flow 音色 (未导入)</option>
-                    </select>
-                    <label class="stem-flow-btn" id="stem-flow-btn-chord" title="导入 Flow Music 或本地音频单音作为和弦琴音色，自动切除静音并校音">
+                    <select class="stem-timbre-select" id="stem-timbre-chord" data-stem="chord" aria-label="和弦阵真实乐器选择" data-orch-role="和弦阵乐器切换 <select>"></select>
+                    <label class="stem-flow-btn" id="stem-flow-btn-chord" title="导入 Flow Music 或本地音频单音作为和弦乐器，自动切除静音并校音">
                       <span>Flow</span>
                       <input type="file" id="stem-flow-input-chord" data-stem="chord" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" data-orch-role="和弦阵 Flow 音色导入 <input type=file>">
                     </label>
@@ -2381,26 +2406,38 @@
               <details open class="stem-gate" id="stem-gate-bass" data-stem="bass" data-orch-role="声部物理闸门 · 贝斯">
                 <summary data-orch-role="声部物理闸门 · 贝斯">
                   <span class="stem-sum-inner">
-                    <span class="stem-sum-name">贝斯场 <code>&lt;range&gt;</code></span>
+                    <span class="stem-sum-name"><span id="stem-name-bass">指弹电贝斯</span> <code>&lt;range&gt;</code></span>
                     <span class="stem-status" id="stem-status-bass">ON</span>
                   </span>
                 </summary>
                 <div class="stem-gate-body">
                   <meter class="stem-meter" id="stem-meter-bass" min="0" max="1" low="0.34" high="0.72" optimum="0.18" value="0.06" data-orch-role="贝斯实时电平 <meter>"></meter>
-                  <div class="stem-desc">低频磁流浪涌 · 拖拽DJ扫频</div>
+                  <div class="stem-timbre-row">
+                    <select class="stem-timbre-select" id="stem-timbre-bass" data-stem="bass" aria-label="低音声部真实乐器选择" data-orch-role="低音声部乐器切换 <select>"></select>
+                    <label class="stem-flow-btn" id="stem-flow-btn-bass" title="导入 Flow Music 或本地低音频单音，自动切除静音并校音">
+                      <span>Flow</span>
+                      <input type="file" id="stem-flow-input-bass" data-stem="bass" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" data-orch-role="低音声部 Flow 音色导入 <input type=file>">
+                    </label>
+                  </div>
                 </div>
               </details>
 
               <details open class="stem-gate" id="stem-gate-drums" data-stem="drums" data-orch-role="声部物理闸门 · 鼓组">
                 <summary data-orch-role="声部物理闸门 · 鼓组">
                   <span class="stem-sum-inner">
-                    <span class="stem-sum-name">鼓组脉 <code>&lt;meter&gt;</code></span>
+                    <span class="stem-sum-name"><span id="stem-name-drums">录音室架子鼓</span> <code>&lt;meter&gt;</code></span>
                     <span class="stem-status" id="stem-status-drums">ON</span>
                   </span>
                 </summary>
                 <div class="stem-gate-body">
                   <meter class="stem-meter" id="stem-meter-drums" min="0" max="1" low="0.34" high="0.72" optimum="0.18" value="0.06" data-orch-role="鼓组实时电平 <meter>"></meter>
-                  <div class="stem-desc">底鼓/军鼓/踩镲 · 瞬态脉冲</div>
+                  <div class="stem-timbre-row">
+                    <select class="stem-timbre-select" id="stem-timbre-drums" data-stem="drums" aria-label="打击乐真实鼓组选择" data-orch-role="打击乐鼓组切换 <select>"></select>
+                    <label class="stem-flow-btn" id="stem-flow-btn-drums" title="导入 Flow Music 或本地打击采样，自动切除静音即刻开敲">
+                      <span>Flow</span>
+                      <input type="file" id="stem-flow-input-drums" data-stem="drums" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" data-orch-role="打击乐 Flow 音色导入 <input type=file>">
+                    </label>
+                  </div>
                 </div>
               </details>
 
@@ -2437,7 +2474,7 @@
               <!-- 象限 1：主旋律示波琴 (24×7 = 168 radio) -->
               <fieldset class="quad-box" id="quad-lead" data-orch-role="象限1 · 主旋律示波琴">
                 <legend class="quad-legend">
-                  <span>主旋律示波琴 · 168×&lt;radio&gt;</span>
+                  <span id="quad-title-lead">钢弦木吉他 · 168×&lt;radio&gt;</span>
                   <span class="quad-badge" id="orch-wave-badge">按住划动改音色</span>
                   <button type="button" class="quad-mini-btn" id="btn-reset-wave" title="复位为默认实时波形">复位波表</button>
                 </legend>
@@ -2447,7 +2484,7 @@
               <!-- 象限 2：鼓点与和弦三态灯阵 (12×6 = 72 checkbox) -->
               <fieldset class="quad-box" id="quad-chord" data-orch-role="象限2 · 和弦与鼓点三态灯阵">
                 <legend class="quad-legend">
-                  <span>鼓点与和弦灯阵 · 72×&lt;checkbox&gt;</span>
+                  <span id="quad-title-chord">大三角钢琴 · 72×&lt;checkbox&gt;</span>
                   <span class="quad-badge" id="orch-chord-badge">点按/划过即兴加花</span>
                 </legend>
                 <div class="orch-chord-wrap">
@@ -2462,7 +2499,7 @@
               <!-- 象限 3：贝斯律动磁场 (9×4 = 36 range) -->
               <fieldset class="quad-box" id="quad-bass" data-orch-role="象限3 · 贝斯律动磁场">
                 <legend class="quad-legend">
-                  <span>贝斯律动磁场 · 36×&lt;range&gt;</span>
+                  <span id="quad-title-bass">指弹电贝斯 · 36×&lt;range&gt;</span>
                   <span class="quad-badge" id="orch-dj-badge">按住拖拽 · DJ 扫频</span>
                 </legend>
                 <div class="orch-range-grid" id="orch-range-grid"></div>
@@ -2471,7 +2508,7 @@
               <!-- 象限 4：原生三色频谱峡谷 (24 meter) -->
               <fieldset class="quad-box" id="quad-meter" data-orch-role="象限4 · 原生三色频谱峡谷">
                 <legend class="quad-legend">
-                  <span>三色频谱峡谷 · 24×&lt;meter&gt;</span>
+                  <span id="quad-title-drums">录音室架子鼓 · 24×&lt;meter&gt;</span>
                   <span class="quad-badge" id="orch-meter-badge">悬停频柱 +7dB 聚焦</span>
                 </legend>
                 <div class="orch-meter-grid" id="orch-meter-grid"></div>
@@ -2562,8 +2599,9 @@
   </footer>
 </div>
 
-<!-- 本地离线真实三角钢琴多点采样桥接包（双击 file:// 与本地服务均可零外网秒载；单文件脱离目录时自动回退公开 CDN 与内置合成器） -->
+<!-- 本地离线全套真实乐器多点采样桥接包（9 套核心真乐器：大三角钢琴/钢弦吉他/电钢/弦乐/小提琴/大提琴/电贝斯/录音室真鼓/爵士刷鼓；file:// 离线零外网秒载） -->
 <script src="./samples/piano-bank.js"></script>
+<script src="./samples/ensemble-bank.js"></script>
 
 <!-- 内联模块 1：2 号音频 DSP & MIDI 内核 (SymphonyAudioEngine) -->
 <script>
@@ -2640,6 +2678,392 @@
   ]);
 
   const NOTE_NAMES_SHARP = Object.freeze(['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']);
+  const NOTE_NAMES_FLAT = Object.freeze(['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']);
+  const FLUID_CDN_BASES = Object.freeze([
+    'https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM/',
+    'https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@gh-pages/FluidR3_GM/'
+  ]);
+
+  function midiToFluidFile(midi) {
+    const m = Math.round(clamp(midi, 12, 108));
+    const oct = Math.floor(m / 12) - 1;
+    return `${NOTE_NAMES_FLAT[m % 12]}${oct}.mp3`;
+  }
+
+  // 全套 18 套真实录音室采样乐器注册表 + 1 旧合成器对照（9 套本地离线自带 + 9 套联网按需扩展 + 同家族真乐器离线回退）
+  const INSTRUMENT_CATALOG = Object.freeze({
+    piano: {
+      id: 'piano', name: '大三角钢琴 (Salamander)', shortName: '大三角钢琴',
+      kind: 'melodic', family: 'keys', roles: ['lead', 'chord', 'bass'],
+      local: true, localBankKey: 'salamander_piano', fallbackId: null,
+      attack: 0.0025, relLow: 0.56, relHigh: 0.28, reverb: 0.27,
+      gainLead: 0.86, gainChord: 0.46, gainBass: 0.64, brightMin: 2400, brightMax: 14500, panSpread: 0.36
+    },
+    guitar_steel: {
+      id: 'guitar_steel', name: '原声钢弦木吉他', shortName: '钢弦木吉他',
+      kind: 'melodic', family: 'plucked', roles: ['lead', 'chord', 'bass'],
+      local: true, localBankKey: 'guitar_steel', cdnFolder: 'acoustic_guitar_steel-mp3',
+      cdnMidis: [40, 43, 46, 49, 52, 55, 58, 61, 64, 67, 70, 73, 76, 79], fallbackId: 'piano',
+      attack: 0.003, relLow: 0.48, relHigh: 0.24, reverb: 0.24,
+      gainLead: 0.84, gainChord: 0.44, gainBass: 0.62, brightMin: 2600, brightMax: 13500, panSpread: 0.28
+    },
+    guitar_nylon: {
+      id: 'guitar_nylon', name: '尼龙古典吉他 (云端)', shortName: '尼龙古典吉他',
+      kind: 'melodic', family: 'plucked', roles: ['lead', 'chord'],
+      local: false, cdnFolder: 'acoustic_guitar_nylon-mp3',
+      cdnMidis: [40, 44, 48, 52, 56, 60, 64, 68, 72, 76], fallbackId: 'guitar_steel',
+      attack: 0.0035, relLow: 0.46, relHigh: 0.24, reverb: 0.25,
+      gainLead: 0.84, gainChord: 0.45, gainBass: 0.60, brightMin: 2200, brightMax: 11000, panSpread: 0.26
+    },
+    guitar_clean: {
+      id: 'guitar_clean', name: '清音电吉他 (云端)', shortName: '清音电吉他',
+      kind: 'melodic', family: 'plucked', roles: ['lead', 'chord'],
+      local: false, cdnFolder: 'electric_guitar_clean-mp3',
+      cdnMidis: [40, 44, 48, 52, 56, 60, 64, 68, 72, 76], fallbackId: 'guitar_steel',
+      attack: 0.003, relLow: 0.40, relHigh: 0.22, reverb: 0.26,
+      gainLead: 0.80, gainChord: 0.42, gainBass: 0.58, brightMin: 2400, brightMax: 12000, panSpread: 0.30
+    },
+    epiano: {
+      id: 'epiano', name: 'Rhodes 温暖电钢', shortName: 'Rhodes 电钢',
+      kind: 'melodic', family: 'keys', roles: ['lead', 'chord', 'bass'],
+      local: true, localBankKey: 'epiano', cdnFolder: 'electric_piano_1-mp3',
+      cdnMidis: [36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84], fallbackId: 'piano',
+      attack: 0.004, relLow: 0.52, relHigh: 0.28, reverb: 0.26,
+      gainLead: 0.82, gainChord: 0.46, gainBass: 0.62, brightMin: 1800, brightMax: 9500, panSpread: 0.28
+    },
+    strings: {
+      id: 'strings', name: '管弦乐弦乐群', shortName: '管弦弦乐群',
+      kind: 'melodic', family: 'bowed', roles: ['lead', 'chord'],
+      local: true, localBankKey: 'strings', cdnFolder: 'string_ensemble_1-mp3',
+      cdnMidis: [45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84], fallbackId: 'piano',
+      attack: 0.048, relLow: 0.58, relHigh: 0.38, reverb: 0.34,
+      gainLead: 0.72, gainChord: 0.38, gainBass: 0.54, brightMin: 2000, brightMax: 9800, panSpread: 0.34
+    },
+    violin: {
+      id: 'violin', name: '独奏小提琴', shortName: '独奏小提琴',
+      kind: 'melodic', family: 'bowed', roles: ['lead', 'chord'],
+      local: true, localBankKey: 'violin', cdnFolder: 'violin-mp3',
+      cdnMidis: [55, 58, 61, 64, 67, 70, 73, 76, 79, 82, 85, 88], fallbackId: 'strings',
+      attack: 0.028, relLow: 0.36, relHigh: 0.24, reverb: 0.30,
+      gainLead: 0.76, gainChord: 0.40, gainBass: 0.52, brightMin: 2800, brightMax: 12500, panSpread: 0.24
+    },
+    cello: {
+      id: 'cello', name: '独奏大提琴', shortName: '独奏大提琴',
+      kind: 'melodic', family: 'bowed', roles: ['bass', 'chord', 'lead'],
+      local: true, localBankKey: 'cello', cdnFolder: 'cello-mp3',
+      cdnMidis: [36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69], fallbackId: 'bass_finger',
+      attack: 0.032, relLow: 0.38, relHigh: 0.26, reverb: 0.20,
+      gainLead: 0.78, gainChord: 0.44, gainBass: 0.76, brightMin: 1600, brightMax: 7200, panSpread: 0.14
+    },
+    bass_finger: {
+      id: 'bass_finger', name: '指弹电贝斯', shortName: '指弹电贝斯',
+      kind: 'melodic', family: 'bass', roles: ['bass'],
+      local: true, localBankKey: 'bass_finger', cdnFolder: 'electric_bass_finger-mp3',
+      cdnMidis: [28, 31, 34, 37, 40, 43, 46, 49, 52, 55, 58], fallbackId: 'cello',
+      attack: 0.004, relLow: 0.20, relHigh: 0.14, reverb: 0.06,
+      gainLead: 0.70, gainChord: 0.42, gainBass: 0.88, brightMin: 900, brightMax: 3800, panSpread: 0.04
+    },
+    bass_acoustic: {
+      id: 'bass_acoustic', name: '爵士原声贝斯 (云端)', shortName: '原声爵士贝斯',
+      kind: 'melodic', family: 'bass', roles: ['bass'],
+      local: false, cdnFolder: 'acoustic_bass-mp3',
+      cdnMidis: [28, 32, 36, 40, 44, 48, 52, 56], fallbackId: 'bass_finger',
+      attack: 0.006, relLow: 0.24, relHigh: 0.16, reverb: 0.08,
+      gainLead: 0.70, gainChord: 0.42, gainBass: 0.86, brightMin: 850, brightMax: 3400, panSpread: 0.05
+    },
+    sax: {
+      id: 'sax', name: '中音萨克斯 (云端)', shortName: '中音萨克斯',
+      kind: 'melodic', family: 'wind', roles: ['lead'],
+      local: false, cdnFolder: 'alto_sax-mp3',
+      cdnMidis: [49, 53, 57, 61, 65, 69, 73, 77, 81], fallbackId: 'violin',
+      attack: 0.022, relLow: 0.28, relHigh: 0.18, reverb: 0.28,
+      gainLead: 0.78, gainChord: 0.40, gainBass: 0.56, brightMin: 2400, brightMax: 10500, panSpread: 0.20
+    },
+    flute: {
+      id: 'flute', name: '西洋长笛 (云端)', shortName: '西洋长笛',
+      kind: 'melodic', family: 'wind', roles: ['lead'],
+      local: false, cdnFolder: 'flute-mp3',
+      cdnMidis: [60, 64, 68, 72, 76, 80, 84, 88, 92], fallbackId: 'violin',
+      attack: 0.026, relLow: 0.30, relHigh: 0.20, reverb: 0.30,
+      gainLead: 0.76, gainChord: 0.38, gainBass: 0.48, brightMin: 3000, brightMax: 12000, panSpread: 0.22
+    },
+    koto: {
+      id: 'koto', name: '东方古筝 / 筝琴 (云端)', shortName: '东方古筝',
+      kind: 'melodic', family: 'plucked', roles: ['lead', 'chord'],
+      local: false, cdnFolder: 'koto-mp3',
+      cdnMidis: [48, 52, 56, 60, 64, 68, 72, 76, 80, 84], fallbackId: 'guitar_steel',
+      attack: 0.0025, relLow: 0.52, relHigh: 0.26, reverb: 0.28,
+      gainLead: 0.84, gainChord: 0.44, gainBass: 0.56, brightMin: 2800, brightMax: 13500, panSpread: 0.30
+    },
+    harp: {
+      id: 'harp', name: '交响竖琴 (云端)', shortName: '交响竖琴',
+      kind: 'melodic', family: 'plucked', roles: ['lead', 'chord'],
+      local: false, cdnFolder: 'orchestral_harp-mp3',
+      cdnMidis: [36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84], fallbackId: 'piano',
+      attack: 0.003, relLow: 0.68, relHigh: 0.34, reverb: 0.32,
+      gainLead: 0.82, gainChord: 0.46, gainBass: 0.58, brightMin: 2600, brightMax: 13000, panSpread: 0.34
+    },
+    celesta: {
+      id: 'celesta', name: '钢片琴 / 水晶八音盒 (云端)', shortName: '水晶钢片琴',
+      kind: 'melodic', family: 'keys', roles: ['lead', 'chord'],
+      local: false, cdnFolder: 'celesta-mp3',
+      cdnMidis: [60, 64, 68, 72, 76, 80, 84, 88, 92], fallbackId: 'piano',
+      attack: 0.002, relLow: 0.48, relHigh: 0.24, reverb: 0.32,
+      gainLead: 0.82, gainChord: 0.42, gainBass: 0.50, brightMin: 3200, brightMax: 14500, panSpread: 0.32
+    },
+    brass: {
+      id: 'brass', name: '交响小号 / 铜管 (云端)', shortName: '交响小号',
+      kind: 'melodic', family: 'wind', roles: ['lead', 'chord'],
+      local: false, cdnFolder: 'trumpet-mp3',
+      cdnMidis: [55, 59, 63, 67, 71, 75, 79, 83], fallbackId: 'strings',
+      attack: 0.018, relLow: 0.26, relHigh: 0.16, reverb: 0.28,
+      gainLead: 0.74, gainChord: 0.38, gainBass: 0.54, brightMin: 2600, brightMax: 11000, panSpread: 0.22
+    },
+    drums_acoustic: {
+      id: 'drums_acoustic', name: '真实录音室架子鼓', shortName: '录音室架子鼓',
+      kind: 'drums', family: 'drums', roles: ['drums'],
+      local: true, localBankKey: 'drums_acoustic', fallbackId: null,
+      reverb: 0.10
+    },
+    drums_jazz: {
+      id: 'drums_jazz', name: 'Gretsch 爵士真刷鼓', shortName: '爵士真刷鼓',
+      kind: 'drums', family: 'drums', roles: ['drums'],
+      local: true, localBankKey: 'drums_jazz', fallbackId: 'drums_acoustic',
+      reverb: 0.12
+    },
+    synth: {
+      id: 'synth', name: '旧版原生合成器 (对比)', shortName: '原生合成器',
+      kind: 'synth', family: 'synth', roles: ['lead', 'chord', 'bass', 'drums'],
+      local: true, fallbackId: null
+    }
+  });
+
+  /**
+   * 将标准 GM 乐器编号 (0~127) 与 MIDI 轨名精准映射为真实采样乐器 ID
+   */
+  function gmProgramToInstrumentId(program, stem, trackName) {
+    const name = String(trackName || '');
+    if (stem === 'drums') {
+      if (/jazz|brush|swing|bossa|爵士|刷鼓/i.test(name)) return 'drums_jazz';
+      return 'drums_acoustic';
+    }
+
+    if (Number.isFinite(program) && program >= 0 && program <= 127) {
+      if (program <= 3) return 'piano';
+      if (program <= 7) return 'epiano';
+      if (program <= 15) return 'celesta';
+      if (program <= 23) return 'epiano';
+      if (program === 24) return 'guitar_nylon';
+      if (program === 25) return 'guitar_steel';
+      if (program <= 31) return 'guitar_clean';
+      if (program === 32) return 'bass_acoustic';
+      if (program <= 39) return 'bass_finger';
+      if (program <= 41) return 'violin';
+      if (program <= 43) return 'cello';
+      if (program === 46) return 'harp';
+      if (program <= 55) return 'strings';
+      if (program <= 63) return 'brass';
+      if (program <= 71) return 'sax';
+      if (program <= 79) return 'flute';
+      if (program >= 104 && program <= 111) return 'koto';
+      if (program >= 80 && program <= 87) return stem === 'bass' ? 'bass_finger' : 'epiano';
+      if (program >= 88 && program <= 103) return 'strings';
+    }
+
+    if (/guzheng|koto|pipa|erhu|zheng|古筝|琵琶|二胡|民乐/i.test(name)) return 'koto';
+    if (/nylon|classical.*guitar|古典吉他|尼龙/i.test(name)) return 'guitar_nylon';
+    if (/electric.*guitar|clean.*guitar|电吉他/i.test(name)) return 'guitar_clean';
+    if (/guitar|gtr|木吉他|吉他/i.test(name)) return 'guitar_steel';
+    if (/violin|fiddle|小提琴/i.test(name)) return 'violin';
+    if (/cello|大提琴/i.test(name)) return 'cello';
+    if (/string|pad|orch|弦乐|管弦/i.test(name)) return 'strings';
+    if (/sax|萨克斯/i.test(name)) return 'sax';
+    if (/flute|piccolo|长笛|笛子/i.test(name)) return 'flute';
+    if (/harp|竖琴/i.test(name)) return 'harp';
+    if (/celesta|music.*box|bell|八音盒|钢片琴/i.test(name)) return 'celesta';
+    if (/trumpet|horn|brass|trombone|小号|铜管/i.test(name)) return 'brass';
+    if (/upright|acoustic.*bass|double.*bass|原声贝斯|倍大提琴/i.test(name)) return 'bass_acoustic';
+    if (/bass|贝斯/i.test(name)) return 'bass_finger';
+    if (/rhodes|epiano|e\.?piano|电钢/i.test(name)) return 'epiano';
+    if (/piano|grand|key|钢琴/i.test(name)) return 'piano';
+
+    if (stem === 'bass') return 'bass_finger';
+    return 'piano';
+  }
+
+  function classifyEnsembleName(stemsCfg) {
+    const activeIds = [];
+    for (const s of STEM_KEYS) {
+      if (stemsCfg[s] && stemsCfg[s].active) activeIds.push(stemsCfg[s].instrument);
+    }
+    const uniq = new Set(activeIds);
+    const hasDrums = stemsCfg.drums && stemsCfg.drums.active;
+
+    if (activeIds.length > 0 && activeIds.every((id) => id === 'piano')) {
+      return '音乐厅大三角钢琴独奏';
+    }
+    if (uniq.has('koto')) {
+      return hasDrums ? '新国风融合乐团' : '东方国风室内雅集';
+    }
+    if (uniq.has('sax') || uniq.has('drums_jazz') || uniq.has('bass_acoustic')) {
+      return '深夜爵士真乐团';
+    }
+    if ((uniq.has('violin') || uniq.has('cello') || uniq.has('strings')) && !uniq.has('guitar_steel') && !uniq.has('guitar_clean')) {
+      return hasDrums ? '流行交响弦乐团' : '维也纳室内弦乐重奏';
+    }
+    if ((uniq.has('guitar_steel') || uniq.has('guitar_nylon')) && !hasDrums) {
+      return '原声木吉他民谣组合';
+    }
+    if (uniq.has('guitar_clean') || (uniq.has('guitar_steel') && hasDrums)) {
+      return '流行摇滚真乐队';
+    }
+    if (uniq.has('flute') || uniq.has('harp') || uniq.has('celesta')) {
+      return '童话室内管弦乐团';
+    }
+    return hasDrums ? '全编制真乐器交响团' : '纯器乐室内重奏团';
+  }
+
+  /**
+   * 从解析后的 MIDI 音符与轨名中精准提炼原曲真实编制（含缺席声部休止判断）
+   */
+  function inferMidiEnsemble(timedNotes, trackNames, bpm) {
+    const counts = { lead: 0, chord: 0, bass: 0, drums: 0 };
+    const progHist = { lead: new Map(), chord: new Map(), bass: new Map(), drums: new Map() };
+    const nameHist = { lead: new Map(), chord: new Map(), bass: new Map(), drums: new Map() };
+
+    for (let i = 0; i < timedNotes.length; i++) {
+      const n = timedNotes[i];
+      const s = STEM_KEYS.includes(n.stem) ? n.stem : 'chord';
+      counts[s]++;
+      if (n.program >= 0) {
+        progHist[s].set(n.program, (progHist[s].get(n.program) || 0) + 1);
+      }
+      const tName = trackNames[n.trackIdx] || '';
+      if (tName) {
+        nameHist[s].set(tName, (nameHist[s].get(tName) || 0) + 1);
+      }
+    }
+
+    const pickDom = (map) => {
+      let bestK = null;
+      let bestV = 0;
+      for (const [k, v] of map.entries()) {
+        if (v > bestV) { bestK = k; bestV = v; }
+      }
+      return bestK;
+    };
+
+    const stems = {};
+    for (const s of STEM_KEYS) {
+      const domProg = pickDom(progHist[s]);
+      const domName = pickDom(nameHist[s]) || '';
+      const active = counts[s] > 0;
+      let instId = gmProgramToInstrumentId(domProg !== null ? domProg : -1, s, domName);
+      if (s === 'bass' && active && domProg !== null && domProg <= 7) {
+        instId = domProg <= 3 ? 'piano' : 'epiano';
+      }
+      if (s === 'bass' && active && domProg !== null && (domProg === 24 || domProg === 25)) {
+        instId = domProg === 24 ? 'guitar_nylon' : 'guitar_steel';
+      }
+      stems[s] = {
+        instrument: instId,
+        active,
+        noteCount: counts[s],
+        gmProgram: domProg !== null ? domProg : -1,
+        trackName: domName
+      };
+    }
+
+    if (stems.drums.active && (stems.lead.instrument === 'sax' || stems.bass.instrument === 'bass_acoustic' || stems.chord.instrument === 'epiano') && bpm <= 132) {
+      stems.drums.instrument = 'drums_jazz';
+    }
+
+    const label = classifyEnsembleName(stems);
+    const activeNames = STEM_KEYS
+      .filter((s) => stems[s].active)
+      .map((s) => (INSTRUMENT_CATALOG[stems[s].instrument] || {}).shortName || stems[s].instrument);
+    const restCount = STEM_KEYS.filter((s) => !stems[s].active).length;
+    const reason = restCount > 0
+      ? `识别原曲 MIDI 编制：${activeNames.join(' + ')}（其余 ${restCount} 席位本曲休止）`
+      : `识别原曲 MIDI 全编制：${activeNames.join(' + ')}`;
+
+    return { label, reason, source: 'midi', stems };
+  }
+
+  /**
+   * 基于上传音频的声学特征（BPM、鼓点密度、高音占比、持续度、低频占比）自动推演最贴合曲风的真实乐团阵容
+   */
+  function inferAudioEnsemble(metrics) {
+    const bpm = clamp(metrics.bpm || 110, 45, 220);
+    const dur = Math.max(1, metrics.duration || 10);
+    const drumRate = (metrics.drumCount || 0) / dur;
+    const leadRate = (metrics.leadCount || 0) / dur;
+    const bassRate = (metrics.bassCount || 0) / dur;
+    const avgLeadDur = metrics.avgLeadDur || 0.35;
+    const avgHighRatio = clamp(metrics.highRatio || 0.25, 0, 1);
+    const isMinor = Boolean(metrics.isMinor);
+
+    const hasDrums = drumRate >= 0.42 && (metrics.drumCount || 0) >= 6;
+    const hasBass = bassRate >= 0.22 && (metrics.bassCount || 0) >= 4;
+    const hasChord = (metrics.chordCount || 0) >= 4;
+
+    let leadInst = 'piano';
+    let chordInst = 'piano';
+    let bassInst = 'bass_finger';
+    let drumsInst = 'drums_acoustic';
+
+    if (!hasDrums) {
+      if (avgLeadDur >= 0.58 && isMinor) {
+        leadInst = 'violin';
+        chordInst = 'piano';
+        bassInst = 'cello';
+      } else if (avgLeadDur >= 0.54 && avgHighRatio > 0.30) {
+        leadInst = 'flute';
+        chordInst = 'harp';
+        bassInst = 'cello';
+      } else if (leadRate >= 1.8 && avgHighRatio > 0.28) {
+        leadInst = 'guitar_steel';
+        chordInst = 'guitar_steel';
+        bassInst = 'cello';
+      } else {
+        leadInst = 'piano';
+        chordInst = 'piano';
+        bassInst = 'piano';
+      }
+    } else if (bpm <= 96) {
+      leadInst = avgLeadDur >= 0.50 ? 'violin' : (avgHighRatio > 0.27 ? 'guitar_steel' : 'piano');
+      chordInst = leadInst === 'piano' ? 'strings' : 'piano';
+      bassInst = 'bass_finger';
+      drumsInst = 'drums_acoustic';
+    } else if (bpm <= 122 && avgHighRatio < 0.26) {
+      leadInst = avgLeadDur >= 0.44 ? 'sax' : 'epiano';
+      chordInst = 'epiano';
+      bassInst = 'bass_acoustic';
+      drumsInst = 'drums_jazz';
+    } else {
+      leadInst = avgHighRatio > 0.32 ? 'guitar_clean' : 'piano';
+      chordInst = leadInst === 'piano' ? 'guitar_steel' : 'strings';
+      bassInst = 'bass_finger';
+      drumsInst = 'drums_acoustic';
+    }
+
+    const stems = {
+      lead:  { instrument: leadInst,  active: true,      noteCount: metrics.leadCount || 0 },
+      chord: { instrument: chordInst, active: hasChord,  noteCount: metrics.chordCount || 0 },
+      bass:  { instrument: bassInst,  active: hasBass,   noteCount: metrics.bassCount || 0 },
+      drums: { instrument: drumsInst, active: hasDrums,  noteCount: metrics.drumCount || 0 }
+    };
+
+    const label = classifyEnsembleName(stems);
+    const activeNames = STEM_KEYS
+      .filter((s) => stems[s].active)
+      .map((s) => (INSTRUMENT_CATALOG[stems[s].instrument] || {}).shortName || stems[s].instrument);
+    const reason = hasDrums
+      ? `按音频声学特征（${Math.round(bpm)} BPM）自动编配：${activeNames.join(' + ')}`
+      : `检测到抒情无鼓特征，已自动派出：${activeNames.join(' + ')}（鼓组休止）`;
+
+    return { label, reason, source: 'audio', stems };
+  }
 
   function midiToNoteName(midi) {
     const m = Math.round(clamp(midi, 0, 127));
@@ -3520,14 +3944,16 @@
     const cleanHint = stripExtension(titleHint);
     const resolvedTitle = cleanHint || firstGlobalName || '本地 MIDI 乐谱';
     const trackCount = Math.max(parsedTracks, declaredTracks || 1);
+    const ensemble = inferMidiEnsemble(timedNotes, trackNames, bpm);
 
     return {
       id: `midi-${Date.now().toString(36)}-${notes.length}`,
       title: resolvedTitle,
-      subtitle: `SMF Type ${format} · ${trackCount} 轨 · ${bpm} BPM · ${notes.length} 音符`,
+      subtitle: `SMF Type ${format} · ${trackCount} 轨 · ${bpm} BPM · ${ensemble.label}`,
       bpm,
       duration,
       sections,
+      ensemble,
       notes
     };
   }
@@ -4836,10 +5262,37 @@
     const t1 = typeof performance !== 'undefined' ? performance.now() : Date.now();
     const transcribeMs = Number(Math.max(0, t1 - t0).toFixed(2));
 
+    let leadDurSum = 0;
+    let leadDurCnt = 0;
+    for (let i = 0; i < notes.length; i++) {
+      if (notes[i].stem === 'lead') {
+        leadDurSum += notes[i].duration;
+        leadDurCnt++;
+      }
+    }
+    let ensHiEnergySum = 0;
+    let ensMelEnergySum = 0;
+    for (let f = 0; f < numFrames; f++) {
+      ensHiEnergySum += hihatArr[f];
+      ensMelEnergySum += melEArr[f];
+    }
+    const highRatio = ensHiEnergySum / Math.max(1e-6, ensHiEnergySum + ensMelEnergySum);
+    const ensemble = inferAudioEnsemble({
+      bpm,
+      duration,
+      isMinor,
+      leadCount: stats.lead,
+      chordCount: stats.chord,
+      bassCount: stats.bass,
+      drumCount: stats.drums,
+      avgLeadDur: leadDurCnt > 0 ? leadDurSum / leadDurCnt : 0.35,
+      highRatio
+    });
+
     return {
       id: `transcribed-${Date.now().toString(36)}-${notes.length}`,
       title: cleanTitle,
-      subtitle: `自动锁调 ${keyLabel} · ${bpm} BPM · ${notes.length} 音符`,
+      subtitle: `自动锁调 ${keyLabel} · ${bpm} BPM · ${ensemble.label}`,
       bpm,
       duration: Number(duration.toFixed(3)),
       keyRoot,
@@ -4849,6 +5302,7 @@
       keyChroma: keyChromaNorm,
       diatonicChords,
       stats,
+      ensemble,
       transcribeMs,
       sections,
       notes
@@ -4934,14 +5388,28 @@
       this._activeLeadNodes = new Set();
       this._activeMidiVoices = new Set();
 
-      // 真实多点采样乐器与 Flow Music 自定义单音采样槽
-      // 默认让「琴」双声部（lead 主旋律 + chord 和弦阵）直接启用真实音乐厅大三角钢琴
+      // 真实多点采样乐器库（18 套真实乐器按需惰性解码）+ 曲目动态乐团编配 + Flow Music 自定义单音采样槽
       this.stemTimbre = {
-        lead: 'piano',
+        lead: 'guitar_steel',
         chord: 'piano',
-        bass: 'synth',
-        drums: 'synth'
+        bass: 'bass_finger',
+        drums: 'drums_acoustic'
       };
+      this.stemActive = {
+        lead: true,
+        chord: true,
+        bass: true,
+        drums: true
+      };
+      this.ensemble = null;
+      this._ensembleListeners = new Set();
+
+      this._instrumentBuffers = new Map(); // instId -> { kind, buffers: Map, midis: number[], source }
+      this._instrumentPromises = new Map();
+      this._instrumentStateListeners = new Set();
+      this._activeOpenHatCancel = null;
+
+      // 向后兼容旧钢琴状态字段
       this._pianoBuffers = new Map();
       this._pianoSampleMidis = [];
       this.pianoState = 'idle'; // 'idle' | 'loading' | 'ready' | 'fallback'
@@ -5081,9 +5549,7 @@
         }
       }
 
-      if (this.pianoState === 'idle') {
-        this.ensurePianoLoaded();
-      }
+      this.preloadActiveEnsemble();
 
       return this.ctx;
     }
@@ -5401,6 +5867,10 @@
       }
       this._keyChromaAccum.set(this._keyChromaBase);
 
+      if (transcribed.ensemble) {
+        this.applyEnsemble(transcribed.ensemble, { respectRest: true });
+      }
+
       this._updateMixGains(false);
 
       return {
@@ -5410,7 +5880,8 @@
         duration: this.duration,
         bpm: this.bpm,
         keyLabel: this.keyLabel,
-        noteCount: noteCnt
+        noteCount: noteCnt,
+        ensemble: this.ensemble
       };
     }
 
@@ -5469,8 +5940,26 @@
         bpm,
         duration,
         sections,
+        ensemble: scoreObj.ensemble || null,
         notes
       };
+
+      if (!normalized.ensemble) {
+        const counts = { lead: 0, chord: 0, bass: 0, drums: 0 };
+        for (let i = 0; i < notes.length; i++) counts[notes[i].stem]++;
+        const stems = {
+          lead:  { instrument: 'piano',          active: counts.lead > 0,  noteCount: counts.lead },
+          chord: { instrument: 'piano',          active: counts.chord > 0, noteCount: counts.chord },
+          bass:  { instrument: 'bass_finger',    active: counts.bass > 0,  noteCount: counts.bass },
+          drums: { instrument: 'drums_acoustic', active: counts.drums > 0, noteCount: counts.drums }
+        };
+        normalized.ensemble = {
+          label: classifyEnsembleName(stems),
+          reason: '依据曲谱四声部音符分布自动编配真实乐器',
+          source: 'score',
+          stems
+        };
+      }
 
       this._score = normalized;
       this.mode = 'midi';
@@ -5483,6 +5972,8 @@
       this._nextNoteIndex = 0;
       this._keyChromaAccum.fill(0);
       this._keyChromaBase.fill(0);
+
+      this.applyEnsemble(normalized.ensemble, { respectRest: true });
 
       this._updateMixGains(false);
       return normalized;
@@ -5868,13 +6359,14 @@
           await Promise.all(tasks);
         }
 
-        // L2 & L3: 若本地桥接包缺失或部分缺失，则尝试本地 HTTP 路径，再尝试公开 CDN 兜底
+        // L2 & L3: 若本地桥接包缺失或部分缺失，且处于联网状态，则尝试本地 HTTP 路径再尝试公开 CDN 兜底
         const missing = PIANO_SAMPLE_GRID.filter((item) => !this._pianoBuffers.has(item.midi));
-        if (missing.length > 0 && typeof fetch === 'function') {
+        const isOnline = typeof navigator === 'undefined' || navigator.onLine !== false;
+        if (missing.length > 0 && typeof fetch === 'function' && (canFetchLocalHttp || isOnline)) {
           const tryUrls = (file) => {
             const list = [];
             if (canFetchLocalHttp) list.push({ url: PIANO_LOCAL_BASE + file, label: '本地采样目录' });
-            list.push({ url: PIANO_CDN_BASE + file, label: '公开CDN真采样' });
+            if (isOnline) list.push({ url: PIANO_CDN_BASE + file, label: '公开CDN真采样' });
             return list;
           };
 
@@ -5897,12 +6389,19 @@
         if (this._pianoBuffers.size > 0) {
           this.pianoState = 'ready';
           this.pianoSource = loadedFrom || '本地真采样包';
+          this._instrumentBuffers.set('piano', {
+            kind: 'melodic',
+            buffers: this._pianoBuffers,
+            midis: this._pianoSampleMidis,
+            source: this.pianoSource
+          });
         } else {
           this.pianoState = 'fallback';
           this.pianoSource = '离线合成兜底';
           this._pianoLoadPromise = null;
         }
         this._emitPianoState();
+        this._emitInstrumentState('piano', this.pianoState, this.pianoSource);
         return {
           state: this.pianoState,
           source: this.pianoSource,
@@ -5914,33 +6413,261 @@
       return this._pianoLoadPromise;
     }
 
-    async ensurePianoReady(timeoutMs = 450) {
-      this.ensureContext();
-      if (this.pianoState === 'ready' || this._pianoBuffers.size >= 8) {
-        return true;
+    // ------------------------------------------------------------------------
+    // 18 套真实录音室采样乐器按需加载器 & 曲目动态乐团编制控制器
+    // ------------------------------------------------------------------------
+
+    _emitInstrumentState(instId, state, source) {
+      const payload = { instId, state, source, meta: INSTRUMENT_CATALOG[instId] || null };
+      for (const cb of this._instrumentStateListeners) {
+        try { cb(payload); } catch (_) {}
       }
-      const p = this.ensurePianoLoaded();
-      if (!p) return false;
+    }
+
+    onInstrumentStateChange(cb) {
+      if (typeof cb !== 'function') return () => {};
+      this._instrumentStateListeners.add(cb);
+      return () => { this._instrumentStateListeners.delete(cb); };
+    }
+
+    _emitEnsembleChange() {
+      const snapshot = this.getEnsembleState();
+      for (const cb of this._ensembleListeners) {
+        try { cb(snapshot); } catch (_) {}
+      }
+    }
+
+    onEnsembleChange(cb) {
+      if (typeof cb !== 'function') return () => {};
+      this._ensembleListeners.add(cb);
+      if (this.ensemble) {
+        try { cb(this.getEnsembleState()); } catch (_) {}
+      }
+      return () => { this._ensembleListeners.delete(cb); };
+    }
+
+    getEnsembleState() {
+      const base = this.ensemble || {
+        label: classifyEnsembleName({
+          lead:  { instrument: this.stemTimbre.lead,  active: this.stemActive.lead },
+          chord: { instrument: this.stemTimbre.chord, active: this.stemActive.chord },
+          bass:  { instrument: this.stemTimbre.bass,  active: this.stemActive.bass },
+          drums: { instrument: this.stemTimbre.drums, active: this.stemActive.drums }
+        }),
+        reason: '自定义自由乐团编制',
+        source: 'manual',
+        stems: {}
+      };
+      const stems = {};
+      for (const s of STEM_KEYS) {
+        const instId = this.stemTimbre[s];
+        const meta = INSTRUMENT_CATALOG[instId] || null;
+        const customInfo = instId === 'custom' ? this.getCustomSampleInfo(s) : null;
+        const orig = base.stems && base.stems[s] ? base.stems[s] : null;
+        stems[s] = {
+          instrument: instId,
+          shortName: customInfo ? `Flow:${customInfo.name}` : (meta ? meta.shortName : instId),
+          fullName: customInfo ? `Flow 自定义: ${customInfo.name}` : (meta ? meta.name : instId),
+          active: this.stemActive[s],
+          muted: this.stemMuted[s],
+          recommended: orig ? orig.instrument : instId,
+          noteCount: orig ? (orig.noteCount || 0) : 0
+        };
+      }
+      return {
+        label: base.label,
+        reason: base.reason,
+        source: base.source,
+        stems
+      };
+    }
+
+    applyEnsemble(ensembleObj, options = {}) {
+      if (!ensembleObj || !ensembleObj.stems) return this.getEnsembleState();
+      const respectRest = options.respectRest !== false;
+      this.ensemble = ensembleObj;
+
+      for (const s of STEM_KEYS) {
+        const cfg = ensembleObj.stems[s];
+        if (!cfg) continue;
+        const instId = INSTRUMENT_CATALOG[cfg.instrument] ? cfg.instrument : (s === 'drums' ? 'drums_acoustic' : (s === 'bass' ? 'bass_finger' : 'piano'));
+        this.stemTimbre[s] = instId;
+        const isActive = cfg.active !== false;
+        this.stemActive[s] = isActive;
+        if (respectRest) {
+          this.setStemMute(s, !isActive);
+        }
+      }
+
+      if (this.ctx) {
+        this.preloadActiveEnsemble();
+      }
+      this._emitEnsembleChange();
+      return this.getEnsembleState();
+    }
+
+    resetToTrackEnsemble() {
+      if (!this.ensemble) return this.getEnsembleState();
+      return this.applyEnsemble(this.ensemble, { respectRest: true });
+    }
+
+    _getLocalBanksRoot() {
+      if (typeof window !== 'undefined' && window.__SYMPHONY_LOCAL_BANKS__) {
+        return window.__SYMPHONY_LOCAL_BANKS__;
+      }
+      if (typeof globalThis !== 'undefined' && globalThis.__SYMPHONY_LOCAL_BANKS__) {
+        return globalThis.__SYMPHONY_LOCAL_BANKS__;
+      }
+      return null;
+    }
+
+    ensureInstrumentLoaded(instId) {
+      const meta = INSTRUMENT_CATALOG[instId];
+      if (!meta || meta.kind === 'synth') {
+        return Promise.resolve({ instId, state: 'ready', source: '内置合成器' });
+      }
+      if (instId === 'piano') {
+        return this.ensurePianoLoaded();
+      }
+      const cached = this._instrumentBuffers.get(instId);
+      if (cached && cached.buffers.size > 0) {
+        return Promise.resolve({ instId, state: 'ready', source: cached.source });
+      }
+      if (this._instrumentPromises.has(instId)) {
+        return this._instrumentPromises.get(instId);
+      }
+      if (!this.ctx) {
+        return Promise.resolve({ instId, state: 'idle', source: '等待交互' });
+      }
+
+      this._emitInstrumentState(instId, 'loading', meta.local ? '解码本地真采样…' : '云端拉取真采样…');
+
+      const promise = (async () => {
+        const buffers = new Map();
+        let sourceLabel = '';
+        const localBanks = this._getLocalBanksRoot();
+        const localBank = meta.localBankKey && localBanks ? localBanks[meta.localBankKey] : null;
+
+        // L1: 本地离线桥接包（双击 file:// 与 HTTP 均可 0 网络毫秒级解码）
+        if (localBank && localBank.samples) {
+          const entries = Object.entries(localBank.samples);
+          await Promise.all(entries.map(async ([k, b64]) => {
+            try {
+              const ab = base64ToArrayBuffer(b64);
+              const decoded = await this._decodeAudioBufferSafe(ab);
+              const key = meta.kind === 'melodic' ? Number(k) : String(k);
+              buffers.set(key, decoded);
+              if (!sourceLabel) sourceLabel = '本地真采样包';
+            } catch (_) {}
+          }));
+        }
+
+        // L2: 联网拉取开源 FluidR3_GM 云端真采样（断网跳过零报错；联网先单音探路防刷屏）
+        const isOnline = typeof navigator === 'undefined' || navigator.onLine !== false;
+        if (buffers.size === 0 && isOnline && meta.kind === 'melodic' && meta.cdnFolder && Array.isArray(meta.cdnMidis) && meta.cdnMidis.length > 0 && typeof fetch === 'function') {
+          let activeBase = null;
+          const firstMidi = meta.cdnMidis[0];
+          const firstFile = midiToFluidFile(firstMidi);
+          for (let i = 0; i < FLUID_CDN_BASES.length; i++) {
+            try {
+              const res = await fetch(FLUID_CDN_BASES[i] + meta.cdnFolder + '/' + firstFile, { mode: 'cors' });
+              if (!res.ok) continue;
+              const ab = await res.arrayBuffer();
+              const decoded = await this._decodeAudioBufferSafe(ab);
+              buffers.set(firstMidi, decoded);
+              activeBase = FLUID_CDN_BASES[i];
+              sourceLabel = '公开CDN真采样';
+              break;
+            } catch (_) {}
+          }
+          if (activeBase) {
+            await Promise.all(meta.cdnMidis.slice(1).map(async (midi) => {
+              const file = midiToFluidFile(midi);
+              try {
+                const res = await fetch(activeBase + meta.cdnFolder + '/' + file, { mode: 'cors' });
+                if (!res.ok) return;
+                const ab = await res.arrayBuffer();
+                const decoded = await this._decodeAudioBufferSafe(ab);
+                buffers.set(midi, decoded);
+              } catch (_) {}
+            }));
+          }
+        }
+
+        if (buffers.size > 0) {
+          const midis = meta.kind === 'melodic'
+            ? Array.from(buffers.keys()).sort((a, b) => a - b)
+            : [];
+          this._instrumentBuffers.set(instId, {
+            kind: meta.kind,
+            buffers,
+            midis,
+            source: sourceLabel || '本地真采样包'
+          });
+          this._emitInstrumentState(instId, 'ready', sourceLabel || '本地真采样包');
+          return { instId, state: 'ready', source: sourceLabel || '本地真采样包', count: buffers.size };
+        }
+
+        // 断网拉取云端扩展乐器失败时，自动加载同家族本地真乐器兜底，保证依然真乐器发声
+        this._instrumentPromises.delete(instId);
+        if (meta.fallbackId) {
+          await this.ensureInstrumentLoaded(meta.fallbackId);
+        }
+        this._emitInstrumentState(instId, 'fallback', '同家族本地真采样兜底');
+        return { instId, state: 'fallback', source: '同家族本地真采样兜底', count: 0 };
+      })();
+
+      this._instrumentPromises.set(instId, promise);
+      return promise;
+    }
+
+    preloadActiveEnsemble() {
+      if (!this.ctx) return Promise.resolve(false);
+      const needed = new Set();
+      for (const s of STEM_KEYS) {
+        const id = this.stemTimbre[s];
+        if (!id || id === 'synth' || id === 'custom') continue;
+        needed.add(id);
+        const meta = INSTRUMENT_CATALOG[id];
+        if (meta && !meta.local && meta.fallbackId) {
+          needed.add(meta.fallbackId);
+        }
+      }
+      return Promise.all(Array.from(needed).map((id) => this.ensureInstrumentLoaded(id)));
+    }
+
+    async ensureEnsembleReady(timeoutMs = 520) {
+      this.ensureContext();
+      const tasks = this.preloadActiveEnsemble();
       try {
         await Promise.race([
-          p,
-          new Promise((resolve) => setTimeout(resolve, Math.max(50, timeoutMs)))
+          tasks,
+          new Promise((resolve) => setTimeout(resolve, Math.max(80, timeoutMs)))
         ]);
       } catch (_) {}
-      return this._pianoBuffers.size > 0;
+      return this._instrumentBuffers.size > 0;
+    }
+
+    async ensurePianoReady(timeoutMs = 450) {
+      return this.ensureEnsembleReady(timeoutMs);
     }
 
     setStemTimbre(stem, timbreId) {
       if (!STEM_KEYS.includes(stem)) return this.stemTimbre[stem];
-      const valid = timbreId === 'piano' || timbreId === 'synth' || timbreId === 'custom';
+      const valid = timbreId === 'custom' || Boolean(INSTRUMENT_CATALOG[timbreId]);
       if (!valid) return this.stemTimbre[stem];
       if (timbreId === 'custom' && !this._customStemSamples[stem]) {
         return this.stemTimbre[stem];
       }
       this.stemTimbre[stem] = timbreId;
-      if (timbreId === 'piano' && this.ctx && this.pianoState === 'idle') {
-        this.ensurePianoLoaded();
+      if (this.ctx && timbreId !== 'synth' && timbreId !== 'custom') {
+        this.ensureInstrumentLoaded(timbreId);
+        const meta = INSTRUMENT_CATALOG[timbreId];
+        if (meta && !meta.local && meta.fallbackId) {
+          this.ensureInstrumentLoaded(meta.fallbackId);
+        }
       }
+      this._emitEnsembleChange();
       return this.stemTimbre[stem];
     }
 
@@ -5967,8 +6694,12 @@
       if (!STEM_KEYS.includes(stem)) return;
       this._customStemSamples[stem] = null;
       if (this.stemTimbre[stem] === 'custom') {
-        this.stemTimbre[stem] = (stem === 'lead' || stem === 'chord') ? 'piano' : 'synth';
+        const rec = this.ensemble && this.ensemble.stems && this.ensemble.stems[stem]
+          ? this.ensemble.stems[stem].instrument
+          : (stem === 'drums' ? 'drums_acoustic' : (stem === 'bass' ? 'bass_finger' : 'piano'));
+        this.stemTimbre[stem] = rec;
       }
+      this._emitEnsembleChange();
     }
 
     async loadCustomSampleFile(stem, file) {
@@ -6003,6 +6734,7 @@
       const processed = analyzeAndTrimCustomSample(ctx, decoded, filename);
       this._customStemSamples[stem] = processed;
       this.stemTimbre[stem] = 'custom';
+      this._emitEnsembleChange();
       return this.getCustomSampleInfo(stem);
     }
 
@@ -6011,20 +6743,44 @@
       if (!ctx) return;
       const now = ctx.currentTime + 0.015;
       if (stem === 'chord') {
-        // A 大调温暖分解试听（与《花海》原调呼应）
         const notes = [57, 61, 64, 69];
         for (let i = 0; i < notes.length; i++) {
           this._playChordNote(notes[i], 0.72, 1.15, now + i * 0.055, this._improvBus);
         }
+      } else if (stem === 'bass') {
+        this._playBassNote(45, 0.88, 0.42, now, this._improvBus);
+        this._playBassNote(52, 0.80, 0.36, now + 0.28, this._improvBus);
+        this._playBassNote(45, 0.90, 0.55, now + 0.52, this._improvBus);
+      } else if (stem === 'drums') {
+        this._playDrumNote(36, 0.90, now, this._improvBus);
+        this._playDrumNote(42, 0.56, now, this._improvBus);
+        this._playDrumNote(42, 0.48, now + 0.16, this._improvBus);
+        this._playDrumNote(38, 0.86, now + 0.32, this._improvBus);
+        this._playDrumNote(46, 0.62, now + 0.48, this._improvBus);
+        this._playDrumNote(36, 0.88, now + 0.64, this._improvBus);
+        this._playDrumNote(42, 0.60, now + 0.64, this._improvBus);
       } else {
-        this._playLeadNote(69, 0.82, 0.95, now, this._improvBus);
-        this._playLeadNote(73, 0.78, 1.05, now + 0.16, this._improvBus);
-        this._playLeadNote(76, 0.84, 1.25, now + 0.32, this._improvBus);
+        this._playLeadNote(69, 0.82, 0.85, now, this._improvBus);
+        this._playLeadNote(73, 0.78, 0.95, now + 0.16, this._improvBus);
+        this._playLeadNote(76, 0.84, 1.15, now + 0.32, this._improvBus);
       }
     }
 
-    _findNearestPianoSample(midi) {
-      const list = this._pianoSampleMidis;
+    _resolveInstrumentBank(instId) {
+      let cur = instId;
+      for (let hop = 0; hop < 3 && cur; hop++) {
+        const bank = this._instrumentBuffers.get(cur);
+        if (bank && bank.buffers.size > 0) {
+          return { bank, meta: INSTRUMENT_CATALOG[cur] || INSTRUMENT_CATALOG.piano };
+        }
+        const meta = INSTRUMENT_CATALOG[cur];
+        cur = meta ? meta.fallbackId : null;
+      }
+      return null;
+    }
+
+    _findNearestSampleInBank(bank, midi) {
+      const list = bank.midis;
       if (!list || list.length === 0) return null;
       let bestMidi = list[0];
       let bestDiff = Math.abs(midi - bestMidi);
@@ -6035,84 +6791,113 @@
           bestMidi = list[i];
         }
       }
+      const buffer = bank.buffers.get(bestMidi);
+      return buffer ? { sampleMidi: bestMidi, buffer } : null;
+    }
+
+    _findNearestPianoSample(midi) {
+      const bank = this._instrumentBuffers.get('piano');
+      if (bank) return this._findNearestSampleInBank(bank, midi);
+      const list = this._pianoSampleMidis;
+      if (!list || list.length === 0) return null;
+      let bestMidi = list[0];
+      let bestDiff = Math.abs(midi - bestMidi);
+      for (let i = 1; i < list.length; i++) {
+        const d = Math.abs(midi - list[i]);
+        if (d < bestDiff) { bestDiff = d; bestMidi = list[i]; }
+      }
       const buffer = this._pianoBuffers.get(bestMidi);
       return buffer ? { sampleMidi: bestMidi, buffer } : null;
     }
 
-    _playPianoSampleNote(midi, velocity, duration, when, dest, role) {
+    _playMelodicSampleNote(instId, role, midi, velocity, duration, when, dest) {
       if (!this.ctx || this._activeVoiceCount >= this._maxVoices) return false;
-      const match = this._findNearestPianoSample(midi);
+      const resolved = this._resolveInstrumentBank(instId);
+      if (!resolved || resolved.bank.kind !== 'melodic') return false;
+      const match = this._findNearestSampleInBank(resolved.bank, midi);
       if (!match) return false;
 
       const ctx = this.ctx;
+      const meta = resolved.meta;
       const isChord = role === 'chord';
+      const isBass = role === 'bass';
       const isAudioResynth = this.mode === 'audio';
       const dur = clamp(duration, 0.06, 4.8);
       const vel = clamp(velocity, 0.08, 1.0);
 
       const src = ctx.createBufferSource();
       src.buffer = match.buffer;
-      const rate = Math.pow(2, (midi - match.sampleMidi) / 12);
-      src.playbackRate.setValueAtTime(clamp(rate, 0.25, 4.0), when);
+      const rate = clamp(Math.pow(2, (midi - match.sampleMidi) / 12), 0.25, 4.0);
+      src.playbackRate.setValueAtTime(rate, when);
 
-      // 琴槌力度明暗滤波：轻弹温润柔和，重弹泛音璀璨通透
+      // 依乐器家族与力度动态塑形明暗滤波
       const filter = ctx.createBiquadFilter();
       filter.type = 'lowpass';
       const velBright = Math.pow(vel, 0.85);
-      const maxCut = isChord ? (isAudioResynth ? 4200 : 6200) : (isAudioResynth ? 6400 : 14500);
-      const minCut = isChord ? 1650 : 2500;
-      const cutoff = lerp(minCut, maxCut, velBright);
-      filter.frequency.setValueAtTime(cutoff, when);
-      filter.Q.value = 0.65;
+      const minCut = isBass ? (meta.brightMin || 900) : (isChord ? Math.min(2000, meta.brightMin || 1800) : (meta.brightMin || 2400));
+      const maxCut = isBass
+        ? (meta.brightMax || 3800)
+        : (isChord ? Math.min(isAudioResynth ? 4200 : 6400, meta.brightMax || 8000) : (isAudioResynth ? 6800 : (meta.brightMax || 13500)));
+      filter.frequency.setValueAtTime(lerp(minCut, maxCut, velBright), when);
+      filter.Q.value = isBass ? 0.8 : 0.65;
 
-      // 制音毡自然起音与松键延音包络（低音余韵更深沉、高音收束更干脆）
+      // 依乐器家族定制包络与音量标定（拨弦瞬间清脆、弓弦柔和起弓、低音紧实利落）
       const env = ctx.createGain();
-      const velCurve = Math.pow(vel, isChord ? 1.24 : 1.14);
-      const peakGain = isChord
-        ? clamp(velCurve * (isAudioResynth ? 0.36 : 0.46), 0.03, 0.50)
-        : clamp(velCurve * (isAudioResynth ? 0.72 : 0.86), 0.05, 0.92);
+      const baseGain = isBass ? (meta.gainBass || 0.78) : (isChord ? (meta.gainChord || 0.44) : (meta.gainLead || 0.82));
+      const resynthScale = isAudioResynth ? 0.84 : 1.0;
+      const velCurve = Math.pow(vel, isChord ? 1.24 : (isBass ? 1.08 : 1.14));
+      const peakGain = clamp(velCurve * baseGain * resynthScale, 0.03, isBass ? 0.94 : (isChord ? 0.50 : 0.92));
 
-      // 按音高自适应制音器松键余韵（保留钢琴半踏板般的自然连接感）
+      const attack = meta.attack || 0.004;
       const pitchFactor = clamp((84 - midi) / 42, 0, 1);
-      const release = isChord
-        ? lerp(0.36, 0.72, pitchFactor)
-        : lerp(0.28, 0.56, pitchFactor);
+      const relHi = meta.relHigh || 0.24;
+      const relLo = meta.relLow || 0.48;
+      const release = isBass
+        ? lerp(relHi, relLo, pitchFactor)
+        : (isChord ? lerp(relHi + 0.08, relLo + 0.14, pitchFactor) : lerp(relHi, relLo, pitchFactor));
 
-      const maxSamplePlaySec = Math.max(0.18, match.buffer.duration / Math.max(0.25, rate) - 0.03);
-      const holdEnd = Math.min(when + dur + (isChord ? 0.14 : 0.06), when + Math.max(0.08, maxSamplePlaySec - release));
+      const maxSamplePlaySec = Math.max(0.16, match.buffer.duration / rate - 0.025);
+      const padHold = isChord ? 0.12 : (isBass ? 0.02 : 0.05);
+      const holdEnd = Math.min(when + dur + padHold, when + Math.max(0.06, maxSamplePlaySec - release));
       const stopAt = Math.min(when + maxSamplePlaySec, holdEnd + release + 0.025);
 
       env.gain.setValueAtTime(0.0001, when);
-      // 2.5ms 极速线性起幅，完整保留真钢琴琴槌击弦瞬态
-      env.gain.linearRampToValueAtTime(peakGain, when + 0.0025);
-      if (holdEnd > when + 0.005) {
+      env.gain.linearRampToValueAtTime(peakGain, when + attack);
+      if (holdEnd > when + attack + 0.004) {
         env.gain.setValueAtTime(peakGain, holdEnd);
       }
-      env.gain.exponentialRampToValueAtTime(0.0001, Math.max(holdEnd + 0.04, stopAt - 0.015));
+      env.gain.exponentialRampToValueAtTime(0.0001, Math.max(holdEnd + 0.035, stopAt - 0.012));
 
-      // 自然音乐厅大三角钢琴琴键立体声声场（低音偏左、高音偏右）
       let panner = null;
-      if (typeof ctx.createStereoPanner === 'function') {
+      if (typeof ctx.createStereoPanner === 'function' && !isBass) {
         panner = ctx.createStereoPanner();
-        const panVal = clamp((midi - 60) / 36, -1, 1) * (isChord ? 0.30 : 0.38);
+        const spread = meta.panSpread || 0.28;
+        const panVal = clamp((midi - 60) / 36, -1, 1) * (isChord ? spread * 0.85 : spread);
         panner.pan.setValueAtTime(panVal, when);
+      }
+
+      // 依乐器家族精确控制厅堂混响送出量（弦乐/钢琴丰润、贝斯极克制防低频浑浊）
+      let revTap = null;
+      const revLevel = meta.reverb != null ? meta.reverb : 0.22;
+      if (this._reverbSend && revLevel > 0.02) {
+        revTap = ctx.createGain();
+        revTap.gain.value = clamp(revLevel / 0.27, 0.15, 1.35);
       }
 
       src.connect(filter);
       filter.connect(env);
-      if (panner) {
-        env.connect(panner);
-        panner.connect(dest);
-        if (this._reverbSend) panner.connect(this._reverbSend);
-      } else {
-        env.connect(dest);
-        if (this._reverbSend) env.connect(this._reverbSend);
+      const tailOut = panner || env;
+      if (panner) env.connect(panner);
+      tailOut.connect(dest);
+      if (revTap && this._reverbSend) {
+        tailOut.connect(revTap);
+        revTap.connect(this._reverbSend);
       }
 
-      // 若用户在 168×<radio> 示波琴上亲手划改了自定义波形，叠加轻盈谐波共振层以保留塑形手感
+      // 保留 168×<radio> 示波琴手划波形共振塑形互动彩蛋
       let shapeOsc = null;
       let shapeGain = null;
-      if (!isChord && this.isCustomWave && this._customPeriodicWave && this._activeVoiceCount < this._maxVoices - 8) {
+      if (role === 'lead' && this.isCustomWave && this._customPeriodicWave && this._activeVoiceCount < this._maxVoices - 8) {
         shapeOsc = ctx.createOscillator();
         shapeOsc.setPeriodicWave(this._customPeriodicWave);
         shapeOsc.frequency.setValueAtTime(midiToFreq(midi), when);
@@ -6130,8 +6915,8 @@
         : this._registerMidiVoice((now) => {
             env.gain.cancelScheduledValues(now);
             env.gain.setValueAtTime(Math.max(0.0001, env.gain.value), now);
-            env.gain.linearRampToValueAtTime(0.0001, now + 0.028);
-            const cutAt = Math.max(now + 0.032, when + 0.001);
+            env.gain.linearRampToValueAtTime(0.0001, now + 0.026);
+            const cutAt = Math.max(now + 0.030, when + 0.001);
             try { src.stop(cutAt); } catch (_) {}
             try { if (shapeOsc) shapeOsc.stop(cutAt); } catch (_) {}
           });
@@ -6143,6 +6928,7 @@
         try { filter.disconnect(); } catch (_) {}
         try { env.disconnect(); } catch (_) {}
         try { if (panner) panner.disconnect(); } catch (_) {}
+        try { if (revTap) revTap.disconnect(); } catch (_) {}
         try { if (shapeOsc) shapeOsc.disconnect(); } catch (_) {}
         try { if (shapeGain) shapeGain.disconnect(); } catch (_) {}
       };
@@ -6153,6 +6939,119 @@
         shapeOsc.start(when);
         shapeOsc.stop(stopAt);
       }
+      return true;
+    }
+
+    _playPianoSampleNote(midi, velocity, duration, when, dest, role) {
+      return this._playMelodicSampleNote('piano', role || 'lead', midi, velocity, duration, when, dest);
+    }
+
+    _playRealDrumNote(kitId, midi, velocity, when, dest) {
+      if (!this.ctx || this._activeVoiceCount >= this._maxVoices) return false;
+      const resolved = this._resolveInstrumentBank(kitId);
+      if (!resolved || resolved.bank.kind !== 'drums') return false;
+      const map = resolved.bank.buffers;
+
+      // GM 标准打击乐音高映射至 12 个真实录音室鼓件 + 立体声鼓组物理摆位
+      let piece = 'closedhat';
+      let panVal = 0;
+      let gainScale = 0.72;
+      let revScale = 0.28;
+
+      if (midi === 35 || midi === 36) {
+        piece = 'kick'; panVal = 0; gainScale = 0.96; revScale = 0.14;
+      } else if (midi === 38 || midi === 40) {
+        piece = 'snare'; panVal = -0.10; gainScale = 0.84; revScale = 0.36;
+      } else if (midi === 37) {
+        piece = 'rim'; panVal = -0.16; gainScale = 0.72; revScale = 0.30;
+      } else if (midi === 39) {
+        piece = 'clap'; panVal = 0.12; gainScale = 0.74; revScale = 0.34;
+      } else if (midi === 42 || midi === 44) {
+        piece = 'closedhat'; panVal = -0.26; gainScale = 0.56; revScale = 0.22;
+      } else if (midi === 46) {
+        piece = 'openhat'; panVal = -0.26; gainScale = 0.54; revScale = 0.32;
+      } else if (midi === 49 || midi === 52 || midi === 55 || midi === 57) {
+        piece = 'crash'; panVal = 0.30; gainScale = 0.62; revScale = 0.44;
+      } else if (midi === 51 || midi === 53 || midi === 59) {
+        piece = 'ride'; panVal = 0.28; gainScale = 0.56; revScale = 0.34;
+      } else if (midi === 41 || midi === 43) {
+        piece = 'tom1'; panVal = 0.24; gainScale = 0.80; revScale = 0.30;
+      } else if (midi === 45 || midi === 47) {
+        piece = 'tom2'; panVal = 0.06; gainScale = 0.78; revScale = 0.30;
+      } else if (midi === 48 || midi === 50) {
+        piece = 'tom3'; panVal = -0.18; gainScale = 0.78; revScale = 0.30;
+      } else if (midi === 56 || midi >= 60) {
+        piece = 'cowbell'; panVal = 0.18; gainScale = 0.52; revScale = 0.26;
+      }
+
+      const buffer = map.get(piece) || map.get('closedhat');
+      if (!buffer) return false;
+
+      // 专业鼓组物理闭镲止音（Hi-Hat Choke Group）：闭镲敲下即利落截断前一声开镲
+      if (piece === 'closedhat' && this._activeOpenHatCancel) {
+        try { this._activeOpenHatCancel(when); } catch (_) {}
+        this._activeOpenHatCancel = null;
+      }
+
+      const ctx = this.ctx;
+      const vel = clamp(velocity, 0.10, 1.0);
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      // 极微小拟真微调（±1.5% 避开连续踩镲/军鼓“机关枪感”）
+      const humanRate = (piece === 'closedhat' || piece === 'snare') ? (0.988 + Math.random() * 0.024) : 1.0;
+      src.playbackRate.setValueAtTime(humanRate, when);
+
+      const env = ctx.createGain();
+      const peak = clamp(Math.pow(vel, 1.12) * gainScale, 0.05, 1.05);
+      env.gain.setValueAtTime(peak, when);
+
+      let panner = null;
+      if (typeof ctx.createStereoPanner === 'function' && Math.abs(panVal) > 0.01) {
+        panner = ctx.createStereoPanner();
+        panner.pan.setValueAtTime(panVal, when);
+      }
+
+      let revTap = null;
+      if (this._reverbSend && revScale > 0.05) {
+        revTap = ctx.createGain();
+        revTap.gain.value = revScale;
+      }
+
+      src.connect(env);
+      const outNode = panner || env;
+      if (panner) env.connect(panner);
+      outNode.connect(dest);
+      if (revTap && this._reverbSend) {
+        outNode.connect(revTap);
+        revTap.connect(this._reverbSend);
+      }
+
+      const chokeFn = (atTime) => {
+        env.gain.cancelScheduledValues(atTime);
+        env.gain.setValueAtTime(Math.max(0.0001, env.gain.value), atTime);
+        env.gain.linearRampToValueAtTime(0.0001, atTime + 0.024);
+        try { src.stop(atTime + 0.028); } catch (_) {}
+      };
+      if (piece === 'openhat') {
+        this._activeOpenHatCancel = chokeFn;
+      }
+
+      this._activeVoiceCount++;
+      const unregister = dest === this._improvBus
+        ? null
+        : this._registerMidiVoice((now) => chokeFn(now));
+
+      src.onended = () => {
+        this._activeVoiceCount = Math.max(0, this._activeVoiceCount - 1);
+        if (this._activeOpenHatCancel === chokeFn) this._activeOpenHatCancel = null;
+        if (unregister) unregister();
+        try { src.disconnect(); } catch (_) {}
+        try { env.disconnect(); } catch (_) {}
+        try { if (panner) panner.disconnect(); } catch (_) {}
+        try { if (revTap) revTap.disconnect(); } catch (_) {}
+      };
+
+      src.start(when);
       return true;
     }
 
@@ -6562,8 +7461,8 @@
         if (timbre === 'custom' && this._customStemSamples.lead) {
           if (this._playCustomSampleNote('lead', midi, velocity, duration, when, dest)) return;
         }
-        if (timbre === 'piano' && this._pianoBuffers.size > 0) {
-          if (this._playPianoSampleNote(midi, velocity, duration, when, dest, 'lead')) return;
+        if (timbre !== 'synth' && INSTRUMENT_CATALOG[timbre] && INSTRUMENT_CATALOG[timbre].kind === 'melodic') {
+          if (this._playMelodicSampleNote(timbre, 'lead', midi, velocity, duration, when, dest)) return;
         }
       }
       const ctx = this.ctx;
@@ -6682,8 +7581,8 @@
         if (timbre === 'custom' && this._customStemSamples.chord) {
           if (this._playCustomSampleNote('chord', midi, velocity, duration, when, dest)) return;
         }
-        if (timbre === 'piano' && this._pianoBuffers.size > 0) {
-          if (this._playPianoSampleNote(midi, velocity, duration, when, dest, 'chord')) return;
+        if (timbre !== 'synth' && INSTRUMENT_CATALOG[timbre] && INSTRUMENT_CATALOG[timbre].kind === 'melodic') {
+          if (this._playMelodicSampleNote(timbre, 'chord', midi, velocity, duration, when, dest)) return;
         }
       }
       const ctx = this.ctx;
@@ -6764,8 +7663,17 @@
 
     _playBassNote(midi, velocity, duration, when, dest) {
       if (!this.ctx || this._activeVoiceCount >= this._maxVoices) return;
-      const ctx = this.ctx;
       const chip = this.mode === 'midi' ? this.mixRatio : 0.12;
+      const timbre = this.stemTimbre.bass;
+      if (chip < 0.60) {
+        if (timbre === 'custom' && this._customStemSamples.bass) {
+          if (this._playCustomSampleNote('bass', clamp(midi, 26, 62), velocity, duration, when, dest)) return;
+        }
+        if (timbre !== 'synth' && INSTRUMENT_CATALOG[timbre] && INSTRUMENT_CATALOG[timbre].kind === 'melodic') {
+          if (this._playMelodicSampleNote(timbre, 'bass', clamp(midi, 26, 64), velocity, duration, when, dest)) return;
+        }
+      }
+      const ctx = this.ctx;
       const freq = midiToFreq(clamp(midi, 26, 62));
       const dur = clamp(duration, 0.06, 3.2);
 
@@ -6832,8 +7740,18 @@
 
     _playDrumNote(midi, velocity, when, dest) {
       if (!this.ctx || this._activeVoiceCount >= this._maxVoices) return;
-      const ctx = this.ctx;
       const chip = this.mode === 'midi' ? this.mixRatio : 0.15;
+      const timbre = this.stemTimbre.drums;
+      if (chip < 0.60) {
+        if (timbre === 'custom' && this._customStemSamples.drums) {
+          const drumPitch = midi <= 37 ? 48 : (midi <= 41 ? 60 : 72);
+          if (this._playCustomSampleNote('drums', drumPitch, velocity, 0.35, when, dest)) return;
+        }
+        if (timbre !== 'synth' && INSTRUMENT_CATALOG[timbre] && INSTRUMENT_CATALOG[timbre].kind === 'drums') {
+          if (this._playRealDrumNote(timbre, midi, velocity, when, dest)) return;
+        }
+      }
+      const ctx = this.ctx;
       const vel = clamp(velocity, 0.12, 1.0);
 
       // 1) 底鼓 Kick (35, 36)
@@ -7422,6 +8340,10 @@
   SymphonyAudioEngine.detectPitchNSDF = detectPitchNSDF;
   SymphonyAudioEngine.transcribeAudioBufferToScore = transcribeAudioBufferToScore;
   SymphonyAudioEngine.analyzeAndTrimCustomSample = analyzeAndTrimCustomSample;
+  SymphonyAudioEngine.INSTRUMENT_CATALOG = INSTRUMENT_CATALOG;
+  SymphonyAudioEngine.gmProgramToInstrumentId = gmProgramToInstrumentId;
+  SymphonyAudioEngine.inferMidiEnsemble = inferMidiEnsemble;
+  SymphonyAudioEngine.inferAudioEnsemble = inferAudioEnsemble;
   SymphonyAudioEngine.PIANO_SAMPLE_GRID = PIANO_SAMPLE_GRID;
   SymphonyAudioEngine.BAND_CENTERS_24 = BAND_CENTERS_24;
 
@@ -7648,6 +8570,7 @@
         bpm,
         duration,
         sections,
+        ensemble: config.ensemble || null,
         notes: dedupedNotes,
       };
     }
@@ -7671,10 +8594,21 @@
     const b = createScoreBuilder({
       id: 'canon',
       title: '表单卡农 · 机械协奏曲',
-      subtitle: 'D 大调 · 渐进四声部合奏示范',
+      subtitle: 'D 大调 · 室内弦乐四声部合奏示范',
       tag: '古典复调',
       bpm: 112,
       totalBeats: 80, // 20 小节 × 4 拍 = 42.86 秒（5 轮经典卡农进行）
+      ensemble: {
+        label: '维也纳室内弦乐协奏团',
+        reason: '《表单卡农》专属编配：独奏小提琴 + 管弦弦乐群 + 独奏大提琴 + 录音室架子鼓',
+        source: 'score',
+        stems: {
+          lead:  { instrument: 'violin',         active: true },
+          chord: { instrument: 'strings',        active: true },
+          bass:  { instrument: 'cello',          active: true },
+          drums: { instrument: 'drums_acoustic', active: true }
+        }
+      }
     });
 
     // 帕赫贝尔卡农经典 8 和弦进行（每和弦 2 拍，平滑声部连接）
@@ -7950,6 +8884,17 @@
       bpm: 118,
       totalBeats: 96, // 24 小节 × 4 拍 = 48.81 秒
       swingAmount: 0.13, // 标志性轻快爵士 Swing 摇摆偏移
+      ensemble: {
+        label: '深夜蓝调爵士四重奏',
+        reason: '《霓虹失重》专属编配：中音萨克斯 + Rhodes 温暖电钢 + 原声爵士贝斯 + Gretsch 爵士真刷鼓',
+        source: 'score',
+        stems: {
+          lead:  { instrument: 'sax',           active: true },
+          chord: { instrument: 'epiano',        active: true },
+          bass:  { instrument: 'bass_acoustic', active: true },
+          drums: { instrument: 'drums_jazz',    active: true }
+        }
+      }
     });
 
     // 精致无根音 Bill Evans 风格七九和弦排列（极佳的声部平滑度）
@@ -8231,6 +9176,17 @@
       tag: '史诗电音',
       bpm: 128,
       totalBeats: 96, // 24 小节 × 4 拍 = 45.00 秒
+      ensemble: {
+        label: '电影交响摇滚乐团',
+        reason: '《星际折纸》专属编配：大三角钢琴星际琶音 + 管弦弦乐群 + 指弹电贝斯 + 录音室架子鼓',
+        source: 'score',
+        stems: {
+          lead:  { instrument: 'piano',          active: true },
+          chord: { instrument: 'strings',        active: true },
+          bass:  { instrument: 'bass_finger',    active: true },
+          drums: { instrument: 'drums_acoustic', active: true }
+        }
+      }
     });
 
     const EPIC_PROG = [
@@ -8545,6 +9501,17 @@
       tag: '副歌伴奏',
       bpm: 76,
       totalBeats: 66, // 2 拍标志性 Em7→A7 引入 + 16 小节完整两遍副歌（52.11s）
+      ensemble: {
+        label: '英伦抒情摇滚乐队',
+        reason: '《花海》副歌专属编配：原声钢弦木吉他 + 大三角钢琴 + 指弹电贝斯 + 真实录音室架子鼓',
+        source: 'score',
+        stems: {
+          lead:  { instrument: 'guitar_steel',   active: true },
+          chord: { instrument: 'piano',          active: true },
+          bass:  { instrument: 'bass_finger',    active: true },
+          drums: { instrument: 'drums_acoustic', active: true }
+        }
+      }
     });
 
     // 严格对照《花海》原调 A 大调权威和弦库（含原味 Dsus2 / Em7-A7 / C#7 / B7/D#）
@@ -10363,6 +11330,7 @@
     const mixVal = document.getElementById('orch-mix-val');
     const modePill = document.getElementById('orch-mode-pill');
     const trackTitle = document.getElementById('orch-track-title');
+    const ensemblePill = document.getElementById('orch-ensemble-pill');
     const progressEl = document.getElementById('orch-progress');
     const timeEl = document.getElementById('orch-time');
     const bpmEl = document.getElementById('orch-bpm');
@@ -10406,19 +11374,46 @@
       drums: document.getElementById('stem-status-drums')
     };
 
+    const stemNameEls = {
+      lead: document.getElementById('stem-name-lead'),
+      chord: document.getElementById('stem-name-chord'),
+      bass: document.getElementById('stem-name-bass'),
+      drums: document.getElementById('stem-name-drums')
+    };
+
+    const quadTitleEls = {
+      lead: document.getElementById('quad-title-lead'),
+      chord: document.getElementById('quad-title-chord'),
+      bass: document.getElementById('quad-title-bass'),
+      drums: document.getElementById('quad-title-drums')
+    };
+
+    const QUAD_CTRL_SUFFIX = {
+      lead: '168×<radio>',
+      chord: '72×<checkbox>',
+      bass: '36×<range>',
+      drums: '24×<meter>'
+    };
+
     const stemTimbreSelects = {
       lead: document.getElementById('stem-timbre-lead'),
-      chord: document.getElementById('stem-timbre-chord')
+      chord: document.getElementById('stem-timbre-chord'),
+      bass: document.getElementById('stem-timbre-bass'),
+      drums: document.getElementById('stem-timbre-drums')
     };
 
     const stemFlowInputs = {
       lead: document.getElementById('stem-flow-input-lead'),
-      chord: document.getElementById('stem-flow-input-chord')
+      chord: document.getElementById('stem-flow-input-chord'),
+      bass: document.getElementById('stem-flow-input-bass'),
+      drums: document.getElementById('stem-flow-input-drums')
     };
 
     const stemFlowBtns = {
       lead: document.getElementById('stem-flow-btn-lead'),
-      chord: document.getElementById('stem-flow-btn-chord')
+      chord: document.getElementById('stem-flow-btn-chord'),
+      bass: document.getElementById('stem-flow-btn-bass'),
+      drums: document.getElementById('stem-flow-btn-drums')
     };
 
     const pulseL0 = document.getElementById('orch-pulse-l0');
@@ -10575,11 +11570,129 @@
       mixSlider.value = String(pct);
       mixVal.textContent = `${pct}%`;
       const isAudioMode = symphonyAudio.mode === 'audio';
-      const hasPianoOn = symphonyAudio.getStemTimbre('lead') === 'piano' || symphonyAudio.getStemTimbre('chord') === 'piano';
+      const hasReal = STEMS.some((s) => symphonyAudio.getStemTimbre(s) !== 'synth');
       mixLabel.textContent = isAudioMode
-        ? (hasPianoOn ? '原曲 ↔ 真钢琴重演' : '原曲 ↔ 纯表单重演')
-        : (hasPianoOn ? '真大三角钢琴 ↔ 8-bit 机械' : '合成管弦 ↔ 8-bit 机械');
+        ? (hasReal ? '原曲 ↔ 真乐团重演' : '原曲 ↔ 纯表单重演')
+        : (hasReal ? '真实乐团 ↔ 8-bit 机械' : '合成管弦 ↔ 8-bit 机械');
       mixBox.classList.toggle('is-pure', symphonyAudio.mixRatio >= 0.85);
+    }
+
+    // 从音频引擎的 18 套真实乐器目录为 4 个声部席位动态构建全量乐器 <select>
+    function populateAllInstrumentSelects() {
+      const catalog = window.SymphonyAudioEngine.INSTRUMENT_CATALOG || {};
+      const STEM_ORDER_LIST = {
+        lead:  ['piano', 'guitar_steel', 'violin', 'epiano', 'strings', 'cello', 'guitar_nylon', 'guitar_clean', 'sax', 'flute', 'koto', 'harp', 'celesta', 'brass'],
+        chord: ['piano', 'guitar_steel', 'strings', 'epiano', 'violin', 'cello', 'guitar_nylon', 'guitar_clean', 'harp', 'koto', 'celesta', 'brass'],
+        bass:  ['bass_finger', 'cello', 'piano', 'epiano', 'guitar_steel', 'bass_acoustic'],
+        drums: ['drums_acoustic', 'drums_jazz']
+      };
+
+      for (const stem of STEMS) {
+        const sel = stemTimbreSelects[stem];
+        if (!sel) continue;
+        sel.innerHTML = '';
+        const list = STEM_ORDER_LIST[stem] || [];
+        const localIds = list.filter((id) => catalog[id] && catalog[id].local);
+        const cloudIds = list.filter((id) => catalog[id] && !catalog[id].local);
+
+        if (localIds.length > 0) {
+          const grpLocal = document.createElement('optgroup');
+          grpLocal.label = '本地离线真乐器';
+          for (const id of localIds) {
+            const opt = document.createElement('option');
+            opt.value = id;
+            opt.textContent = catalog[id].shortName;
+            grpLocal.appendChild(opt);
+          }
+          sel.appendChild(grpLocal);
+        }
+
+        if (cloudIds.length > 0) {
+          const grpCloud = document.createElement('optgroup');
+          grpCloud.label = '云端扩展真乐器';
+          for (const id of cloudIds) {
+            const opt = document.createElement('option');
+            opt.value = id;
+            opt.textContent = catalog[id].name;
+            grpCloud.appendChild(opt);
+          }
+          sel.appendChild(grpCloud);
+        }
+
+        const grpExtra = document.createElement('optgroup');
+        grpExtra.label = '对比与 Flow 自定义';
+        const optSynth = document.createElement('option');
+        optSynth.value = 'synth';
+        optSynth.textContent = '旧版合成器 (对比)';
+        grpExtra.appendChild(optSynth);
+
+        const optCustom = document.createElement('option');
+        optCustom.value = 'custom';
+        optCustom.disabled = true;
+        optCustom.textContent = 'Flow 音色 (未导入)';
+        grpExtra.appendChild(optCustom);
+        sel.appendChild(grpExtra);
+      }
+    }
+
+    // 把当前曲目识别/选中的真实乐器动态搬上合奏团舞台（更新顶栏阵容、4 闸门名、4 象限名与休止态）
+    function syncEnsembleStageUI(ensState, syncGates) {
+      const ens = ensState || symphonyAudio.getEnsembleState();
+      if (!ens || !ens.stems) return;
+
+      let customized = false;
+      for (const s of STEMS) {
+        const info = ens.stems[s];
+        if (!info) continue;
+        if (info.recommended && info.instrument !== info.recommended) {
+          customized = true;
+        }
+        const label = info.shortName || info.instrument;
+        if (stemNameEls[s]) {
+          stemNameEls[s].textContent = info.active ? label : `${label}·休`;
+        }
+        if (quadTitleEls[s]) {
+          quadTitleEls[s].textContent = info.active
+            ? `${label} · ${QUAD_CTRL_SUFFIX[s]}`
+            : `${label} (本曲休止) · ${QUAD_CTRL_SUFFIX[s]}`;
+        }
+        const sel = stemTimbreSelects[s];
+        if (sel && sel.querySelector(`option[value="${info.instrument}"]`)) {
+          sel.value = info.instrument;
+        }
+        if (syncGates) {
+          programmaticStemToggle = true;
+          const det = stemGates[s];
+          const shouldOpen = !info.muted;
+          if (det && det.open !== shouldOpen) {
+            det.open = shouldOpen;
+          }
+          if (stemStatus[s]) {
+            if (!info.active && !shouldOpen) {
+              stemStatus[s].textContent = '休止';
+              stemStatus[s].classList.add('is-rest');
+            } else {
+              stemStatus[s].textContent = shouldOpen ? 'ON' : '静音';
+              stemStatus[s].classList.remove('is-rest');
+            }
+          }
+          if (quadEls[s]) quadEls[s].classList.toggle('stem-muted', !shouldOpen);
+        }
+      }
+
+      if (syncGates) {
+        setTimeout(() => { programmaticStemToggle = false; }, 30);
+      }
+
+      if (ensemblePill) {
+        const activeList = STEMS
+          .filter((s) => ens.stems[s] && !ens.stems[s].muted)
+          .map((s) => ens.stems[s].shortName);
+        ensemblePill.textContent = customized ? `${ens.label} · 已改配` : ens.label;
+        ensemblePill.classList.toggle('is-custom', customized);
+        ensemblePill.title = `${ens.reason || ens.label}\n当前登台：${activeList.join(' + ') || '全休止'}\n点击可一键还原当前曲目的原曲识别编制`;
+      }
+      syncMixUI();
     }
 
     function syncPlayButtons() {
@@ -10634,18 +11747,20 @@
 
       if (autoPlay) {
         symphonyAudio.ensureContext();
-        const needsPiano = symphonyAudio.getStemTimbre('lead') === 'piano' || symphonyAudio.getStemTimbre('chord') === 'piano';
         const startNow = () => {
           if (currentScoreId !== score.id || sourceOrigin !== 'builtin') return;
           symphonyAudio.play();
           syncPlayButtons();
-          emitDirectorEvent({ type: 'score_change', title: score.title, force: true });
+          const ens = symphonyAudio.getEnsembleState();
+          emitDirectorEvent({
+            type: 'custom',
+            text: `《${score.title}》登台！${ens.reason}`,
+            tag: ens.label,
+            tone: 'special',
+            force: true
+          });
         };
-        if (needsPiano && symphonyAudio.pianoState !== 'ready' && symphonyAudio.pianoState !== 'fallback') {
-          symphonyAudio.ensurePianoReady(380).then(startNow);
-        } else {
-          startNow();
-        }
+        symphonyAudio.ensureEnsembleReady(480).then(startNow);
       }
       syncPlayButtons();
     }
@@ -10676,22 +11791,26 @@
         sourceOrigin = info.mode === 'audio' ? 'audio' : 'midi';
         symphonyAudio.setMixRatio(0);
         syncTrackHeader();
+        syncEnsembleStageUI(symphonyAudio.getEnsembleState(), true);
+        await symphonyAudio.ensureEnsembleReady(580);
         symphonyAudio.play();
         syncPlayButtons();
 
+        const ens = symphonyAudio.getEnsembleState();
         if (info.mode === 'audio' && info.keyLabel) {
           emitDirectorEvent({
             type: 'custom',
-            text: `离线扒谱锁调完成【${info.keyLabel} · ${Math.round(info.bpm || 120)} BPM · ${info.noteCount || 0} 音符】— 拉推子或按 M 切真实大三角钢琴重演！`,
-            tag: '锁调成功',
+            text: `已识别并组建【${ens.label}】(${info.keyLabel} · ${Math.round(info.bpm || 120)} BPM) — ${ens.reason}；拉推子或按 M 切真实乐团重演！`,
+            tag: ens.label,
             tone: 'peak',
             force: true
           });
-        } else if (!fromDrop) {
+        } else {
           emitDirectorEvent({
-            type: 'upload',
-            fileName: file.name,
-            isMidi: info.mode === 'midi',
+            type: 'custom',
+            text: `《${symphonyAudio.title}》原曲编制已搬上台【${ens.label}】— ${ens.reason}`,
+            tag: ens.label,
+            tone: 'special',
             force: true
           });
         }
@@ -10940,25 +12059,53 @@
       progressEl.addEventListener('pointercancel', finishSeek);
 
       // -----------------------------------------------------------------
-      // 琴音色切换 <select>（真三角钢琴 ↔ 旧合成器 A/B 实时对比）& Flow 自定义炼音槽
+      // 动态乐团编配 & 全 4 声部 18 种真实乐器自由切换 + Flow 炼音槽
       // -----------------------------------------------------------------
-      let announcedPianoReady = false;
-      symphonyAudio.onPianoStateChange((st) => {
-        if (st.state === 'ready' && !announcedPianoReady) {
-          announcedPianoReady = true;
+      populateAllInstrumentSelects();
+
+      symphonyAudio.onEnsembleChange((ensState) => {
+        syncEnsembleStageUI(ensState, true);
+      });
+
+      symphonyAudio.onInstrumentStateChange((ev) => {
+        if (!ev || !ev.meta) return;
+        if (ev.state === 'loading' && !ev.meta.local) {
           emitDirectorEvent({
             type: 'custom',
-            text: `音乐厅大三角钢琴（Salamander C5）${st.loaded}/${st.total} 点真实采样已就绪（${st.source}），可在左侧随时切换旧合成器 A/B 对比！`,
-            tag: '真钢琴就绪',
+            text: `正在从公开开源音色库拉取【${ev.meta.shortName}】真实采样（加载期间由同家族本地真乐器无缝顶上）…`,
+            tag: '拉取云端乐器',
+            tone: 'info',
+            force: true
+          });
+        } else if (ev.state === 'ready' && !ev.meta.local) {
+          emitDirectorEvent({
+            type: 'custom',
+            text: `云端真实采样【${ev.meta.shortName}】已加载完毕并正式登台！`,
+            tag: '真乐器就绪',
             tone: 'special',
             force: true
           });
         }
       });
 
-      const PIANO_STEMS = ['lead', 'chord'];
-      const STEM_CN = { lead: '主旋律琴', chord: '和弦伴奏琴' };
-      for (const stem of PIANO_STEMS) {
+      if (ensemblePill) {
+        ensemblePill.addEventListener('click', () => {
+          symphonyAudio.ensureContext();
+          const ens = symphonyAudio.resetToTrackEnsemble();
+          syncEnsembleStageUI(ens, true);
+          symphonyAudio.ensureEnsembleReady(420);
+          emitDirectorEvent({
+            type: 'custom',
+            text: `已按当前曲目一键复原原曲真实编制【${ens.label}】— ${ens.reason}`,
+            tag: '复原原曲编制',
+            tone: 'special',
+            force: true
+          });
+        });
+      }
+
+      const STEM_CN = { lead: '主旋律席', chord: '和弦伴奏席', bass: '低音声部席', drums: '打击乐席' };
+      for (const stem of STEMS) {
         const sel = stemTimbreSelects[stem];
         const fInput = stemFlowInputs[stem];
         const fBtn = stemFlowBtns[stem];
@@ -10970,25 +12117,31 @@
             symphonyAudio.setMasterVolume(state.orchVol / 100);
             const chosen = sel.value;
             symphonyAudio.setStemTimbre(stem, chosen);
-            syncMixUI();
 
-            const chosenLabel = chosen === 'piano'
-              ? '音乐厅大三角钢琴（实录真采样）'
-              : (chosen === 'custom'
-                  ? `Flow 自定义音色（${(symphonyAudio.getCustomSampleInfo(stem) || {}).name || '已导入'}）`
-                  : '旧版原生波形合成器（对照模式）');
+            // 若用户主动给原本休止的声部换了乐器，自动打开闸门请该乐手登台
+            if (stemGates[stem] && !stemGates[stem].open) {
+              symphonyAudio.stemActive[stem] = true;
+              symphonyAudio.setStemMute(stem, false);
+            }
+            syncEnsembleStageUI(symphonyAudio.getEnsembleState(), true);
+
+            const catalog = window.SymphonyAudioEngine.INSTRUMENT_CATALOG || {};
+            const meta = catalog[chosen];
+            const chosenLabel = chosen === 'custom'
+              ? `Flow 自定义音色（${(symphonyAudio.getCustomSampleInfo(stem) || {}).name || '已导入'}）`
+              : (meta ? meta.name : chosen);
 
             emitDirectorEvent({
               type: 'custom',
               text: `${STEM_CN[stem]}已热切换为【${chosenLabel}】！`,
-              tag: chosen === 'piano' ? '真钢琴' : (chosen === 'custom' ? 'Flow 音色' : '旧合成对比'),
+              tag: chosen === 'synth' ? '旧合成对比' : (chosen === 'custom' ? 'Flow 音色' : (meta ? meta.shortName : '真乐器')),
               tone: chosen === 'synth' ? 'info' : 'special',
               force: true
             });
 
             if (!symphonyAudio.playing) {
-              if (chosen === 'piano' && symphonyAudio.pianoState !== 'ready' && symphonyAudio.pianoState !== 'fallback') {
-                symphonyAudio.ensurePianoReady(380).then(() => symphonyAudio.previewStemTimbre(stem));
+              if (chosen !== 'synth' && chosen !== 'custom') {
+                symphonyAudio.ensureEnsembleReady(480).then(() => symphonyAudio.previewStemTimbre(stem));
               } else {
                 symphonyAudio.previewStemTimbre(stem);
               }
@@ -11019,7 +12172,7 @@
                 const customOpt = sel.querySelector('option[value="custom"]');
                 if (customOpt) {
                   customOpt.disabled = false;
-                  const shortName = info.name.length > 9 ? info.name.slice(0, 9) + '…' : info.name;
+                  const shortName = info.name.length > 8 ? info.name.slice(0, 8) + '…' : info.name;
                   customOpt.textContent = `Flow: ${shortName} (${info.noteName})`;
                 }
                 sel.value = 'custom';
@@ -11028,7 +12181,11 @@
                 fBtn.classList.add('has-custom');
                 fBtn.title = `已加载 ${info.name}（基频 ${info.noteName} ${info.detectedHz}Hz，校音 ${info.detuneCents >= 0 ? '+' : ''}${info.detuneCents}c，切除前导静音 ${info.trimmedMs}ms）`;
               }
-              syncMixUI();
+              if (stemGates[stem] && !stemGates[stem].open) {
+                symphonyAudio.stemActive[stem] = true;
+                symphonyAudio.setStemMute(stem, false);
+              }
+              syncEnsembleStageUI(symphonyAudio.getEnsembleState(), true);
 
               const pitchNote = info.pitchDetected
                 ? `测得 ${info.noteName} (${info.detectedHz}Hz) · 校音 ${info.detuneCents >= 0 ? '-' : '+'}${Math.abs(info.detuneCents)}c`
@@ -11062,21 +12219,23 @@
       for (const stem of STEMS) {
         const det = stemGates[stem];
         det.addEventListener('toggle', () => {
+          if (programmaticStemToggle) return;
           const isOpen = det.open;
           const muted = !isOpen;
           symphonyAudio.setStemMute(stem, muted);
-          if (stemStatus[stem]) stemStatus[stem].textContent = isOpen ? 'ON' : '静音';
+          if (stemStatus[stem]) {
+            stemStatus[stem].classList.remove('is-rest');
+            stemStatus[stem].textContent = isOpen ? 'ON' : '静音';
+          }
           if (quadEls[stem]) quadEls[stem].classList.toggle('stem-muted', muted);
           state.domOpsThisSec++;
 
-          if (!programmaticStemToggle) {
-            symphonyAudio.ensureContext();
-            emitDirectorEvent({
-              type: muted ? 'stem_mute' : 'stem_unmute',
-              stem,
-              force: true
-            });
-          }
+          symphonyAudio.ensureContext();
+          emitDirectorEvent({
+            type: muted ? 'stem_mute' : 'stem_unmute',
+            stem,
+            force: true
+          });
         });
       }
 
@@ -11334,17 +12493,30 @@
         return false;
       }
 
-      const needsPiano = symphonyAudio.getStemTimbre('lead') === 'piano' || symphonyAudio.getStemTimbre('chord') === 'piano';
       const doStart = () => {
         if (symphonyAudio.playing) return;
         const ok = symphonyAudio.play();
         syncPlayButtons();
-        if (ok) emitDirectorEvent({ type: 'play', force: true });
+        if (ok) {
+          const ens = symphonyAudio.getEnsembleState();
+          emitDirectorEvent({
+            type: 'custom',
+            text: `【${ens.label}】全员登台开演！${ens.reason}`,
+            tag: ens.label,
+            tone: 'special',
+            force: true
+          });
+        }
       };
 
-      if (needsPiano && symphonyAudio.pianoState !== 'ready' && symphonyAudio.pianoState !== 'fallback') {
-        btnPlay.textContent = '载入真钢琴…';
-        symphonyAudio.ensurePianoReady(380).then(doStart);
+      const needsReal = STEMS.some((s) => {
+        const id = symphonyAudio.getStemTimbre(s);
+        return id && id !== 'synth' && id !== 'custom';
+      });
+
+      if (needsReal) {
+        btnPlay.textContent = '载入真乐器…';
+        symphonyAudio.ensureEnsembleReady(520).then(doStart);
         return true;
       }
 

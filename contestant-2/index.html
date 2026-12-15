@@ -121,6 +121,8 @@
     display: flex;
     align-items: center;
     gap: 5px;
+    flex: 1 1 auto;
+    min-width: 0;
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
@@ -162,6 +164,47 @@
     border-color: #ffaaa0;
     color: #fff8f5;
     box-shadow: 0 0 16px var(--ruby-glow);
+  }
+
+  .disc-pill.shiyue-pill {
+    display: none;
+    border-color: rgba(114, 168, 255, 0.42);
+    color: #c8defc;
+  }
+
+  .disc-pill.shiyue-pill.visible,
+  body.embed-shiyue .disc-pill.shiyue-pill {
+    display: inline-flex;
+    order: -1;
+  }
+
+  .disc-pill.shiyue-pill.active {
+    background: linear-gradient(180deg, #4b8bff 0%, #2457c5 100%);
+    border-color: #b4d2ff;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(59, 130, 246, 0.45);
+  }
+
+  .shiyue-only { display: none; }
+  body.embed-shiyue .shiyue-only { display: inline-flex; align-items: center; gap: 4px; }
+  body.embed-shiyue .brand,
+  body.embed-shiyue #btnMute { display: none; }
+  body.embed-shiyue #app { padding: 8px 10px 8px; }
+  body.embed-shiyue .topbar { padding: 6px 10px; gap: 8px; }
+  body.embed-shiyue .disc-pill { padding: 4px 8px; font-size: 11.5px; }
+  body.embed-shiyue .seg-btn { padding: 4px 7px; font-size: 11px; }
+  body.embed-shiyue .action-btn { padding: 4px 8px; font-size: 11.5px; }
+
+  .action-btn.shiyue-accent {
+    border-color: rgba(114, 168, 255, 0.55);
+    color: #dbeafe;
+    background: linear-gradient(180deg, #21375f 0%, #152442 100%);
+  }
+
+  .action-btn.shiyue-accent:hover {
+    border-color: #93c5fd;
+    color: #ffffff;
+    background: linear-gradient(180deg, #29467a 0%, #1b3057 100%);
   }
 
   .top-actions {
@@ -688,13 +731,15 @@
     font-size: 10px;
     color: var(--ivory-dim);
     margin-bottom: 2px;
+    white-space: nowrap;
   }
 
   .tele-val {
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--ivory);
     font-weight: 600;
+    white-space: nowrap;
   }
 
   .tele-val.warn { color: var(--amber); }
@@ -702,14 +747,14 @@
   .tele-val.ok { color: var(--eye-green); }
 
   .scope-note {
-    margin-top: 6px;
+    margin-top: 4px;
     grid-column: 1 / -1;
-    font-size: 11px;
-    line-height: 1.45;
+    font-size: 10.5px;
+    line-height: 1.4;
     color: var(--ivory-dim);
     background: rgba(201, 154, 73, 0.06);
     border-left: 2px solid var(--brass);
-    padding: 5px 8px;
+    padding: 4px 7px;
     border-radius: 0 4px 4px 0;
   }
 
@@ -743,12 +788,13 @@
   }
 
   .tab-btn {
-    padding: 4px 10px;
+    padding: 4px 9px;
     border-radius: 5px;
     border: 1px solid transparent;
     background: transparent;
     color: var(--ivory-dim);
-    font-size: 12px;
+    font-size: 11.5px;
+    white-space: nowrap;
     cursor: pointer;
     transition: all 0.16s ease;
   }
@@ -975,10 +1021,39 @@
   }
 
   @media (max-width: 1220px) {
-    .workspace { grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.9fr); }
-    .scope-body { grid-template-columns: 164px minmax(0, 1fr); }
-    .eyepiece-shell { width: 164px; height: 164px; }
+    .workspace { grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.92fr); }
+    .scope-body { grid-template-columns: 156px minmax(0, 1fr); }
+    .eyepiece-shell { width: 156px; height: 156px; }
     .brand-sub { display: none; }
+  }
+
+  @media (max-width: 1020px) {
+    .deck-dock { flex-wrap: wrap; gap: 6px; padding: 7px 10px; }
+    .mech-controls { gap: 5px; }
+    .tools-rack { gap: 4px; flex-wrap: wrap; }
+    .mech-btn, .tool-btn { padding: 4px 7px; font-size: 10.5px; }
+    .rpm-btn { padding: 4px 6px; font-size: 10px; }
+    .topbar { gap: 6px; padding: 5px 8px; }
+    .top-actions { gap: 5px; }
+    .disc-pill { padding: 3px 7px; font-size: 10.5px; }
+    .seg-btn { padding: 3px 6px; font-size: 10.5px; }
+    .action-btn { padding: 3px 7px; font-size: 10.5px; }
+  }
+
+  @media (max-width: 920px) {
+    .workspace { grid-template-columns: minmax(0, 1fr) minmax(295px, 0.95fr); gap: 8px; }
+    .scope-card { padding: 8px 9px; }
+    .scope-body { grid-template-columns: 124px minmax(0, 1fr); gap: 8px; }
+    .eyepiece-shell { width: 124px; height: 124px; }
+    .telemetry-grid { gap: 4px; }
+    .tele-box { padding: 4px 6px; }
+    .tele-val { font-size: 11.5px; }
+    .lab-card { padding: 8px 9px; }
+    .archive-card { padding: 7px 8px; }
+    .archive-name { font-size: 12.5px; }
+    .archive-desc, .archive-clue { font-size: 10.5px; line-height: 1.4; }
+    .exp-btn { padding: 6px 7px; font-size: 11px; }
+    .exp-btn small { font-size: 9.5px; }
   }
 
   @media (max-height: 760px) {
@@ -1003,18 +1078,20 @@
     </div>
 
     <div class="disc-selector" id="discSelector">
-      <button class="disc-pill active" data-disc="0">I · 月光八音盒</button>
-      <button class="disc-pill" data-disc="1">II · 1927 秘档盘</button>
-      <button class="disc-pill" data-disc="2">III · 芝加哥爵士</button>
-      <button class="disc-pill" data-disc="3">IV · 微声标本</button>
-      <button class="disc-pill blank-pill" data-disc="4">✦ 空白直刻蜡盘</button>
+      <button class="disc-pill active" data-disc="0" title="I · 月光八音盒与雨夜钟楼">I · 月光</button>
+      <button class="disc-pill" data-disc="1" title="II · 1927 逆时针秘档盘">II · 秘档</button>
+      <button class="disc-pill" data-disc="2" title="III · 芝加哥机械爵士三重奏">III · 爵士</button>
+      <button class="disc-pill" data-disc="3" title="IV · 自然微声物理标本">IV · 微声</button>
+      <button class="disc-pill blank-pill" data-disc="4" title="✦ 空白直刻蜡盘">✦ 空白盘</button>
+      <button class="disc-pill shiyue-pill" data-disc="5" id="discPillShiyue" title="由《视乐》18 套真实乐器交响厅压制的实体物理黑胶母盘">✦ 视乐母盘</button>
     </div>
 
     <div class="top-actions">
+      <button class="action-btn shiyue-only shiyue-accent" id="btnShiyueRepress" title="重新离线压制当前《视乐》交响厅曲目与实时乐器配置">✦ 压入视乐</button>
       <div class="seg-group" id="pickupGroup" title="切换物理拾音原理">
-        <button class="seg-btn" data-pickup="horn">1924 机械号角</button>
-        <button class="seg-btn active" data-pickup="hifi">1972 动磁唱头</button>
-        <button class="seg-btn" data-pickup="laser">1989 激光干涉</button>
+        <button class="seg-btn" data-pickup="horn" title="1924 机械号角：云母振膜暖中频">1924 号角</button>
+        <button class="seg-btn active" data-pickup="hifi" title="1972 动磁唱头：宽频直读">1972 动磁</button>
+        <button class="seg-btn" data-pickup="laser" title="1989 激光干涉：无接触跨越划痕跳针">1989 激光</button>
       </div>
       <button class="action-btn" id="btnExportWav" title="将当前物理沟槽与划痕实时导出为真实 WAV 音频">↓ 导出 WAV</button>
       <button class="action-btn" id="btnMute" title="静音或恢复声音">🔊 声学开启</button>
@@ -1060,7 +1137,7 @@
         <!-- 3 秒直觉引导浮标 -->
         <div class="onboarding-pill" id="onboardingPill">
           <span class="onboarding-cta">点击落针发声</span>
-          <span>按住黑胶可搓盘倒放 · 切换底部工具可划伤、火烤或亲手凿刻沟槽</span>
+          <span>按住黑胶搓盘 · 切底栏工具可划痕、烤弯或直刻</span>
         </div>
       </div>
 
@@ -1098,8 +1175,8 @@
       <!-- 40× 显微目镜 -->
       <section class="scope-card">
         <div class="card-head">
-          <div class="card-title">40× 暗场微槽光学目镜</div>
-          <span class="card-tag" id="scopeModeTag">暗场侧射光学</span>
+          <div class="card-title">40× 微槽目镜</div>
+          <span class="card-tag" id="scopeModeTag">暗场光学</span>
         </div>
         <div class="scope-body">
           <div class="eyepiece-shell" id="scopeShell" title="实时显微视野：开启「手绘微雕」后可在此直接画波形凿入沟槽">
@@ -1111,30 +1188,30 @@
 
           <div class="telemetry-grid">
             <div class="tele-box">
-              <div class="tele-lbl">针尖横向摆幅</div>
+              <div class="tele-lbl">横向摆幅</div>
               <div class="tele-val" id="teleDisp">0.0 μm</div>
             </div>
             <div class="tele-box">
-              <div class="tele-lbl">盘面热翘曲</div>
+              <div class="tele-lbl">盘面翘曲</div>
               <div class="tele-val" id="teleWarp">0.00 mm</div>
             </div>
             <div class="tele-box">
-              <div class="tele-lbl">物理划痕数</div>
+              <div class="tele-lbl">划痕数</div>
               <div class="tele-val" id="teleScratch">0 道</div>
             </div>
             <div class="tele-box">
               <div class="tele-lbl">针尖积灰</div>
-              <div class="tele-val ok" id="teleLint">洁净 0%</div>
+              <div class="tele-val ok" id="teleLint">0%</div>
             </div>
-            <div class="tele-box" style="grid-column: 1 / -1; padding: 4px 8px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
-                <span class="tele-lbl" style="margin:0;">激光测高 · 盘面侧视剖面</span>
-                <span style="font-family:var(--font-mono);font-size:9.5px;color:var(--ivory-dim);" id="teleProfileTag">平整水平</span>
+            <div class="tele-box" style="grid-column: 1 / -1; padding: 4px 7px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;gap:6px;">
+                <span class="tele-lbl" style="margin:0;">激光测高</span>
+                <span style="font-family:var(--font-mono);font-size:9.5px;color:var(--ivory-dim);white-space:nowrap;" id="teleProfileTag">平整</span>
               </div>
-              <canvas id="profileCanvas" width="220" height="24" style="display:block;width:100%;height:24px;"></canvas>
+              <canvas id="profileCanvas" width="220" height="22" style="display:block;width:100%;height:22px;"></canvas>
             </div>
             <div class="scope-note" id="scopeNote" style="margin-top:0;">
-              所见即所听：声音未存于音频文件，而是实时从中央立体微槽的几何位移微分读出。
+              1972 动磁 · 实时微槽几何直读
             </div>
           </div>
         </div>
@@ -1144,8 +1221,8 @@
       <section class="lab-card">
         <div class="lab-tabs">
           <div class="tab-pills">
-            <button class="tab-btn active" data-tab="archive" id="tabBtnArchive">母盘档案与物理实验</button>
-            <button class="tab-btn rec-tab" data-tab="lathe" id="tabBtnLathe">✦ 红宝石直刻工坊</button>
+            <button class="tab-btn active" data-tab="archive" id="tabBtnArchive">母盘与实验</button>
+            <button class="tab-btn rec-tab" data-tab="lathe" id="tabBtnLathe">✦ 直刻工坊</button>
           </div>
           <button class="action-btn" id="btnRestoreDisc" style="padding:3px 8px;font-size:10.5px;" title="压制一张无划痕、无翘曲的新碟">重置碟面</button>
         </div>
@@ -1153,31 +1230,31 @@
         <!-- 面板 1：母盘档案与快捷实验 -->
         <div class="lab-pane active" id="paneArchive">
           <div class="archive-card">
-            <div class="archive-name" id="archiveName">I · 月光八音盒与雨夜钟楼（1924）</div>
+            <div class="archive-name" id="archiveName">I · 月光八音盒（1924）</div>
             <div class="archive-desc" id="archiveDesc">
-              全流程纯数学钢齿模态合成，直接压制为 18 圈连续螺旋物理沟槽。可随时用手按住黑胶搓盘减速，或用刻刀与火焰改变声音的物理形态。
+              纯数学钢齿模态合成，实时压入 18 圈螺旋物理沟槽。
             </div>
             <div class="archive-clue" id="archiveClue">
-              ✦ 物理观察：强音处沟槽振幅宽、盘面反光更亮；试着切到「🔪 划痕」斜划一刀，观察显微镜里唱针撞击峡谷的瞬间。
+              ✦ 按住碟面搓盘，或切「🔪 划痕」看目镜针尖撞击爆豆。
             </div>
           </div>
 
           <div class="quick-exp-grid">
             <button class="exp-btn" id="expJumpLathe">
-              <span>✦ 装空白盘 · 亲手凿刻声纹</span>
-              <small>弹琴 / 画线 / 把汉字形状刻进黑胶</small>
+              <span>✦ 空白直刻</span>
+              <small>弹琴 · 刻字 · 手绘声波</small>
             </button>
             <button class="exp-btn" id="expSecretDisc">
-              <span>↺ 解密 1927 逆时针秘档</span>
-              <small>装入秘档盘并倒转，唤醒隐藏旋律</small>
+              <span>↺ 逆转秘档</span>
+              <small>倒放唤醒 1927 隐藏旋律</small>
             </button>
             <button class="exp-btn" id="expDemoScratch">
-              <span>⚡ 一键刻出经典卡槽跳针</span>
-              <small>体验真跳针循环，再切激光唱头跨越</small>
+              <span>⚡ 制造跳针</span>
+              <small>卡槽循环，切激光跨越</small>
             </button>
             <button class="exp-btn" id="expDemoWarp">
-              <span>🔥 模拟烈日晒弯老唱片</span>
-              <small>盘面物理波浪翘曲，产生真实音高抖晃</small>
+              <span>🔥 高温烤弯</span>
+              <small>物理翘曲与音高抖晃</small>
             </button>
           </div>
         </div>
@@ -1186,19 +1263,19 @@
         <div class="lab-pane" id="paneLathe">
           <div class="lathe-bar">
             <div style="display:flex;flex-direction:column;gap:2px;">
-              <strong style="font-size:12px;color:#ffd0ca;">红宝石物理直刻头</strong>
-              <span style="font-size:10.5px;color:var(--ivory-dim);" id="latheHint">下刀后，弹琴/画波/文字均实时刻入当前螺旋沟槽</span>
+              <strong style="font-size:12px;color:#ffd0ca;">红宝石直刻头</strong>
+              <span style="font-size:10.5px;color:var(--ivory-dim);" id="latheHint">下刀后，弹琴 / 刻字 / 手绘实时刻入沟槽</span>
             </div>
             <button class="lathe-cut-btn" id="btnCutToggle">● 下刀刻录</button>
           </div>
 
           <div class="synth-voice-row">
-            <span style="font-size:11px;color:var(--ivory-dim);">刻录声源（键盘 A-K 可弹）：</span>
+            <span style="font-size:11px;color:var(--ivory-dim);">声源 (A-K)：</span>
             <div class="seg-group" id="voiceGroup">
               <button class="seg-btn active" data-voice="celesta">钢片琴</button>
-              <button class="seg-btn" data-voice="guzheng">拨弦古筝</button>
-              <button class="seg-btn" data-voice="tube">暖电子管</button>
-              <button class="seg-btn" data-voice="bell">古铜钟</button>
+              <button class="seg-btn" data-voice="guzheng">古筝</button>
+              <button class="seg-btn" data-voice="tube">电子管</button>
+              <button class="seg-btn" data-voice="bell">铜钟</button>
             </div>
           </div>
 
@@ -1214,16 +1291,16 @@
           </div>
 
           <div class="glyph-box">
-            <input type="text" class="glyph-input" id="glyphInput" maxlength="8" value="声纹梦境" placeholder="输入汉字或名字刻进沟槽…" />
-            <button class="mech-btn on" id="btnEngraveGlyph" style="flex-shrink:0;">把文字形状刻进黑胶</button>
+            <input type="text" class="glyph-input" id="glyphInput" maxlength="8" value="声纹梦境" placeholder="输入汉字刻进沟槽…" />
+            <button class="mech-btn on" id="btnEngraveGlyph" style="flex-shrink:0;">刻进黑胶</button>
           </div>
 
           <div class="small-row">
             <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
               <input type="checkbox" id="chkMicroDraw" style="accent-color:#dc3a2c;" />
-              <span>开启「目镜手绘微雕」（直接在上方显微镜画线成声）</span>
+              <span>开启目镜手绘微雕</span>
             </label>
-            <button class="action-btn" id="btnMicOpt" style="padding:3px 7px;font-size:10px;">🎙 可选麦录</button>
+            <button class="action-btn" id="btnMicOpt" style="padding:3px 7px;font-size:10px;">🎙 麦录</button>
           </div>
         </div>
       </section>
@@ -1280,60 +1357,82 @@
   const DISC_CATALOG = [
     {
       id: 0,
-      short: 'I · 月光八音盒',
-      name: 'I · 月光八音盒与雨夜钟楼（1924）',
+      short: 'I · 月光',
+      name: 'I · 月光八音盒（1924）',
       labelMain: 'CLAIR DE BOÎTE',
       labelSub: '1924 · 钢齿八音盒与雨夜钟楼',
       labelColor: '#8d2b24',
       labelAccent: '#e6c071',
-      desc: '零外部音频文件，纯数学悬臂金属模态与绒锤钢片琴实时压制的 18 圈螺旋物理沟槽。强弱音段落肉眼可见于黑胶环带反光。',
-      clue: '✦ 试玩建议：按住盘面直接搓盘减速，或用「🔪 划痕」斜劈沟槽，看 40× 显微镜中金刚石针尖弹跳与爆豆精准同步。'
+      desc: '纯数学钢齿模态合成，实时压入 18 圈螺旋物理沟槽。',
+      clue: '✦ 按住碟面搓盘，或切「🔪 划痕」看目镜针尖撞击爆豆。'
     },
     {
       id: 1,
-      short: 'II · 1927 秘档盘',
-      name: 'II · 逆时针的密码（1927 密文母盘）',
+      short: 'II · 秘档',
+      name: 'II · 逆时针密码（1927 秘档）',
       labelMain: 'ARCHIVE No.1927',
       labelSub: '绝密声纹 · 逆向压制母盘',
       labelColor: '#1f4438',
       labelAccent: '#d9be7a',
-      desc: '一份来源不明的 1927 年实验蜡盘。顺时针播放时似乎只剩怪异的吸气般反转杂响与古钟滴答，仿佛一段加密的声学密文。',
-      clue: '✦ 隐藏线索：点击底部「倒转」开关，或直接用手逆时针回搓黑胶，原本倒刻在沟槽里的宏伟管风琴咏叹调将瞬间苏醒！'
+      desc: '顺时针播放为反转密文杂响的 1927 实验蜡盘。',
+      clue: '✦ 点击「倒转」或逆时针回搓，隐藏管风琴咏叹调即刻苏醒。'
     },
     {
       id: 2,
-      short: 'III · 芝加哥爵士',
-      name: 'III · 黄铜机械爵士三重奏（1958）',
+      short: 'III · 爵士',
+      name: 'III · 芝加哥爵士三重奏（1958）',
       labelMain: 'BLUE BRASS TRIO',
       labelSub: '1958 · 拨弦低音与刷鼓热录音',
       labelColor: '#253959',
       labelAccent: '#ecc674',
-      desc: 'Karplus-Strong 物理拨弦行走贝斯、摇摆铜刷节奏与温暖爵士九和弦。最适合体验物理搓盘（Scratch）与 45/78 RPM 变速！',
-      clue: '✦ 试玩建议：切换 45 RPM 或按住碟面跟着节拍前后猛搓，再试着用「🔥 烤弯」让爵士乐融化成迷幻复古磁带感。'
+      desc: '物理拨弦行走贝斯、铜刷鼓与温暖爵士九和弦。',
+      clue: '✦ 切 45 RPM 搓盘，或用「🔥 烤弯」调出迷幻复古抖晃。'
     },
     {
       id: 3,
-      short: 'IV · 微声标本',
-      name: 'IV · 自然微声物理标本（风铃·雷雨·怀表）',
+      short: 'IV · 微声',
+      name: 'IV · 自然微声标本',
       labelMain: 'ACOUSTIC ATLAS',
       labelSub: '自然声波微槽纹理图谱',
       labelColor: '#4c3823',
       labelAccent: '#e8cb86',
-      desc: '依次刻录玻璃风铃谐振、急雨敲瓦、远方滚雷与精密怀表擒纵声。直接拖动黄铜唱头换圈，对比不同声音在显微镜下的沟槽地形！',
-      clue: '✦ 物理观察：滚雷呈现巨幅宽波蛇行峡谷，风铃则是细密锋利的高频锯齿，肉眼即可“读出”声音的频谱形态。'
+      desc: '收录玻璃风铃、急雨、滚雷与怀表擒纵物理声纹。',
+      clue: '✦ 拖唱头换圈，在目镜下肉眼对比宽波滚雷与锯齿风铃。'
     },
     {
       id: 4,
-      short: '✦ 空白直刻蜡盘',
-      name: 'V · 镜面空白漆盘（直刻工坊）',
+      short: '✦ 空白盘',
+      name: 'V · 空白直刻漆盘',
       labelMain: 'BLANK LACQUER',
-      labelSub: 'DIRECT-TO-DISC · 等待红宝石凿刻',
+      labelSub: 'DIRECT-TO-DISC · 等待直刻',
       labelColor: '#1b1918',
       labelAccent: '#e05344',
-      desc: '尚未雕刻任何声波的全新镜面黑胶母盘。切入右侧「✦ 红宝石直刻工坊」，用琴键、文字形状或显微镜手绘，亲手把声音凿成实体沟槽！',
-      clue: '✦ 终极玩法：点击「● 下刀刻录」后弹琴或点击「把文字形状刻进黑胶」，看红宝石吐出切屑刻出银色环带，再落放音针聆听！'
+      desc: '全新镜面母盘，切入「✦ 直刻工坊」亲手雕刻声音。',
+      clue: '✦ 点「● 下刀刻录」后弹琴、刻汉字或目镜手绘声波。'
+    },
+    {
+      id: 5,
+      short: '✦ 视乐母盘',
+      name: 'VI · 《视乐》实录母盘',
+      labelMain: 'SHIYUE MASTER',
+      labelSub: '视乐交响厅 · 实时压制',
+      labelColor: '#1a2e4c',
+      labelAccent: '#f2d388',
+      desc: '承接《视乐》18 套真乐器合奏的 32.4s 物理黑胶母盘。',
+      clue: '✦ 搓盘、换 1924 号角、划痕或烤弯，随时「↓ 导出 WAV」。'
     }
   ];
+
+  // 《视乐》传入的物理母带缓存（支持“重压新碟”完好恢复）
+  let shiyueMasterPcm = null;
+  let shiyueMasterMeta = null;
+  const isShiyueEmbed = (() => {
+    try {
+      return new URLSearchParams(window.location.search).get('embed') === 'shiyue';
+    } catch (_) {
+      return false;
+    }
+  })();
 
   // 主物理数据场（零 GC 复用）
   const groove = new Float32Array(TOTAL_SAMPLES);         // 物理微沟槽横向位移 [-1, 1]
@@ -1856,6 +1955,14 @@
       addBellTone(groove, 27.4, midiToFreq(76), 3.2, 0.24);
       addBellTone(groove, 29.6, midiToFreq(79), 2.6, 0.26);
       applyGentleRoomReverb(groove, 0.16);
+    } else if (discId === 5) {
+      // ========== 母盘 VI：《视乐》联合压制母盘 ==========
+      if (shiyueMasterPcm && shiyueMasterPcm.length > 0) {
+        const n = Math.min(TOTAL_SAMPLES, shiyueMasterPcm.length);
+        for (let i = 0; i < n; i++) {
+          groove[i] = shiyueMasterPcm[i];
+        }
+      }
     }
     // discId === 4 是全新全零空白蜡盘！
 
@@ -2410,7 +2517,9 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `phono-lathe-disc-${state.discId + 1}${isRev ? '-rev' : ''}.wav`;
+        a.download = state.discId === 5 && shiyueMasterMeta && shiyueMasterMeta.title
+          ? `shiyue-vinyl-${shiyueMasterMeta.title.replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 28)}${isRev ? '-rev' : ''}.wav`
+          : `phono-lathe-disc-${state.discId + 1}${isRev ? '-rev' : ''}.wav`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -3963,7 +4072,7 @@
     warpEl.textContent = `${state.maxWarpMm.toFixed(2)} mm`;
     warpEl.className = 'tele-val ' + (state.maxWarpMm > 1.8 ? 'danger' : state.maxWarpMm > 0.4 ? 'warn' : '');
     const profTag = document.getElementById('teleProfileTag');
-    profTag.textContent = state.maxWarpMm > 1.5 ? '严重波浪翘曲' : (state.maxWarpMm > 0.25 ? '轻微热变形' : '平整水平');
+    profTag.textContent = state.maxWarpMm > 1.5 ? '重翘曲' : (state.maxWarpMm > 0.25 ? '轻翘曲' : '平整');
     profTag.style.color = state.maxWarpMm > 1.5 ? '#ff7a6b' : (state.maxWarpMm > 0.25 ? '#ff9442' : '');
 
     const scrEl = document.getElementById('teleScratch');
@@ -3972,7 +4081,7 @@
 
     const lintPct = Math.round(state.stylusLint * 100);
     const lintEl = document.getElementById('teleLint');
-    lintEl.textContent = lintPct === 0 ? '洁净 0%' : (lintPct > 55 ? `重积毛 ${lintPct}%` : `微尘 ${lintPct}%`);
+    lintEl.textContent = lintPct === 0 ? '0%' : `${lintPct}%`;
     lintEl.className = 'tele-val ' + (lintPct > 55 ? 'danger' : lintPct > 15 ? 'warn' : 'ok');
 
     document.getElementById('badgeLocked').classList.toggle('show', state.isLockedGroove && state.pickup !== 'laser');
@@ -3993,6 +4102,11 @@
     btn.addEventListener('click', () => {
       unlockAudio();
       const id = Number(btn.dataset.disc);
+      if (id === 5 && !shiyueMasterPcm && isShiyueEmbed && window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'shiyue:request_press' }, '*');
+        showToast('正在向《视乐》请求压制当前曲目母盘…');
+        return;
+      }
       playMechanicalClick(760, 0.1);
       pressMasterDisc(id);
       state.phase = TWO_PI * 0.45;
@@ -4027,11 +4141,11 @@
         b.classList.toggle('active', b === btn && state.pickup !== 'laser');
         b.classList.toggle('laser-active', b === btn && state.pickup === 'laser');
       });
-      const tagMap = { horn: '1924 机械振膜', hifi: '暗场侧射光学', laser: '红外激光干涉' };
+      const tagMap = { horn: '1924 振膜', hifi: '暗场光学', laser: '激光干涉' };
       const noteMap = {
-        horn: '1924 机械号角：纯云母片机械共振，中频温暖浓郁，能听出百年老留声机的沧桑沙哑。',
-        hifi: '1972 动磁高保真：宽频细腻还原，所见微槽几何与所听声波 1:1 物理咬合。',
-        laser: '1989 光学激光唱机：无物理接触读声！自动无视针尖积灰，并可跨越机械卡槽跳针！'
+        horn: '1924 号角 · 云母振膜暖中频，百年留声机质感',
+        hifi: '1972 动磁 · 宽频直读，微槽几何 1:1 发声',
+        laser: '1989 激光 · 无接触光学读声，跨越划痕与积灰'
       };
       document.getElementById('scopeModeTag').textContent = tagMap[state.pickup];
       document.getElementById('scopeNote').textContent = noteMap[state.pickup];
@@ -4298,14 +4412,132 @@
   });
 
   // =========================================================================
+  // 模块 H：《视乐》联机压盘协议（接收离线真乐器压盘母带 & 静音/重压同步）
+  // =========================================================================
+  function mountShiyueVinylMaster(payload) {
+    if (!payload || !payload.pcmBuffer) return;
+    const incoming = new Float32Array(payload.pcmBuffer);
+    shiyueMasterPcm = new Float32Array(TOTAL_SAMPLES);
+
+    const srcSr = Number(payload.sampleRate) || GROOVE_SR;
+    if (srcSr === GROOVE_SR) {
+      const n = Math.min(TOTAL_SAMPLES, incoming.length);
+      for (let i = 0; i < n; i++) shiyueMasterPcm[i] = incoming[i];
+    } else {
+      // 线性重采样对齐 44.1kHz 物理沟槽采样率
+      const ratio = srcSr / GROOVE_SR;
+      const maxOut = Math.min(TOTAL_SAMPLES, Math.floor(incoming.length / ratio));
+      for (let i = 0; i < maxOut; i++) {
+        const pos = i * ratio;
+        const idx0 = Math.floor(pos);
+        const idx1 = Math.min(incoming.length - 1, idx0 + 1);
+        const frac = pos - idx0;
+        shiyueMasterPcm[i] = incoming[idx0] * (1 - frac) + incoming[idx1] * frac;
+      }
+    }
+
+    const title = String(payload.title || '视乐母带').trim();
+    const ensembleLabel = String(payload.ensembleLabel || '视乐真乐团').trim();
+    const castSummary = String(payload.castSummary || '原生控件合奏').trim();
+    const bpm = Math.round(Number(payload.bpm) || 120);
+    shiyueMasterMeta = { title, ensembleLabel, castSummary, bpm };
+
+    const shortTitle = title.length > 14 ? title.slice(0, 14) + '…' : title;
+    const shortSub = `${ensembleLabel} · ${bpm} BPM`;
+    DISC_CATALOG[5].name = `VI · 《${title}》`;
+    DISC_CATALOG[5].labelMain = shortTitle.toUpperCase();
+    DISC_CATALOG[5].labelSub = shortSub.length > 22 ? shortSub.slice(0, 22) + '…' : shortSub;
+    DISC_CATALOG[5].desc = `阵容：${castSummary}（${bpm} BPM · 18 圈实录）`;
+    DISC_CATALOG[5].clue = `✦ 搓盘、划痕、换 1924 号角或烤弯，随时「↓ 导出 WAV」。`;
+
+    const pill = document.getElementById('discPillShiyue');
+    if (pill) {
+      pill.classList.add('visible');
+      pill.textContent = `✦ ${title.length > 7 ? title.slice(0, 7) + '…' : title}`;
+    }
+
+    pressMasterDisc(5);
+    state.phase = TWO_PI * 0.25;
+    state.platterAngle = wrapAngle(state.phase);
+    state.cutPhase = state.phase;
+    state.reverse = false;
+    state.cutting = false;
+    state.motorOn = true;
+    switchTab('archive');
+    updateLatheUI();
+
+    if (payload.autoPlay !== false) {
+      unlockAudio();
+      state.armDown = true;
+      playNeedleDropThump();
+    } else {
+      state.armDown = false;
+    }
+    updateMechUI();
+    showToast(`✦ 《${title}》已压制进 18 圈实体黑胶！开始搓盘、划痕或切三代唱头把玩吧`);
+
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'shiyue:vinyl_pressed',
+        title,
+        ensembleLabel,
+        castSummary,
+        bpm,
+        turns: TURNS
+      }, '*');
+    }
+  }
+
+  const btnShiyueRepress = document.getElementById('btnShiyueRepress');
+  if (btnShiyueRepress) {
+    btnShiyueRepress.addEventListener('click', () => {
+      unlockAudio();
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'shiyue:request_press' }, '*');
+        showToast('正在从《视乐》重新离线压制最新曲目与乐器阵容…');
+      }
+    });
+  }
+
+  window.addEventListener('message', (ev) => {
+    const data = ev && ev.data;
+    if (!data || typeof data !== 'object' || typeof data.type !== 'string') return;
+    if (data.type === 'shiyue:press_vinyl') {
+      mountShiyueVinylMaster(data);
+    } else if (data.type === 'shiyue:pause') {
+      state.armDown = false;
+      state.cutting = false;
+      state.isLockedGroove = false;
+      updateMechUI();
+      updateLatheUI();
+    } else if (data.type === 'shiyue:sync_mute') {
+      state.muted = Boolean(data.muted);
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(state.muted ? 0 : 0.85, audioCtx.currentTime, 0.02);
+      }
+      const btn = document.getElementById('btnMute');
+      if (btn) {
+        btn.classList.toggle('muted', state.muted);
+        btn.textContent = state.muted ? '🔇 已静音' : '🔊 声学开启';
+      }
+    }
+  });
+
+  // =========================================================================
   // 启动初始化：瞬间压制首张母盘并唤醒 60fps 光学与物理引擎
   // =========================================================================
+  if (isShiyueEmbed) {
+    document.body.classList.add('embed-shiyue');
+  }
   window.addEventListener('resize', resizeCanvases);
   pressMasterDisc(0);
   resizeCanvases();
   updateMechUI();
   updateLatheUI();
   requestAnimationFrame(mainLoop);
+  if (isShiyueEmbed && window.parent && window.parent !== window) {
+    window.parent.postMessage({ type: 'shiyue:vinyl_ready' }, '*');
+  }
 })();
 </script>
 </body>
